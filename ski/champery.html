@@ -309,6 +309,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 .ski-hub-card .shc-train { font-size: .74rem; color: var(--smoke); margin: 0 0 .8rem; }
 .ski-hub-card .shc-go { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-lt); font-stretch: 87.5%; font-weight: 600; }
 @media (max-width: 640px) { .ski-hub-grid { grid-template-columns: 1fr; } }
+.ski-map { height: 440px; border-radius: var(--r-md, 10px); overflow: hidden; margin: 1.5rem 0 .6rem; background: var(--cream, #f4efe2); border: 1px solid rgba(11,13,16,.1); position: relative; z-index: 0; }
+.ski-map-note { font-size: .78rem; opacity: .75; margin-bottom: 2rem; }
+@media (max-width: 600px) { .ski-map { height: 340px; } }
 </style>
 
 <script type="application/ld+json">
@@ -432,6 +435,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <li><a href="#the-skiing">The skiing</a></li>
           <li><a href="#avoriaz">Avoriaz</a></li>
           <li><a href="#tips">Tips</a></li>
+          <li><a href="#piste-map">Piste map</a></li>
           <li><a href="#quick-facts">Quick facts</a></li>
         </ol>
       </nav>
@@ -444,6 +448,10 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <h2 class="chapter-title">Getting there</h2>
       </div>
       <p class="p rv">I flew into Geneva again for this trip. I search on <a href="https://kiwi.tpx.gr/ZN6VaIW6" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">Kiwi.com</a>, and you can compare airport transfers on <a href="https://gettransfer.tpx.gr/mZ6O6yBe" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">GetTransfer</a>.</p>
+      <div class="img-full rv">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/12.11.98_Champ%C3%A9ry_AOMC_BDeh4_4_2_%286042203205%29.jpg/1280px-12.11.98_Champ%C3%A9ry_AOMC_BDeh4_4_2_%286042203205%29.jpg" alt="The little AOMC train at Champéry station" loading="lazy"/>
+      </div>
+      <p class="img-caption">The little train that runs up to Champéry from Aigle. <span style="opacity:.8">Photo: <a href="https://commons.wikimedia.org/wiki/File:12.11.98_Champéry_AOMC_BDeh4_4_2_(6042203205).jpg" target="_blank" rel="noopener" style="text-decoration:underline">Phil Richards, CC BY-SA 2.0</a></span></p>
       <div class="tip-box rv">
         <div class="tip-icon">🚆</div>
         <div class="tip-content">
@@ -472,12 +480,20 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <h2 class="chapter-title">Over to Avoriaz</h2>
       </div>
       <p class="p rv">I didn't stay in Avoriaz, I skied there from Champéry. It's a car-free resort high up on the French side, built in a very distinctive wooden-tile style, and you can ski right through the middle of it.</p>
+      <div class="img-full rv">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Avoriaz_France_winter_december_2007.jpg/1280px-Avoriaz_France_winter_december_2007.jpg" alt="Avoriaz&#x27;s wood-clad buildings in the snow" loading="lazy"/>
+      </div>
+      <p class="img-caption">Avoriaz and its wood-clad buildings. <span style="opacity:.8">Photo: <a href="https://commons.wikimedia.org/wiki/File:Avoriaz_France_winter_december_2007.jpg" target="_blank" rel="noopener" style="text-decoration:underline">Pbrundel, CC BY-SA 3.0</a></span></p>
       <p class="p rv">The snow parks are the thing that stood out for me. They are really creative, with features you don't see anywhere else, and there are areas for every level. Even if you aren't a park skier, they are fun to ride through.</p>
 
       <div class="chapter-header rv" id="tips">
         <span class="chapter-label">Tips</span>
         <h2 class="chapter-title">What I&#x27;d tell a friend</h2>
       </div>
+      <div class="img-full rv">
+        <img src="../images/ski/champery/view-from-top.jpg" alt="Looking down from the top of the slopes above Champéry towards the peaks" loading="lazy" style="max-height:640px;width:auto;margin:0 auto;"/>
+      </div>
+      <p class="img-caption">Another one from the top above Champéry.</p>
       <div class="tip-box tip-box--gold rv">
         <div class="tip-icon">💸</div>
         <div class="tip-content">
@@ -492,6 +508,14 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <p>If you're staying in Champéry, the point is to ski across the border. Make sure your pass covers the whole area, not just the local lifts.</p>
         </div>
       </div>
+
+      <div class="chapter-header rv" id="piste-map">
+        <span class="chapter-label">Piste map</span>
+        <h2 class="chapter-title">Interactive piste map</h2>
+      </div>
+      <p class="p rv">Here's a map of Champéry and Avoriaz with the pistes and lifts drawn on. Drag it around and zoom in to see the runs.</p>
+      <div class="ski-map" id="ski-map" data-lat="46.18" data-lng="6.82" data-zoom="12" role="region" aria-label="Interactive piste map of Champéry and Avoriaz"></div>
+      <p class="ski-map-note">Pistes from <a href="https://www.opensnowmap.org" target="_blank" rel="noopener" style="text-decoration:underline">OpenSnowMap</a>, map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="text-decoration:underline">OpenStreetMap</a> contributors. Always check the resort's official piste map and conditions on the day.</p>
 
       <div class="chapter-header rv" id="quick-facts">
         <span class="chapter-label">Quick facts</span>
@@ -695,5 +719,26 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 })();
 </script>
 
+<script>
+(function(){
+  var el = document.getElementById('ski-map'); if (!el) return;
+  function init(){
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    var s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    s.onload = function(){
+      var m = L.map(el, { scrollWheelZoom: false }).setView([+el.dataset.lat, +el.dataset.lng], +el.dataset.zoom);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
+      L.tileLayer('https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Pistes: OpenSnowMap' }).addTo(m);
+      m.on('focus', function(){ m.scrollWheelZoom.enable(); });
+      m.on('blur', function(){ m.scrollWheelZoom.disable(); });
+    };
+    document.body.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); init(); } }, { rootMargin: '300px' });
+    io.observe(el);
+  } else { init(); }
+})();
+</script>
 </body>
 </html>
