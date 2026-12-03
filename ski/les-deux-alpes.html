@@ -309,6 +309,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 .ski-hub-card .shc-train { font-size: .74rem; color: var(--smoke); margin: 0 0 .8rem; }
 .ski-hub-card .shc-go { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-lt); font-stretch: 87.5%; font-weight: 600; }
 @media (max-width: 640px) { .ski-hub-grid { grid-template-columns: 1fr; } }
+.ski-map { height: 440px; border-radius: var(--r-md, 10px); overflow: hidden; margin: 1.5rem 0 .6rem; background: var(--cream, #f4efe2); border: 1px solid rgba(11,13,16,.1); position: relative; z-index: 0; }
+.ski-map-note { font-size: .78rem; opacity: .75; margin-bottom: 2rem; }
+@media (max-width: 600px) { .ski-map { height: 340px; } }
 </style>
 
 <script type="application/ld+json">
@@ -430,6 +433,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <ol>
           <li><a href="#getting-there">Getting there</a></li>
           <li><a href="#the-skiing">The skiing</a></li>
+          <li><a href="#piste-map">Piste map</a></li>
           <li><a href="#quick-facts">Quick facts</a></li>
         </ol>
       </nav>
@@ -446,6 +450,10 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <h2 class="chapter-title">Getting there</h2>
       </div>
       <p class="p rv">We flew into Geneva. It's a long transfer from there, so if you're booking fresh, Grenoble or Lyon can be closer depending on flights. I search on <a href="https://kiwi.tpx.gr/ZN6VaIW6" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">Kiwi.com</a>, and you can compare transfers on <a href="https://gettransfer.tpx.gr/mZ6O6yBe" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">GetTransfer</a>.</p>
+      <div class="img-full rv">
+        <img src="../images/ski/les-deux-alpes/village-fresh-snow.jpg" alt="Snow-covered cars and buildings in Les Deux Alpes village" loading="lazy" style="max-height:640px;width:auto;margin:0 auto;"/>
+      </div>
+      <p class="img-caption">Waking up to fresh snow in the village.</p>
       <div class="tip-box rv">
         <div class="tip-icon">🚆</div>
         <div class="tip-content">
@@ -472,6 +480,14 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <img src="../images/ski/les-deux-alpes/night-skiing-village.jpg" alt="A floodlit piste running down to the village lights at night" loading="lazy" style="max-height:640px;width:auto;margin:0 auto;"/>
       </div>
       <p class="img-caption">Night skiing on the floodlit slope right above the village.</p>
+
+      <div class="chapter-header rv" id="piste-map">
+        <span class="chapter-label">Piste map</span>
+        <h2 class="chapter-title">Interactive piste map</h2>
+      </div>
+      <p class="p rv">Here's a map of Les Deux Alpes with the pistes and lifts drawn on. Drag it around and zoom in to see the runs.</p>
+      <div class="ski-map" id="ski-map" data-lat="45.01" data-lng="6.14" data-zoom="13" role="region" aria-label="Interactive piste map of Les Deux Alpes"></div>
+      <p class="ski-map-note">Pistes from <a href="https://www.opensnowmap.org" target="_blank" rel="noopener" style="text-decoration:underline">OpenSnowMap</a>, map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="text-decoration:underline">OpenStreetMap</a> contributors. Always check the resort's official piste map and conditions on the day.</p>
 
       <div class="chapter-header rv" id="quick-facts">
         <span class="chapter-label">Quick facts</span>
@@ -674,5 +690,26 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 })();
 </script>
 
+<script>
+(function(){
+  var el = document.getElementById('ski-map'); if (!el) return;
+  function init(){
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    var s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    s.onload = function(){
+      var m = L.map(el, { scrollWheelZoom: false }).setView([+el.dataset.lat, +el.dataset.lng], +el.dataset.zoom);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
+      L.tileLayer('https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Pistes: OpenSnowMap' }).addTo(m);
+      m.on('focus', function(){ m.scrollWheelZoom.enable(); });
+      m.on('blur', function(){ m.scrollWheelZoom.disable(); });
+    };
+    document.body.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); init(); } }, { rootMargin: '300px' });
+    io.observe(el);
+  } else { init(); }
+})();
+</script>
 </body>
 </html>
