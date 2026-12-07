@@ -120,3 +120,7 @@ td, .ts-value, .ih-stat-n, .stat-n, [data-count] { font-variant-numeric: tabular
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .rv { opacity: 1 !important; transform: none !important; }
 }
+
+/* In-post photos: tighter crops (the *-crop.jpg files) and a height cap so
+   photos don't take over the page. Covers and cards use the full originals. */
+.article-body .img-full img { max-height: min(460px, 70vh); width: auto; max-width: 100%; margin-left: auto; margin-right: auto; }
