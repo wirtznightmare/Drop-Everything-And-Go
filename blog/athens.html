@@ -13,7 +13,7 @@
   2. Replace HERO photo URL and alt text.
   3. Fill the TRIP STATS BAR (duration, budget, season, type).
   4. Fill POST META (category, date, read time).
-  5. Write your post — use the content blocks:
+  5. Write your post - use the content blocks:
        .p             → standard paragraph
        .img-full      → full-width photo (bleeds edges)
        .img-pair      → two photos side by side
@@ -36,8 +36,8 @@
 
 <!-- ── SEO: UPDATE THESE FOR EVERY POST ── -->
 <meta name="description" content="Five days in Athens: the Acropolis, island-hopping to Agistri and Aegina, the coast at Glyfada, and everything you need to know before you go."/>
-<title>Athens — Drop Everything And Go</title>
-<meta property="og:title" content="Athens — Drop Everything And Go"/>
+<title>Athens on a Budget: Five Days in Athens | Drop Everything And Go</title>
+<meta property="og:title" content="Athens on a Budget: Five Days in Athens | Drop Everything And Go"/>
 <meta property="og:description" content="Five days in Athens: the Acropolis, island-hopping to Agistri and Aegina, the coast at Glyfada, and everything you need to know before you go."/>
 <meta property="og:url" content="https://dropeverythingandgo.com/blog/athens.html"/>
 <meta property="og:image" content="https://dropeverythingandgo.com/og-deag.png"/>
@@ -53,15 +53,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Bitter:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="../style.css"/>
 
-<!-- ── ARTICLE SCHEMA — UPDATE FOR EACH POST ── -->
+<!-- ── ARTICLE SCHEMA - UPDATE FOR EACH POST ── -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Athens",
+  "headline": "Athens on a Budget: Five Days in Athens",
   "description": "Five days in Athens: the Acropolis, island-hopping to Agistri and Aegina, the coast at Glyfada, and everything you need to know before you go.",
-  "datePublished": "2026-06-03",
-  "dateModified": "2026-06-03",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
   "author": {"@type": "Person", "name": "Blake Adams", "url": "https://dropeverythingandgo.com/about.html"},
   "publisher": {"@type": "Organization", "name": "Drop Everything And Go", "url": "https://dropeverythingandgo.com"},
   "image": "https://dropeverythingandgo.com/og-deag.png",
@@ -71,7 +71,7 @@
 
 <style>
 /* ══════════════════════════════════════════
-   DESIGN TOKENS — MATCHES DEAG SITE EXACTLY
+   DESIGN TOKENS - MATCHES DEAG SITE EXACTLY
    ══════════════════════════════════════════ */
 :root {
   --ff-text: 'Literata', Georgia, serif;
@@ -121,7 +121,7 @@ a    { text-decoration: none; color: inherit; }
 .rv.rv3 { transition-delay: 0.24s; }
 .rv.vis { opacity: 1; transform: none; }
 
-/* ── PROGRESS BAR — dual-colour gradient ── */
+/* ── PROGRESS BAR - dual-colour gradient ── */
 #progress-bar {
   position: fixed; top: 0; left: 0; z-index: 400;
   height: 3px; width: 0%;
@@ -131,7 +131,7 @@ a    { text-decoration: none; color: inherit; }
 }
 
 /* ══════════════════════════════════════════
-   NAV — MATCHES SITE
+   NAV - MATCHES SITE
    ══════════════════════════════════════════ */
 #nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
@@ -178,7 +178,7 @@ a    { text-decoration: none; color: inherit; }
 .mob-cta-btn { background: var(--gold); color: var(--ink) !important; padding: 0.8rem 2.5rem; border-radius: var(--r-sm); font-size: 0.85rem !important; }
 
 /* ══════════════════════════════════════════
-   HERO — FULL-BLEED COVER PHOTO
+   HERO - FULL-BLEED COVER PHOTO
    ══════════════════════════════════════════ */
 .post-hero {
   height: 92svh; min-height: 560px; max-height: 860px;
@@ -284,13 +284,13 @@ a    { text-decoration: none; color: inherit; }
   text-transform: uppercase; color: var(--smoke); font-stretch: 87.5%; font-weight: 600; }
 
 /* ══════════════════════════════════════════
-   ARTICLE LAYOUT — 2-COL ON DESKTOP
+   ARTICLE LAYOUT - 2-COL ON DESKTOP
    Text column left, sticky TOC sidebar right.
    Falls back to single column below 1100px.
    ══════════════════════════════════════════ */
 .article-wrap { background: var(--white); }
 
-/* Outer shell — centres the grid and provides gutters */
+/* Outer shell - centres the grid and provides gutters */
 .article-layout {
   max-width: calc(var(--col-text) + var(--col-sidebar) + 4rem + var(--gutter) * 2);
   margin: 0 auto;
@@ -344,7 +344,7 @@ a    { text-decoration: none; color: inherit; }
   transition: color 0.2s; font-stretch: 87.5%; font-weight: 600; }
 .toc-sidebar-list a:hover { color: var(--ink); border-left-color: var(--gold); }
 .toc-sidebar-list a:hover::before { color: var(--gold); }
-/* Active state — set by JS as you scroll */
+/* Active state - set by JS as you scroll */
 .toc-sidebar-list a.toc-active {
   color: var(--gold-dk); border-left-color: var(--gold); font-weight: 500;
 }
@@ -733,7 +733,7 @@ a    { text-decoration: none; color: inherit; }
 .related-card:hover .related-read { gap: 0.8rem; }
 
 /* ══════════════════════════════════════════
-   FOOTER — MATCHES SITE
+   FOOTER - MATCHES SITE
    ══════════════════════════════════════════ */
 footer { background: var(--ink); border-top: 1px solid var(--border); }
 .ft-top { max-width: 1300px; margin: 0 auto; padding: 4.5rem var(--gutter) 3rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3.5rem; }
@@ -784,7 +784,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   .toc { display: block; } /* inline TOC back on */
 }
 
-/* Desktop: hide inline TOC — sidebar handles navigation */
+/* Desktop: hide inline TOC - sidebar handles navigation */
 @media (min-width: 1101px) {
   .toc { display: none; }
   .toc-sidebar { display: block; }
@@ -863,13 +863,13 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </ul>
 
 <!-- ══════════════════════════════════════════
-     HERO — REPLACE src WITH YOUR COVER PHOTO
+     HERO - REPLACE src WITH YOUR COVER PHOTO
      Change object-position to show the best
      part of your image.
      ══════════════════════════════════════════ -->
 <div class="post-hero">
 
-  <!-- OPTION A: real photo — uncomment and add your URL -->
+  <!-- OPTION A: real photo - uncomment and add your URL -->
   <!-- <img class="post-hero-img" src="YOUR-PHOTO-URL-HERE.jpg" alt="Brief description of hero image" object-position="center 40%"/> -->
 
   <!-- OPTION B: gradient placeholder until photo is ready -->
@@ -878,7 +878,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
   <div class="post-hero-overlay"></div>
   <div class="post-hero-inner">
-    <!-- HERO HEADLINE — matches your H1 title below -->
+    <!-- HERO HEADLINE - matches your H1 title below -->
     <div class="post-hero-headline">
       Athens
       <em>on a budget</em>
@@ -914,7 +914,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
 <!-- ══════════════════════════════════════════
      TRIP STATS BAR
-     5 scannable data points — fill in per post.
+     5 scannable data points - fill in per post.
      Delete any .ts-item you don't need.
      ══════════════════════════════════════════ -->
 <div class="trip-stats">
@@ -939,7 +939,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </div>
 
 <!-- ══════════════════════════════════════════
-     ARTICLE — 2-COL LAYOUT ON DESKTOP
+     ARTICLE - 2-COL LAYOUT ON DESKTOP
      Article body left, sticky TOC sidebar right.
      ══════════════════════════════════════════ -->
 <div class="article-wrap">
@@ -958,7 +958,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <hr class="article-divider"/>
 
       <!-- INLINE TABLE OF CONTENTS (visible below 1100px / mobile only)
-           On desktop this is hidden — the sidebar TOC handles navigation.
+           On desktop this is hidden - the sidebar TOC handles navigation.
            Make sure the hrefs match the id="" anchors on your section headings. -->
       <nav class="toc rv">
         <div class="toc-title">In this guide</div>
@@ -976,7 +976,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
            YOUR CONTENT STARTS HERE
            ════════════════════════════════════ -->
 
-      <p class="p rv" style="font-size:.78rem;opacity:.75;border-left:2px solid var(--gold);padding-left:.9rem;">This page may contain affiliate links (Kiwi.com, Saily, Travelpayouts). If you book through one I earn a small commission, at no extra cost to you. <a href="../privacy.html#affiliates">How this works</a>.</p>
+      <p class="p rv" style="font-size:.78rem;opacity:.75;border-left:2px solid var(--gold);padding-left:.9rem;">This page may contain affiliate links (GetYourGuide, Kiwi.com, Saily). If you book through one I earn a small commission, at no extra cost to you. <a href="../privacy.html#affiliates">How this works</a>.</p>
 
       <h2 class="h2 rv" id="section-1">Arriving in Athens & Kolonaki</h2>
 
@@ -1012,9 +1012,11 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         The views over the city cannot be matched, with the city sprawling out beneath your feet in every direction. My one and only suggestion for a visit here would be to ensure you come outside of peak tourist season. The Acropolis was busy for us in early April, and would be an absolute nightmare (I imagine) in the peak of summer, with too many people to see the buildings around you and the white stone turning the site into an oven.
       </p>
 
+      <p class="p rv">I'd really recommend going with a guide, because you get so much more out of it. You can find <a href="https://www.getyourguide.com/acropolis-of-athens-l3763/guided-tours-tc1144/?partner_id=YHIEWDZ&amp;cmp=share_to_earn" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">guided Acropolis tours on GetYourGuide</a>, and most of them include your entry ticket.</p>
+
       <blockquote class="pullquote rv">
         <p>If you do go in peak season, promise me you will at least go in the early morning or late afternoon to avoid the sun.</p>
-        <cite>— Athens, April</cite>
+        <cite>Athens, April</cite>
       </blockquote>
 
       <p class="p rv">
@@ -1024,7 +1026,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <div class="tip-box tip-box--warn rv">
         <div class="tip-content">
           <strong>Choosing where to eat in Monastiraki</strong>
-          <p>In the wise words of our tour guide: don't eat somewhere where they serve multiple Greek staples — it's like expecting a restaurant serving burgers and pizzas to be good at both.</p>
+          <p>In the wise words of our tour guide: don't eat somewhere where they serve multiple Greek staples. It's like expecting a restaurant serving burgers and pizzas to be good at both.</p>
         </div>
       </div>
 
@@ -1034,7 +1036,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       </div>
 
       <p class="p rv">
-        On day three, we decided we needed a break from the hustle and bustle of the city. Luckily, you can get to the coast easily from the centre of Athens, by bus. It takes approximately forty minutes — Athens is a gigantic city — and though the bus can be very busy, the network is simple to navigate.
+        On day three, we decided we needed a break from the hustle and bustle of the city. Luckily, you can get to the coast easily from the centre of Athens, by bus. It takes approximately forty minutes (Athens is a gigantic city), and though the bus can be very busy, the network is simple to navigate.
       </p>
 
       <p class="p rv">
@@ -1067,7 +1069,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
       <div class="highlight-box rv">
         <div class="highlight-box-label">The short version</div>
-        <p>For me, the island-hopping boat tour is the best thing you can do from Athens. You get a full day at sea, two islands, a brilliant lunch and free drinks on the way home. It's worth booking ahead.</p>
+        <p>For me, the island-hopping boat tour is the best thing you can do from Athens. You get a full day at sea, two islands, a brilliant lunch and free drinks on the way home. It's worth booking ahead, and there are <a href="https://www.getyourguide.com/athens-l91/dinner-lunch-cruises-tc108/?partner_id=YHIEWDZ&amp;cmp=share_to_earn" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">Agistri and Aegina day cruises from Athens on GetYourGuide</a>.</p>
       </div>
 
       <!-- ─── CHAPTER HEADER ─── -->
@@ -1082,7 +1084,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <div class="tip-box tip-box--gold rv">
         <div class="tip-content">
           <strong>Museum entry costs</strong>
-          <p>Unfortunately, museum entry is quite expensive, and the discounts are mostly for EU students and under-25s — but it's absolutely worth it. Factor this into your budget before you go.</p>
+          <p>Unfortunately, museum entry is quite expensive, and the discounts are mostly for EU students and under-25s, but it's absolutely worth it. Factor this into your budget before you go.</p>
         </div>
       </div>
 
@@ -1091,7 +1093,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <h3>Want the next one in your inbox?</h3>
         <p>New guides and trip reports when they go up. Nothing sponsored and no spam.</p>
         <form class="nl-interrupt-form" action="https://formspree.io/f/mjgelkpz" method="POST">
-          <input type="hidden" name="_subject" value="Newsletter Signup — Athens Post"/>
+          <input type="hidden" name="_subject" value="Newsletter Signup | Athens Post"/>
           <input type="email" name="email" placeholder="Your email address" required/>
           <button type="submit">Subscribe</button>
         </form>
@@ -1101,11 +1103,11 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <h2 class="h2 rv" id="section-6">Getting There &amp; Getting Around</h2>
 
       <p class="p rv">
-        Athens airport is a manageable hour from the city centre. On our last day, the bus back to the airport took about an hour and was considerably cheaper than taking the metro — worth knowing for departure day.
+        Athens airport is a manageable hour from the city centre. On our last day, the bus back to the airport took about an hour and was considerably cheaper than taking the metro, which is worth knowing for departure day.
       </p>
 
       <table class="fact-table rv">
-        <tr><td>Airport</td><td>Athens International (ATH) — approximately one hour from the city centre by metro or bus.</td></tr>
+        <tr><td>Airport</td><td>Athens International (ATH), approximately one hour from the city centre by metro or bus.</td></tr>
         <tr><td>Metro</td><td>Simple to navigate and the easiest way in from the airport. Buy a day pass if you're planning to use it frequently.</td></tr>
         <tr><td>Bus to coast</td><td>Around forty minutes to Glyfada. Cheap and straightforward, though can get busy.</td></tr>
         <tr><td>Passport control</td><td>Non-EU queues at ATH can be extremely long on busy arrival days. Build in extra time.</td></tr>
@@ -1118,14 +1120,14 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
       <p class="p rv">Athens lived up to it for me. From the Acropolis in the morning to the markets in Monastiraki and the best lunch I had in Greece on a boat off Agistri, there was always something. If you can, go outside peak summer, get a guide for the Acropolis, and don't skip the island-hopping tour. You won't regret it.</p>
 
-      <p class="p rv" style="font-family:var(--ff-text);font-size:1.1rem;font-style:italic;color:#3A4050;">— Blake Adams, Athens · April 2026</p>
+      <p class="p rv" style="font-family:var(--ff-text);font-size:1.1rem;font-style:italic;color:#3A4050;">Blake Adams, Athens · April 2026</p>
 
       <!-- SHARE STRIP -->
       <div class="share-strip rv">
         <span class="share-label">Share this post</span>
         <div class="share-btns">
           <a class="share-btn" id="copy-link" href="#" onclick="copyLink(event)">Copy link</a>
-          <a class="share-btn" href="https://twitter.com/intent/tweet?url=https://dropeverythingandgo.com/blog/athens.html&text=Athens+%E2%80%94+Drop+Everything+And+Go" target="_blank" rel="noopener">𝕏 Twitter</a>
+          <a class="share-btn" href="https://twitter.com/intent/tweet?url=https://dropeverythingandgo.com/blog/athens.html&text=Athens+%7C+Drop+Everything+And+Go" target="_blank" rel="noopener">𝕏 Twitter</a>
           <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https://dropeverythingandgo.com/blog/athens.html" target="_blank" rel="noopener">Facebook</a>
           <a class="share-btn" href="https://pinterest.com/pin/create/button/?url=https://dropeverythingandgo.com/blog/athens.html&media=https://dropeverythingandgo.com/og-deag.png&description=Athens+%E2%80%94+Drop+Everything+And+Go" target="_blank" rel="noopener">Pin it</a>
         </div>
@@ -1133,12 +1135,12 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
     </article><!-- end .article-body -->
 
-    <!-- ── STICKY SIDEBAR TOC (desktop only — JS populates this) ── -->
+    <!-- ── STICKY SIDEBAR TOC (desktop only - JS populates this) ── -->
     <aside class="toc-sidebar" id="toc-sidebar" aria-label="Table of contents">
       <div class="toc-sidebar-inner">
         <div class="toc-sidebar-label">In this guide</div>
         <ol class="toc-sidebar-list" id="toc-sidebar-list">
-          <!-- Populated by JS — cloned from .toc ol -->
+          <!-- Populated by JS - cloned from .toc ol -->
         </ol>
       </div>
     </aside>
@@ -1166,7 +1168,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </div><!-- end .article-wrap -->
 
 <!-- ══════════════════════════════════════════
-     RELATED POSTS — UPDATE ALL 3 EACH POST
+     RELATED POSTS - UPDATE ALL 3 EACH POST
      ══════════════════════════════════════════ -->
 <section class="related-s">
   <div class="related-inner">
@@ -1294,7 +1296,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
     });
   });
 
-  // ── Sidebar TOC — clone from inline TOC + active-state tracking ──
+  // ── Sidebar TOC - clone from inline TOC + active-state tracking ──
   (function(){
     var inlineToc = document.querySelector('.toc ol');
     var sidebarList = document.getElementById('toc-sidebar-list');
@@ -1307,7 +1309,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       if(a) sidebarList.appendChild(li);
     });
 
-    // Active state — highlight the current section as you scroll
+    // Active state - highlight the current section as you scroll
     var anchors = Array.from(sidebarList.querySelectorAll('a'));
     var sections = anchors.map(function(a){
       var id = a.getAttribute('href').replace('#','');
