@@ -301,6 +301,10 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 .post-hero--ski { height: 72svh; min-height: 480px; max-height: 720px; }
 .ski-hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.6rem 0 1rem; }
 .ski-hub-card { display: block; background: var(--ink); color: var(--parchment); border-radius: var(--r-md); padding: 1.4rem 1.5rem; text-decoration: none; transition: transform .3s var(--ease-spring), box-shadow .3s; }
+.ski-hub-card { overflow: hidden; }
+.ski-hub-card .shc-img { margin: -1.4rem -1.5rem 1.1rem; height: 170px; overflow: hidden; background: var(--ink-2); }
+.ski-hub-card .shc-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-expo); }
+.ski-hub-card:hover .shc-img img { transform: scale(1.05); }
 .ski-hub-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(11,13,16,.18); }
 .ski-hub-card .shc-loc { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); font-stretch: 87.5%; font-weight: 600; }
 .ski-hub-card .shc-name { font-family: var(--ff-display); font-size: 1.7rem; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: .45rem 0 .5rem; font-stretch: 112%; }
@@ -442,6 +446,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <p class="p rv">One huge linked ski area across the French and Swiss border, and home to the resort I know best.</p>
       <div class="ski-hub-grid">
         <a class="ski-hub-card rv" href="ski/les-gets.html">
+          <div class="shc-img"><img src="images/ski/les-gets/cover.jpg" alt="" loading="lazy" decoding="async" style="object-position:center 40%"></div>
           <div class="shc-loc">France · 7 trips</div>
           <div class="shc-name">Les Gets <em>&amp; Morzine</em></div>
           <p class="shc-exc">My most-visited resort. Great for families, very good ski schools, and Morzine one lift away.</p>
@@ -449,6 +454,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <span class="shc-go">Read the guide →</span>
         </a>
         <a class="ski-hub-card rv" href="ski/champery.html">
+          <div class="shc-img"><img src="images/ski/champery/cover.jpg" alt="" loading="lazy" decoding="async" style="object-position:center 45%"></div>
           <div class="shc-loc">Switzerland · into France</div>
           <div class="shc-name">Champéry <em>&amp; Avoriaz</em></div>
           <p class="shc-exc">Staying on the Swiss side and skiing over to Avoriaz, with the Swiss Wall and some brilliant snow parks.</p>
@@ -463,6 +469,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <p class="p rv">Both sides of Mont Blanc, with Courmayeur covered as a day trip from each.</p>
       <div class="ski-hub-grid">
         <a class="ski-hub-card rv" href="ski/chamonix.html">
+          <div class="shc-img"><img src="images/ski/chamonix/cover.jpg" alt="" loading="lazy" decoding="async" style="object-position:center 80%"></div>
           <div class="shc-loc">France · family trip</div>
           <div class="shc-name">Chamonix</div>
           <p class="shc-exc">A valley of ski areas joined up by free buses, plus the Aiguille du Midi and the bus through the tunnel to Courmayeur.</p>
@@ -470,6 +477,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <span class="shc-go">Read the guide →</span>
         </a>
         <a class="ski-hub-card rv" href="ski/la-thuile.html">
+          <div class="shc-img"><img src="images/ski/la-thuile/cover.jpg" alt="" loading="lazy" decoding="async" style="object-position:center 62%"></div>
           <div class="shc-loc">Italy · family trip</div>
           <div class="shc-name">La Thuile</div>
           <p class="shc-exc">A quieter Italian resort linked to La Rosière in France, with Courmayeur down the road.</p>
@@ -484,6 +492,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <p class="p rv">Higher resorts further south, where the snow's more reliable.</p>
       <div class="ski-hub-grid">
         <a class="ski-hub-card rv" href="ski/val-thorens.html">
+          <div class="shc-img"><img src="images/ski/val-thorens/cover.jpg" alt="" loading="lazy" decoding="async" style="object-position:center 62%"></div>
           <div class="shc-loc">Three Valleys · uni trip</div>
           <div class="shc-name">Val Thorens</div>
           <p class="shc-exc">A week skiing the whole Three Valleys from the highest resort in Europe, plus Le 360 and La Folie Douce.</p>
@@ -491,6 +500,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <span class="shc-go">Read the guide →</span>
         </a>
         <a class="ski-hub-card rv" href="ski/les-deux-alpes.html">
+          <div class="shc-img"><img src="images/ski/les-deux-alpes/cover.jpg" alt="" loading="lazy" decoding="async" style="object-position:center 40%"></div>
           <div class="shc-loc">Isère · family trip</div>
           <div class="shc-name">Les Deux Alpes</div>
           <p class="shc-exc">A family week, with a glacier at the top that keeps the snow good.</p>
@@ -504,6 +514,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       </div>
       <div class="ski-hub-grid">
         <a class="ski-hub-card rv" href="ski/obergurgl.html">
+          <div class="shc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Obergurgl.JPG/1280px-Obergurgl.JPG" alt="" loading="lazy" decoding="async" style="object-position:center center"></div>
           <div class="shc-loc">Austria · school trip</div>
           <div class="shc-name">Obergurgl</div>
           <p class="shc-exc">A school trip week at the top of the Ötztal, in one of the highest villages in Austria.</p>
@@ -511,6 +522,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <span class="shc-go">Read the guide →</span>
         </a>
         <a class="ski-hub-card rv" href="ski/yllas.html">
+          <div class="shc-img"><img src="images/ski/yllas/cover.jpg" alt="" loading="lazy" decoding="async" style="object-position:center 60%"></div>
           <div class="shc-loc">Finnish Lapland · friends</div>
           <div class="shc-name">Ylläs</div>
           <p class="shc-exc">One day on the fell, a sauna in Äkäslompolo, and the best night skiing I've ever done.</p>
@@ -590,7 +602,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         </div>
       </a>
       <a href="countries/austria.html" class="related-card rv">
-        <div class="related-img"><img src="blog/salzburg%20images/Hallstatt.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="related-img"><img src="blog/salzburg%20images/Gaisberg.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="related-body">
           <div class="related-cat">Country Guide</div>
           <div class="related-post-title">Austria</div>
