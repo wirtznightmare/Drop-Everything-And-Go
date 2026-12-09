@@ -823,8 +823,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <script src="../consent.js" data-travelpayouts="1" defer></script>
 <link rel="stylesheet" href="../type.css"/>
 <link rel="stylesheet" href="../polish.css">
+<link rel="stylesheet" href="../light.css">
 </head>
-<body>
+<body class="theme-light theme-post">
 
 <div id="progress-bar"></div>
 
@@ -840,7 +841,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
      NAV
      ══════════════════════════════════════════ -->
 <nav id="nav">
-  <a href="../index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="../deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="../index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="../deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="../journeys.html">Destinations</a></li>
     <li><a href="../ski.html">Ski</a></li>
@@ -865,19 +866,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
      Change object-position to show the best
      part of your image.
      ══════════════════════════════════════════ -->
-<div class="post-hero">
 
-  <img class="post-hero-img" src="../images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens under a clear blue sky" fetchpriority="high" style="object-position:center 60%"/>
-
-<div class="post-hero-overlay"></div>
-  <div class="post-hero-inner">
-    <!-- HERO HEADLINE - matches your H1 title below -->
-    <div class="post-hero-headline">
-      Athens
-      <em>what I got up to</em>
-    </div>
-  </div>
-</div>
 
 <!-- ══════════════════════════════════════════
      BREADCRUMB
@@ -895,7 +884,33 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <!-- ══════════════════════════════════════════
      POST META BAR  (category · date · read time)
      ══════════════════════════════════════════ -->
-<div class="post-meta-bar">
+
+
+<!-- ══════════════════════════════════════════
+     TRIP STATS BAR
+     5 scannable data points - fill in per post.
+     Delete any .ts-item you don't need.
+     ══════════════════════════════════════════ -->
+
+
+<!-- ══════════════════════════════════════════
+     ARTICLE - 2-COL LAYOUT ON DESKTOP
+     Article body left, sticky TOC sidebar right.
+     ══════════════════════════════════════════ -->
+<div class="article-wrap">
+  <div class="article-layout">
+
+    <!-- ── MAIN ARTICLE ── -->
+    <article class="article-body" itemscope itemtype="https://schema.org/BlogPosting">
+
+      <!-- POST TITLE + INTRO -->
+      <h1 class="post-title rv">What I Got Up To<br><em>in Athens</em></h1>
+
+      <p class="post-intro rv rv1">
+        Athens is a dazzling maze of streets, with archaeological marvels around every corner and beneath every footstep. The Acropolis, designed to be seen from every corner of the city, stands proud above it, a crowning jewel.
+      </p>
+
+      <div class="post-meta-bar">
   <div class="post-meta-inner">
     <span class="pm-cat">City Break · Greece</span>
     <span class="pm-sep">·</span>
@@ -905,12 +920,11 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     TRIP STATS BAR
-     5 scannable data points - fill in per post.
-     Delete any .ts-item you don't need.
-     ══════════════════════════════════════════ -->
-<div class="trip-stats">
+      <figure class="post-hero">
+        <img class="post-hero-img" src="../images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens under a clear blue sky" fetchpriority="high" style="object-position:center 60%"/>
+      </figure>
+
+      <div class="trip-stats">
   <div class="trip-stats-inner">
     <div class="ts-item">
       <div class="ts-label">Duration</div>
@@ -931,22 +945,6 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     ARTICLE - 2-COL LAYOUT ON DESKTOP
-     Article body left, sticky TOC sidebar right.
-     ══════════════════════════════════════════ -->
-<div class="article-wrap">
-  <div class="article-layout">
-
-    <!-- ── MAIN ARTICLE ── -->
-    <article class="article-body" itemscope itemtype="https://schema.org/BlogPosting">
-
-      <!-- POST TITLE + INTRO -->
-      <h1 class="post-title rv">What I Got Up To<br><em>in Athens</em></h1>
-
-      <p class="post-intro rv rv1">
-        Athens is a dazzling maze of streets, with archaeological marvels around every corner and beneath every footstep. The Acropolis, designed to be seen from every corner of the city, stands proud above it, a crowning jewel.
-      </p>
 
       <hr class="article-divider"/>
 

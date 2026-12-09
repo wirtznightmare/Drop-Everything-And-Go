@@ -315,8 +315,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <script src="../consent.js" defer></script>
 <link rel="stylesheet" href="../type.css"/>
 <link rel="stylesheet" href="../polish.css">
+<link rel="stylesheet" href="../light.css">
 </head>
-<body>
+<body class="theme-light theme-post">
 
 <div id="progress-bar"></div>
 
@@ -329,7 +330,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </div>
 
 <nav id="nav">
-  <a href="../index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="../deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="../index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="../deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="../journeys.html" class="active">Destinations</a></li>
     <li><a href="../ski.html">Ski</a></li>
@@ -350,16 +351,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </ul>
 
 <!-- HERO -->
-<div class="post-hero">
-  <img class="post-hero-img" src="https://res.cloudinary.com/dd2ef17ow/image/upload/v1773085766/machu-picchu.webp" alt="Machu Picchu, Peru"/>
-  <div class="post-hero-overlay"></div>
-  <div class="post-hero-inner">
-    <div class="post-hero-headline">
-      Peru
-      <em>the country guide</em>
-    </div>
-  </div>
-</div>
+
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <div class="breadcrumb-inner">
@@ -371,25 +363,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   </div>
 </nav>
 
-<div class="post-meta-bar">
-  <div class="post-meta-inner">
-    <span class="pm-cat">Country Guide · Peru</span>
-    <span class="pm-sep">·</span>
-    <span class="pm-date">Updated November 2026</span>
-    <span class="pm-sep">·</span>
-    <span class="pm-read">10 min read</span>
-  </div>
-</div>
 
-<div class="trip-stats">
-  <div class="trip-stats-inner">
-    <div class="ts-item"><div class="ts-label">Budget</div><div class="ts-value">£30–£55 <em>/day</em></div></div>
-    <div class="ts-item"><div class="ts-label">Best time</div><div class="ts-value">May–<em>Oct</em></div></div>
-    <div class="ts-item"><div class="ts-label">Currency</div><div class="ts-value">Sol</div></div>
-    <div class="ts-item"><div class="ts-label">Language</div><div class="ts-value">Spanish</div></div>
-    <div class="ts-item"><div class="ts-label">Altitude</div><div class="ts-value">Up to <em>4,500m</em></div></div>
-  </div>
-</div>
+
+
 
 <!-- ARTICLE -->
 <div class="article-wrap">
@@ -400,6 +376,31 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <h1 class="post-title rv">Peru: <em>the country guide</em></h1>
 
       <p class="post-intro rv rv1">Machu Picchu at sunrise, the Sacred Valley, Lima's food scene, some of the highest mountains in the Americas, and Inca sites you can still walk through.</p>
+
+      <div class="post-meta-bar">
+  <div class="post-meta-inner">
+    <span class="pm-cat">Country Guide · Peru</span>
+    <span class="pm-sep">·</span>
+    <span class="pm-date">Updated November 2026</span>
+    <span class="pm-sep">·</span>
+    <span class="pm-read">10 min read</span>
+  </div>
+</div>
+
+      <figure class="post-hero">
+        <img class="post-hero-img" src="https://res.cloudinary.com/dd2ef17ow/image/upload/v1773085766/machu-picchu.webp" alt="Machu Picchu, Peru"/>
+      </figure>
+
+      <div class="trip-stats">
+  <div class="trip-stats-inner">
+    <div class="ts-item"><div class="ts-label">Budget</div><div class="ts-value">£30–£55 <em>/day</em></div></div>
+    <div class="ts-item"><div class="ts-label">Best time</div><div class="ts-value">May–<em>Oct</em></div></div>
+    <div class="ts-item"><div class="ts-label">Currency</div><div class="ts-value">Sol</div></div>
+    <div class="ts-item"><div class="ts-label">Language</div><div class="ts-value">Spanish</div></div>
+    <div class="ts-item"><div class="ts-label">Altitude</div><div class="ts-value">Up to <em>4,500m</em></div></div>
+  </div>
+</div>
+
 
       <hr class="article-divider"/>
 

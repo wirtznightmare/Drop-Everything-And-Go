@@ -9,7 +9,7 @@
   --rule:    #DCD6CA;
   --text:    #1F1C18;
   --text-2:  #59544C;
-  --amber:   #9C5E14;   /* links and small accents: 5.6:1 on paper */
+  --amber:   #8A520F;   /* links and small accents: 5.6:1 on paper */
   --amber-hi:#E09420;   /* brand gold, for marks only, never text */
   background: var(--paper);
   color: var(--text);
@@ -65,3 +65,246 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 .theme-light .ck-acc { background: var(--text); color: var(--paper); }
 .theme-light .ck-acc:hover { background: #3A352E; }
 .theme-light .ck-dec { background: transparent; color: var(--text-2); border: 1px solid var(--rule); }
+
+/* ════════════════════════════════════════════════════════════
+   POSTS, COUNTRY GUIDES AND SKI GUIDES  (body.theme-post)
+   One centred reading column: title, intro, then the cover photo,
+   the way a travel magazine lays out a story.
+   ════════════════════════════════════════════════════════════ */
+.theme-post { --ink: #1F1C18; --cream: #F4F1EA; --white: #FBFAF7; --border-lt: #E3DED3; --gold: #8A520F; --gold-dk: #8A520F; --gold-lt: #8A520F; }
+.theme-post .article-wrap { background: var(--paper); }
+.theme-post .breadcrumb { background: var(--paper); border-bottom: 0; padding: 104px var(--gutter) 0; }
+.theme-post .breadcrumb-inner { justify-content: center; max-width: 760px; flex-wrap: wrap; color: var(--text-2); text-transform: none; letter-spacing: 0; font-size: .82rem; font-weight: 400; }
+.theme-post .breadcrumb-inner a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--rule); }
+.theme-post .breadcrumb-inner a:hover { color: var(--text); }
+.theme-post .breadcrumb-sep { color: var(--rule); }
+
+.theme-post .article-layout { display: block; max-width: calc(760px + var(--gutter) * 2); }
+.theme-post .article-body { padding: clamp(1.6rem, 3vw, 2.4rem) 0 3rem; max-width: 720px; margin: 0 auto; }
+.theme-post .toc-sidebar { display: none; }
+
+.theme-post .post-title { text-align: center; color: var(--text); font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.06; margin: 0 auto 1.2rem; max-width: 22ch; }
+.theme-post .post-title em { color: inherit; }
+.theme-post .post-intro { text-align: center; border: 0; padding: 0; margin: 0 auto 1.1rem; max-width: 54ch; font-size: 1.12rem; line-height: 1.7; font-style: italic; color: var(--text-2); }
+.theme-post .post-meta-bar { background: none; border: 0; padding: 0; }
+.theme-post .post-meta-inner { justify-content: center; padding: 0 0 1.8rem; gap: .55rem; }
+.theme-post .pm-cat, .theme-post .pm-date, .theme-post .pm-read { background: none; padding: 0; color: var(--text-2); text-transform: none; letter-spacing: 0; font-size: .86rem; font-weight: 400; }
+.theme-post .pm-sep { color: var(--rule); }
+
+/* the cover photo, now inside the column */
+.theme-post figure.post-hero { position: relative; height: auto; min-height: 0; max-height: none; margin: 0 0 1.4rem; background: var(--stone); overflow: hidden; border-radius: 3px; }
+.theme-post figure.post-hero .post-hero-img { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* trip facts: a quiet stone strip under the photo */
+.theme-post .trip-stats { background: var(--stone); border: 0; border-radius: 3px; padding: 0 1.2rem; margin: 0 0 2rem; }
+.theme-post .trip-stats-inner { justify-content: center; flex-wrap: wrap; }
+.theme-post .ts-item { border-right-color: var(--stone-2); padding: .85rem 1.2rem; }
+.theme-post .ts-item:first-child { padding-left: 1.2rem; }
+.theme-post .ts-label { color: var(--text-2); }
+.theme-post .ts-value, .theme-post .ts-value em { color: var(--text); }
+@media (max-width: 600px) {
+  .theme-post .trip-stats-inner { justify-content: flex-start; overflow: visible; }
+  .theme-post .ts-item { border-right: 0; padding: .6rem .6rem; flex: 1 1 45%; min-width: 0; }
+  .theme-post .ts-item:first-child { padding-left: .6rem; }
+  .theme-post .ts-value { white-space: normal; }
+}
+
+/* running text */
+.theme-post .p, .theme-post .article-body p { color: #36312B; }
+.theme-post .p { font-size: 1.04rem; line-height: 1.82; }
+.theme-post .article-body a:not([class]) { color: var(--amber); text-decoration: underline; }
+.theme-post .article-divider { border-top-color: var(--rule); }
+.theme-post .chapter-header { border-top: 0; justify-content: center; text-align: center; margin: 3.4rem 0 1.2rem; padding-top: 0; }
+.theme-post .chapter-title, .theme-post .h2 { text-align: center; color: var(--text); }
+.theme-post .chapter-title em, .theme-post .h2 em, .theme-post .h3 em { color: inherit; }
+.theme-post .h3 { color: var(--text); }
+.theme-post .img-full { background: none; }
+.theme-post .img-caption { color: var(--text-2) !important; }
+.theme-post .fact-table tr { border-bottom-color: var(--rule); }
+.theme-post .fact-table td:first-child { color: var(--text); }
+.theme-post .fact-table td:last-child { color: #36312B; }
+
+/* boxes: tinted, full borders, no dark panels */
+.theme-post .toc { background: none; border: 1px solid var(--rule) !important; border-radius: 3px !important; }
+.theme-post .toc-title { color: var(--text); }
+.theme-post .toc li::before { color: var(--amber); }
+.theme-post .toc a { color: var(--text); }
+.theme-post .toc a:hover { color: var(--amber); }
+.theme-post .tip-box, .theme-post .tip-box--gold, .theme-post .tip-box--warn { background: var(--stone); border: 0 !important; border-radius: 3px !important; }
+.theme-post .tip-content strong { color: var(--text); font-weight: 700; }
+.theme-post .tip-content p { color: #36312B; }
+.theme-post .highlight-box { background: var(--stone); border-radius: 3px; }
+.theme-post .highlight-box-label { color: var(--text); }
+.theme-post .highlight-box p { color: #36312B; }
+.theme-post .pullquote { background: none; border: 0 !important; border-top: 1px solid var(--rule) !important; border-bottom: 1px solid var(--rule) !important; border-radius: 0 !important; text-align: center; padding: 2rem 1rem; }
+.theme-post .pullquote::before { display: none; }
+.theme-post .pullquote p { color: var(--text); }
+.theme-post .gyg-box { background: #fff; border: 1px solid var(--rule); border-top: 1px solid var(--rule); border-radius: 3px; }
+.theme-post .gyg-box:hover { transform: none; box-shadow: 0 6px 20px rgba(31,28,24,.07); border-color: #C9C2B4; }
+.theme-post .gyg-label, .theme-post .gyg-cta { color: var(--amber); }
+.theme-post .nl-interrupt { background: var(--stone); border-radius: 3px; }
+.theme-post .nl-interrupt h3, .theme-post .nl-interrupt h3 em { color: var(--text); }
+.theme-post .nl-interrupt p { color: var(--text-2); }
+.theme-post .nl-interrupt-form input { background: #fff; border: 1px solid var(--stone-2); border-right: 0; color: var(--text); }
+.theme-post .nl-interrupt-form input::placeholder { color: #6E685E; }
+.theme-post .nl-interrupt-form button { background: var(--text); color: var(--paper); }
+.theme-post .share-strip { border-color: var(--rule); }
+.theme-post .share-label { color: var(--text-2); }
+.theme-post .share-btn { background: none; border-color: var(--rule); color: var(--text); }
+.theme-post .share-btn:hover { background: var(--text); color: var(--paper); border-color: var(--text); }
+.theme-post .ski-map { border-color: var(--rule); border-radius: 3px; }
+
+/* author */
+.theme-post .author-bio { max-width: 720px; margin: 0 auto; }
+.theme-post .author-bio-inner { background: var(--stone); border-radius: 3px; }
+.theme-post .author-info-label { color: var(--text-2); }
+.theme-post .author-info-name { color: var(--text); }
+.theme-post .author-info-bio { color: #36312B; }
+.theme-post .author-avatar { background: var(--text) !important; }
+
+/* keep reading: same clean cards as the blog page */
+.theme-light .related-s { background: var(--paper); border-top: 1px solid var(--rule); }
+.theme-light .related-title { color: var(--text); font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.theme-light .related-grid { gap: clamp(1.2rem, 2.4vw, 2rem); }
+.theme-light .related-card { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.theme-light .related-card:hover { transform: none; box-shadow: none; }
+.theme-light .related-img { height: auto; aspect-ratio: 1 / 1; border-radius: 3px; background: var(--stone); }
+.theme-light .related-card:hover .related-img img { transform: scale(1.035); }
+.theme-light .related-body { padding: .95rem 0 0; }
+.theme-light .related-cat { display: none; }
+.theme-light .related-post-title { color: var(--text); font-size: 1.28rem; }
+.theme-light .related-card:hover .related-post-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.theme-light .related-exc { color: var(--text-2); font-size: .92rem; }
+.theme-light .related-read { color: var(--amber); text-transform: none; letter-spacing: 0; font-size: .85rem; }
+
+/* ski hub cards: photo, then writing underneath */
+.theme-light .ski-hub-grid { gap: clamp(1.2rem, 2.4vw, 2rem); }
+.theme-light .ski-hub-card { background: none; color: var(--text); padding: 0; border-radius: 0; box-shadow: none !important; transform: none !important; }
+.theme-light .ski-hub-card .shc-img { margin: 0 0 .95rem; height: auto; aspect-ratio: 4 / 3; border-radius: 3px; background: var(--stone); }
+.theme-light .ski-hub-card .shc-loc { color: var(--text-2); text-transform: none; letter-spacing: 0; font-size: .84rem; font-weight: 400; }
+.theme-light .ski-hub-card .shc-name { font-size: 1.4rem; margin: .2rem 0 .4rem; }
+.theme-light .ski-hub-card .shc-name em { color: inherit; }
+.theme-light .ski-hub-card:hover .shc-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.theme-light .ski-hub-card .shc-exc { color: var(--text-2); font-size: .92rem; }
+.theme-light .ski-hub-card .shc-train { color: var(--text-2); }
+.theme-light .ski-hub-card .shc-go { color: var(--amber); text-transform: none; letter-spacing: 0; font-size: .85rem; }
+
+/* post pages define their own nav: match it to the light nav */
+.theme-post #nav { padding-top: 1rem; padding-bottom: 1rem; }
+.theme-post .nav-links a { font-family: var(--ff-ui); }
+
+/* ════════════════════════════════════════════════════════════
+   HOMEPAGE AND OTHER PAGES BUILT ON style.css  (body.theme-flip)
+   style.css paints dark sections with var(--ink) and light text with
+   var(--parchment). Swapping the variables turns those sections light.
+   Sections that were already light get the original roles back.
+   ════════════════════════════════════════════════════════════ */
+.theme-flip {
+  --ink: #FBFAF7; --ink-2: #EEEAE2; --ink-3: #E3DED3;
+  --parchment: #1F1C18; --cream: #F4F1EA; --white: #FFFFFF;
+  --gold: #8A520F; --gold-lt: #8A520F; --gold-dk: #7E4A0E;
+  --teal: #8A520F; --teal-dk: #7E4A0E;
+  --coral: #1F1C18; --coral-lt: #3A352E;
+  --sky: #59544C; --sky-lt: #59544C;
+  --smoke: #59544C; --mist: #59544C;
+  --border: #DCD6CA;
+}
+.theme-flip [style*="background:var(--parchment)"], .theme-flip [style*="background: var(--parchment)"],
+.theme-flip .nl-s, .theme-flip .nl2-s, .theme-flip .blog-s, .theme-flip .aud-s, .theme-flip .proc-s,
+.theme-flip .insider-s, .theme-flip .bp-money-s, .theme-flip .first-post-s {
+  --parchment: #EEEAE2; --ink: #1F1C18; --ink-2: #2A2622; --white: #FFFFFF;
+  background-color: #EEEAE2;
+}
+/* light text that was hard-coded for dark backgrounds */
+.theme-flip .h-display, .theme-flip .pg-title { color: var(--text); }
+.theme-flip .h-display em, .theme-flip .pg-title em { color: inherit; }
+.theme-flip .pg-hero { min-height: 0; padding: calc(106px + clamp(1.5rem, 3vw, 2.5rem)) var(--gutter) clamp(1.8rem, 3.5vw, 2.6rem); }
+.theme-flip .pg-hero-bg, .theme-flip .pg-hero-dots, .theme-flip .pg-hero-rule { display: none; }
+.theme-flip .pg-title { font-size: clamp(2.4rem, 5.2vw, 3.8rem); line-height: 1.02; }
+.theme-flip .pg-subtitle { color: var(--text-2); font-size: 1.05rem; }
+.theme-flip .clip-top, .theme-flip .clip-bottom { clip-path: none; margin-top: 0; }
+.theme-flip .btn-coral, .theme-flip .btn-sky { box-shadow: none; }
+.theme-flip .btn::after { display: none; }
+.theme-flip .btn-wire { color: var(--text); border-color: var(--text); }
+.theme-flip .btn-wire:hover { color: var(--amber); border-color: var(--amber); }
+.theme-flip input, .theme-flip textarea, .theme-flip select { color: var(--text); }
+
+/* ── page headers that used dark gradients ── */
+.theme-flip .ph { background: var(--paper); min-height: 0; padding: calc(106px + clamp(1.5rem, 3vw, 2.5rem)) var(--gutter) clamp(1.8rem, 3.5vw, 2.6rem); }
+.theme-flip .ph::before { display: none; }
+.theme-flip .ph-title { color: var(--text); }
+.theme-flip .ph-title em { color: inherit; }
+.theme-flip .ph-sub { color: var(--text-2); }
+
+/* ── homepage hero: photo without the dark fade ── */
+.theme-flip .ih-right::after { background: none; }
+.theme-flip .ih-right img { border-radius: 0; }
+.theme-flip .ih-location { background: rgba(251,250,247,.9); color: var(--text); border-color: var(--rule); backdrop-filter: none; }
+
+/* ── homepage blog grid: photo, then writing underneath ── */
+.theme-flip .blog-s { background: var(--paper) !important; }
+.theme-flip .blog-card { background: none; border: 0; border-radius: 0; overflow: visible; transform: none !important; box-shadow: none !important; }
+.theme-flip .blog-card-img { border-radius: 3px; aspect-ratio: 4 / 3; transition: opacity .3s; }
+.theme-flip .blog-card:hover .blog-card-img { opacity: .9; }
+.theme-flip .blog-card-body { padding: .95rem 0 0; }
+.theme-flip .blog-card-tag { display: none; }
+.theme-flip .blog-card-title { color: var(--text); font-size: 1.28rem; }
+.theme-flip .blog-card--featured .blog-card-title { font-size: 1.5rem; }
+.theme-flip .blog-card:hover .blog-card-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.theme-flip .blog-card-desc { color: var(--text-2); font-size: .92rem; }
+.theme-flip .blog-card-arr { color: var(--amber); text-transform: none; letter-spacing: 0; font-size: .85rem; }
+
+/* ── about: latest post feature ── */
+.theme-flip .first-post-s { background: var(--paper) !important; }
+.theme-flip .fp-card { box-shadow: none; border-radius: 3px; transform: none !important; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+.theme-flip .fp-img { border-radius: 3px; }
+.theme-flip .fp-img-overlay { display: none; }
+.theme-flip .fp-body { background: none; padding: 0; color: var(--text); }
+.theme-flip .fp-body * { color: var(--text-2); }
+.theme-flip .fp-body h2, .theme-flip .fp-body h3, .theme-flip .fp-body [class*="title"] { color: var(--text) !important; }
+.theme-flip .fp-body [class*="read"], .theme-flip .fp-body [class*="cta"], .theme-flip .fp-body [class*="arr"] { color: var(--amber) !important; }
+.theme-flip .fp-eyebrow { display: none; }
+
+/* ── cards drawn with background:var(--ink) inside light bands ── */
+.theme-flip [style*="background:var(--parchment)"] [style*="background:var(--ink)"] { background: #fff !important; border: 1px solid var(--rule); color: var(--text); }
+.theme-flip [style*="background:var(--parchment)"] [style*="background:var(--ink)"] * { --parchment: #1F1C18; --smoke: #59544C; --mist: #59544C; }
+
+/* ── destinations: country card text under the photo ── */
+.theme-flip .country-card { border-radius: 3px; background: none; overflow: visible; height: auto !important; }
+.theme-flip .country-card-img { position: static !important; height: auto !important; aspect-ratio: 4 / 3; border-radius: 3px; }
+.theme-flip .cc-ov { position: static; background: none; padding: .95rem 0 0; }
+.theme-flip .cc-status { display: none; }
+.theme-flip .cc-name { color: var(--text); font-size: 1.4rem; }
+.theme-flip .cc-desc { color: var(--text-2); font-size: .92rem; }
+.theme-flip .cc-arr { opacity: 1; transform: none; color: var(--amber); text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.theme-flip .cc-soon { border-color: var(--rule); background: none; height: auto; aspect-ratio: 4 / 3; }
+.theme-flip .cc-soon-text { color: var(--text-2); }
+
+/* ── generic hard-coded light-on-dark tints ── */
+.theme-flip [style*="background:rgba(245,239,224,.03)"], .theme-flip [style*="background:rgba(245,239,224,0.03)"] { background: #fff !important; border-color: var(--rule) !important; }
+.theme-flip .icon-tile { color: var(--amber); background: rgba(138,82,15,.08); border-color: rgba(138,82,15,.2); }
+.theme-flip .country-card { border: 0; transform: none !important; box-shadow: none !important; }
+.theme-flip .country-card:hover .cc-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+
+/* ── forms on light pages ── */
+.theme-flip .f-label { color: var(--text); }
+.theme-flip .f-input, .theme-flip .f-select, .theme-flip .f-textarea { background: #fff; border: 1px solid var(--stone-2); color: var(--text); border-radius: 3px; }
+.theme-flip .f-input:focus, .theme-flip .f-select:focus, .theme-flip .f-textarea:focus { background: #fff; border-color: var(--text); }
+.theme-flip .f-input::placeholder, .theme-flip .f-textarea::placeholder { color: #6E685E; }
+.theme-flip .f-select option { background: #fff; color: var(--text); }
+
+/* ── teal-tinted boxes become stone (one accent colour only) ── */
+.theme-flip [style*="rgba(14,191,184"] { background: var(--stone) !important; border-color: var(--stone-2) !important; color: var(--text); }
+.theme-flip [style*="rgba(14,191,184"] [style*="color:var(--teal)"], .theme-flip [style*="rgba(14,191,184"] [style*="color: var(--teal)"] { color: var(--text) !important; }
+.theme-flip .summary-box { background: var(--stone); border-color: var(--stone-2); }
+
+/* ── newsletter and support strips ── */
+.theme-light .nl-form button { background: var(--text); color: var(--paper); }
+.theme-light .nl-form button:hover { background: #3A352E; }
+.theme-light .nl-form input::placeholder { color: #6E685E; }
+.theme-light .nl-s p { color: var(--text-2); }
+.theme-light [style*="color:#7A8090"] { color: var(--text-2) !important; }
+.theme-post [style*="background:var(--parchment)"] { background: var(--stone) !important; }
+.theme-post .ski-map-note { opacity: 1; color: var(--text-2); }
+.theme-post .ski-map-note a { color: var(--text-2); }
+.theme-light .btn-gold, .theme-light .btn-gold:hover { box-shadow: none; }

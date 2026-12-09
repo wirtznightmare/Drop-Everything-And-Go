@@ -70,12 +70,12 @@
   font-size: 0.7rem;
   letter-spacing: .06em;
   text-transform:uppercase;
-  color:rgba(245,239,224,.6);
+  color:var(--smoke);
   background:rgba(11,13,16,.55);
   backdrop-filter:blur(8px);
   padding:.4rem .8rem;
   border-radius:100px;
-  border:1px solid rgba(245,239,224,.1); font-stretch: 87.5%; font-weight: 600; }
+  border:1px solid var(--border); font-stretch: 87.5%; font-weight: 600; }
 .ih-tag{
   font-family:var(--ff-mono);
   font-size: 0.7rem;
@@ -118,7 +118,7 @@
   gap:2rem;
   margin-top:3rem;
   padding-top:2rem;
-  border-top:1px solid rgba(245,239,224,.08);
+  border-top:1px solid var(--border);
   flex-wrap:wrap;
 }
 .ih-stat-n{
@@ -133,7 +133,7 @@
   font-size: 0.7rem;
   letter-spacing: .06em;
   text-transform:uppercase;
-  color:rgba(245,239,224,.35);
+  color:var(--smoke);
   margin-top:.2rem; font-stretch: 87.5%; font-weight: 600; }
 
 /* ── BLOG SECTION ── */
@@ -150,7 +150,7 @@
   border-radius:var(--r-md);
   overflow:hidden;
   background:var(--ink);
-  border:1px solid rgba(245,239,224,.07);
+  border:1px solid var(--border);
   transition:transform .35s var(--ease-spring),box-shadow .35s;
   position:relative;
 }
@@ -306,8 +306,9 @@
 <script src="consent.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="light.css">
 </head>
-<body>
+<body class="theme-light theme-flip">
 <div id="progress-bar"></div>
 
 <div class="ck" id="ck">
@@ -316,14 +317,14 @@
 </div>
 
 <div class="ann-bar">
-  <a href="salzburg.html">
+  <a href="blog/athens.html">
     <span class="ann-badge">LATEST</span>
-    5 Days in Salzburg on a Budget
+    What I Got Up To in Athens
     <span class="ann-arr">→</span>
   </a>
 </div>
 <nav id="nav">
-  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="journeys.html">Destinations</a></li>
     <li><a href="ski.html">Ski</a></li>
@@ -461,13 +462,13 @@
 <section class="s" style="background:var(--ink);">
   <div class="why-grid" style="max-width:1260px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">
 
-    <div style="padding:1.8rem;background:rgba(245,239,224,.03);border:1px solid rgba(245,239,224,.07);border-radius:var(--r-md);">
+    <div style="padding:1.8rem;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);">
       <div class="icon-tile"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
       <div style="font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--parchment);margin-bottom:.5rem;font-stretch:112%;">Real trip reports</div>
       <p style="font-size:.8rem;color:var(--smoke);line-height:1.75;">Salzburg, the Salzburg Card, Hallstatt, Lapland and Athens so far. I write these from my own trips, with what things cost and what I'd skip next time.</p>
     </div>
 
-    <div style="padding:1.8rem;background:rgba(245,239,224,.03);border:1px solid rgba(245,239,224,.07);border-radius:var(--r-md);">
+    <div style="padding:1.8rem;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);">
       <div class="icon-tile"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 0 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></div>
       <div style="font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--parchment);margin-bottom:.5rem;font-stretch:112%;">Booking links</div>
       <p style="font-size:.8rem;color:var(--smoke);line-height:1.75;">Guides link to tours on GetYourGuide, flights on Kiwi.com and eSIMs from Saily. It costs you the same, and the small commission I get keeps the site running.</p>
