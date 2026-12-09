@@ -369,3 +369,20 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 /* Footer: who's behind the site */
 .ft-bottom .ft-indie { max-width: 62ch; line-height: 1.6; font-size: .8rem; color: var(--text-2); }
 .theme-light .ft-bottom { gap: .8rem 3rem; flex-wrap: wrap; }
+
+/* ── Homepage map: everywhere I've written about ── */
+.map-s { background: var(--paper); padding: clamp(3rem, 6vw, 5rem) var(--gutter); border-top: 1px solid var(--rule); }
+.map-wrap { max-width: 1260px; margin: 0 auto; }
+.map-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .6rem 3rem; margin-bottom: clamp(1.2rem, 2.6vw, 1.8rem); }
+.map-head h2 { font-family: var(--ff-display); font-weight: 700; font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.05; color: var(--text); }
+.map-head p { color: var(--text-2); line-height: 1.6; max-width: 44ch; }
+.map-box { height: clamp(380px, 62vh, 600px); background: var(--stone); border-radius: 3px; border: 1px solid var(--rule); z-index: 0; }
+.map-box .leaflet-popup-content { margin: .8rem 1rem; font-family: var(--ff-text); }
+.map-box .mp-name { display: block; font-family: var(--ff-display); font-size: 1.05rem; color: var(--text); margin-bottom: .35rem; }
+.map-box .mp-link { display: block; color: var(--amber); font-weight: 600; font-size: .88rem; padding: .15rem 0; }
+.map-list { margin-top: 1rem; color: var(--text-2); }
+.map-list summary { cursor: pointer; font-weight: 600; font-size: .92rem; color: var(--text); width: max-content; }
+.map-list ul { list-style: none; margin-top: .8rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem 3rem; font-size: .92rem; line-height: 1.5; }
+.map-list strong { color: var(--text); margin-right: .3rem; }
+.map-list a { color: var(--amber); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .18em; }
+@media (max-width: 600px) { .map-list ul { grid-template-columns: 1fr; } }
