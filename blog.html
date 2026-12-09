@@ -2,50 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="description" content="Real travel writing from 40+ countries. Budget routes, destination deep-dives and the things no guidebook tells you."/>
+<meta name="description" content="Every trip write-up, city guide and ski guide on Drop Everything And Go, from places I've actually been. Search by country, city or ski resort."/>
 <title>Travel Blog | Honest Stories, Routes & Tips | Drop Everything And Go</title>
 <meta property="og:image" content="https://dropeverythingandgo.com/og-deag.png"/>
 <link rel="stylesheet" href="style.css"/>
 <style>
-.bg-s{background:var(--ink);}
-.bl-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:4rem;}
-.bl-filters{display:flex;gap:.6rem;flex-wrap:wrap;}
-.bf{background:rgba(245,239,224,.05);border:1px solid rgba(245,239,224,.1);border-radius:100px;padding:.42rem 1.1rem;font-family:var(--ff-mono);font-size: 0.7rem;font-weight:500;letter-spacing: .06em;text-transform:uppercase;color:var(--smoke);transition:all .3s; font-stretch: 87.5%; font-weight: 600; }
-.bf:hover,.bf.on{background:var(--gold);border-color:var(--gold);color:var(--ink);}
-.bl-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
-.bl-card{background:rgba(245,239,224,.03);border:1px solid rgba(245,239,224,.07);border-radius:var(--r-md);overflow:hidden;display:block;transition:border-color .3s,transform .4s var(--ease-spring),box-shadow .4s;}
-.bl-card:hover{border-color:rgba(200,145,42,.3);transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.3);}
-.bl-img{height:215px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;}
-.bl-badge{position:absolute;top:1rem;left:1rem;font-family:var(--ff-mono);font-size: 0.7rem;letter-spacing: .06em;text-transform:uppercase;padding:.28rem .7rem;border-radius:var(--r-xs); font-stretch: 87.5%; font-weight: 600; }
-.bl-body{padding:1.8rem;}
-.bl-meta{display:flex;gap:.9rem;align-items:center;margin-bottom:.8rem;}
-.bl-cat{font-family:var(--ff-mono);font-size: 0.7rem;font-weight:500;letter-spacing: .06em;text-transform:uppercase;color:var(--teal); font-stretch: 87.5%; font-weight: 600; }
-.bl-reg{font-size:.73rem;color:var(--smoke);}
-.bl-title{font-family:var(--ff-display);font-size:1.2rem;font-weight:700;color:var(--parchment);letter-spacing:-.01em;line-height:1.22;margin-bottom:.65rem; font-stretch: 112%; }
-.bl-exc{font-size:.83rem;color:var(--smoke);line-height:1.7;margin-bottom:1.2rem;}
-.bl-read{font-family:var(--ff-mono);font-size: 0.7rem;letter-spacing: .06em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.4rem;transition:gap .3s; font-stretch: 87.5%; font-weight: 600; }
-.bl-card:hover .bl-read{gap:.8rem;}
-.adv-s{background:var(--ink-2);}
-.adv-intro{max-width:680px;margin:0 auto 4rem;text-align:center;}
-.adv-intro p{font-size:.94rem;color:var(--smoke);line-height:1.78;margin-top:.9rem;}
-.adv-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
-.soon-c{background:rgba(245,239,224,.03);border:1px solid rgba(245,239,224,.06);border-radius:var(--r-md);overflow:hidden;opacity:.72;}
-.soon-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;}
-.soon-body{padding:1.6rem;}
-.soon-t{font-family:var(--ff-display);font-size:1.15rem;font-weight:700;color:var(--parchment);margin-bottom:.5rem; font-stretch: 112%; }
-.soon-lbl{font-family:var(--ff-mono);font-size: 0.7rem;letter-spacing: .06em;color:var(--teal);font-style:italic; font-stretch: 87.5%; font-weight: 600; }
-.nl2-s{background:var(--parchment);padding:5rem var(--gutter);text-align:center;}
-.nl2-box{max-width:500px;margin:0 auto;}
-.nl2-box h3{font-family:var(--ff-display);font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:.5rem; font-stretch: 112%; }
-.nl2-box p{font-size:.93rem;color:#6A7080;margin-bottom:2rem;line-height:1.75;}
-@media(max-width:1024px){.bl-grid,.adv-grid{grid-template-columns:1fr 1fr;}}
-@media(max-width:640px){.bl-grid,.adv-grid{grid-template-columns:1fr;}}
+/* Blog page (light redesign, Dec 2026) */
+.bp { --wrap: 1240px; }
+.bp-wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.bp-head { padding: calc(106px + clamp(1.5rem, 3vw, 2.5rem)) 0 clamp(1.8rem, 3.5vw, 2.6rem); }
+.bp-head h1 { font-size: clamp(2.4rem, 5.2vw, 3.8rem); line-height: 1.02; color: var(--text); max-width: 16ch; }
+.bp-head p { margin-top: 1rem; font-size: 1.05rem; line-height: 1.65; color: var(--text-2); max-width: 46ch; }
+.bp h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.08; color: var(--text); }
+.bp-sec { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+.bp-sec > .bp-wrap > h2 { margin-bottom: clamp(1.4rem, 3vw, 2rem); }
+
+/* Cards: just the photo, writing underneath */
+.pc { display: block; color: var(--text); }
+.pc-img { aspect-ratio: 1 / 1; overflow: hidden; background: var(--stone); border-radius: 3px; }
+.pc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.pc:hover .pc-img img { transform: scale(1.035); }
+.pc-title { display: block; margin-top: .95rem; font-family: var(--ff-display); font-weight: 700; font-size: 1.28rem; line-height: 1.18; text-wrap: balance; }
+.pc:hover .pc-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.pc-exc { display: block; margin-top: .5rem; font-size: .92rem; line-height: 1.6; color: var(--text-2); }
+.pc-more { display: inline-block; margin-top: .7rem; font-size: .85rem; font-weight: 600; color: var(--amber); }
+.pc-more span { display: inline-block; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.pc:hover .pc-more span { transform: translateX(4px); }
+
+/* Favourite places: five tall photos in a row, swipeable on phones */
+.fav-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.9rem, 1.6vw, 1.4rem); }
+.fav-row .pc-img { aspect-ratio: 3 / 4; }
+.fav-row .pc-title { font-size: 1.08rem; }
+.fav-row .pc-exc { font-size: .84rem; margin-top: .25rem; }
+
+/* Search band */
+.find { background: var(--stone); padding: clamp(2.6rem, 5vw, 4rem) 0; }
+.find .bp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem 4rem; align-items: center; }
+.find p { margin-top: .6rem; color: var(--text-2); line-height: 1.6; max-width: 38ch; }
+.find-box { position: relative; }
+.find-box svg { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--text-2); pointer-events: none; }
+.find-box input {
+  width: 100%; padding: 1.05rem 1.2rem 1.05rem 3.1rem;
+  font: 400 1.02rem/1.2 var(--ff-text); color: var(--text);
+  background: var(--paper); border: 1px solid var(--stone-2); border-radius: 3px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.find-box input::placeholder { color: #6E685E; }
+.find-box input:hover { border-color: #C9C2B4; }
+.find-box input:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 3px rgba(31,28,24,.08); }
+.find-box input::-webkit-search-cancel-button { cursor: pointer; }
+.find-try { margin-top: .85rem; font-size: .88rem; color: var(--text-2); }
+.find-try button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .2em; }
+.find-try button:hover { text-decoration-color: var(--text); }
+
+/* Results and latest posts */
+.post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 3.4vw, 3rem) clamp(1.2rem, 2.4vw, 2rem); }
+.res-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 3vw, 2rem); }
+.res-head button { background: none; border: 0; font: inherit; font-size: .9rem; font-weight: 600; color: var(--amber); text-decoration: underline; text-underline-offset: .2em; }
+.res-empty { max-width: 52ch; color: var(--text-2); line-height: 1.7; }
+.res-empty a { color: var(--amber); text-decoration: underline; }
+#results[hidden] { display: none; }
+
+/* Still to write up: a plain list */
+.soon-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; border-top: 1px solid var(--rule); }
+.soon-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.soon-list strong { font-family: var(--ff-display); font-weight: 700; font-size: 1.12rem; }
+.soon-list span { font-size: .86rem; color: var(--text-2); white-space: nowrap; }
+.soon-intro { margin: -.6rem 0 1.6rem; color: var(--text-2); line-height: 1.7; max-width: 60ch; }
+
+/* Newsletter */
+.nl3 { border-top: 1px solid var(--rule); padding: clamp(2.8rem, 5vw, 4rem) 0; }
+.nl3 .bp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; align-items: center; }
+.nl3 p { margin-top: .5rem; color: var(--text-2); }
+.nl3 form { display: flex; gap: .6rem; }
+.nl3 input { flex: 1; min-width: 0; padding: .95rem 1.1rem; font: 400 1rem var(--ff-text); color: var(--text); background: #fff; border: 1px solid var(--stone-2); border-radius: 3px; }
+.nl3 input:focus { outline: none; border-color: var(--text); }
+.nl3 button { padding: .95rem 1.5rem; border: 0; border-radius: 3px; background: var(--text); color: var(--paper); font: 600 .92rem var(--ff-ui); transition: background .2s; }
+.nl3 button:hover { background: #3A352E; }
+
+@media (max-width: 1024px) {
+  .fav-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 34%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; scrollbar-width: thin; }
+  .fav-row > * { scroll-snap-align: start; }
+  .post-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .find .bp-wrap, .nl3 .bp-wrap { grid-template-columns: 1fr; }
+  .soon-list { grid-template-columns: 1fr; }
+  .bp-head { padding-top: calc(92px + 1.5rem); }
+}
+@media (max-width: 600px) {
+  .fav-row { grid-auto-columns: 62%; }
+  .post-grid { grid-template-columns: 1fr; }
+  .nl3 form { flex-direction: column; }
+}
 </style>
 <link rel="canonical" href="https://dropeverythingandgo.com/blog.html"/>
 <script src="consent.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
-</head><body><div id="progress-bar"></div>
+<link rel="stylesheet" href="light.css">
+</head><body class="theme-light"><div id="progress-bar"></div>
 <div class="ck" id="ck">
   <p class="ck-text">We use analytics and affiliate cookies to see how the site is used. Nothing non-essential loads unless you accept. <a href="privacy.html#cookies">Cookie policy</a></p>
   <div class="ck-btns"><button class="ck-acc" onclick="ckAccept()">Accept</button><button class="ck-dec" onclick="ckDecline()">Decline</button></div>
@@ -58,7 +114,7 @@
   </a>
 </div>
 <nav id="nav">
-  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="journeys.html">Destinations</a></li>
     <li><a href="ski.html">Ski</a></li>
@@ -77,101 +133,144 @@
   <li><a href="services.html">Services</a></li>
   <li><a href="contact.html" class="nav-cta" style="margin-top:.5rem">Get in Touch</a></li>
 </ul>
-<div class="pg-hero">
-  <div class="pg-hero-bg"></div><div class="pg-hero-dots"></div>
-  <div class="pg-hero-content">
-    <h1 class="pg-title">Everything I've <em>written so far</em></h1>
-    <p class="pg-subtitle">Trip write-ups and guides from places I've actually been, with what it all cost.</p>
+<main class="bp">
+<header class="bp-head">
+  <div class="bp-wrap">
+    <h1>Everything I've written so far</h1>
+    <p>Trip write-ups and guides from places I've actually been, with what it all cost.</p>
   </div>
-  <div class="pg-hero-rule"></div>
-</div>
-<section class="s" style="background:var(--ink);padding:4rem var(--gutter);">
-  <div style="max-width:1300px;margin:0 auto;">
-    <a href="blog/athens.html" class="bl-card rv" style="display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:0 auto;text-decoration:none;">
-      <div class="bl-img" style="height:auto;min-height:300px;background:var(--ink-2);">
-        <img src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:center 60%;"/>
-        <span class="bl-badge" style="background:var(--gold);color:var(--ink);">New</span>
-      </div>
-      <div class="bl-body" style="display:flex;flex-direction:column;justify-content:center;">
-        <div class="bl-meta"><span class="bl-cat">City Break</span><span class="bl-reg">Greece · 5 days</span></div>
-        <h2 class="bl-title" style="font-size:1.5rem;">What I Got Up To in Athens</h2>
-        <p class="bl-exc">A guided tour of the Acropolis, a day on the beach at Glyfada, and a pirate ship to Agistri and Aegina (pistachio island).</p>
-        <span class="bl-read">Read the post &rarr;</span>
-      </div>
-    </a>
+</header>
 
-    <a href="lapland.html" class="bl-card rv" style="display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:1.5rem auto 0;text-decoration:none;">
-      <div class="bl-img" style="height:auto;min-height:300px;background:var(--ink-2);">
-        <img src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
-      </div>
-      <div class="bl-body" style="display:flex;flex-direction:column;justify-content:center;">
-        <div class="bl-meta"><span class="bl-cat">Winter Trip</span><span class="bl-reg">Finland · Lapland</span></div>
-        <h2 class="bl-title" style="font-size:1.5rem;">Finnish Lapland in Winter: What We Got Up To in Ylläs</h2>
-        <p class="bl-exc">The Northern Lights, snowmobiles at dusk, fat bikes, a sauna in the Airbnb and one (not enough) day of night skiing.</p>
-        <span class="bl-read">Read the post &rarr;</span>
-      </div>
-    </a>
-    <a href="salzburg.html" class="bl-card rv" style="display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:1.5rem auto 0;text-decoration:none;">
-      <div class="bl-img" style="height:auto;min-height:300px;background:var(--ink-2);">
-        <img src="blog/salzburg%20images/SnowySalzburg.jpg" alt="Salzburg in winter snow" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
-        <span class="bl-badge" style="background:var(--gold);color:var(--ink);">Live now</span>
-      </div>
-      <div class="bl-body" style="display:flex;flex-direction:column;justify-content:center;">
-        <div class="bl-meta"><span class="bl-cat">City Break</span><span class="bl-reg">Austria · 5 days</span></div>
-        <h2 class="bl-title" style="font-size:1.5rem;">5 Days in Salzburg on a Budget</h2>
-        <p class="bl-exc">Five days in March on a budget: the Hallstatt day trip, whether the Salzburg Card is worth it, what it all cost, and the walk up Gaisberg that turned out to be the best bit.</p>
-        <span class="bl-read">Read the full post &rarr;</span>
-      </div>
-    </a>
-    <a href="salzburg-card.html" class="bl-card rv" style="display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:1.5rem auto 0;text-decoration:none;">
-      <div class="bl-img" style="height:auto;min-height:300px;background:var(--ink-2);">
-        <img src="images/salzburg-card/monchsberg-view.jpg" alt="Salzburg old town and the fortress from the Mönchsberg" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
-        <span class="bl-badge" style="background:var(--gold);color:var(--ink);">New</span>
-      </div>
-      <div class="bl-body" style="display:flex;flex-direction:column;justify-content:center;">
-        <div class="bl-meta"><span class="bl-cat">City Guide</span><span class="bl-reg">Austria · Salzburg</span></div>
-        <h2 class="bl-title" style="font-size:1.5rem;">I Bought the Salzburg Card. Here's Exactly What I Used It For</h2>
-        <p class="bl-exc">The fortress, the DomQuartier, the Mönchsberg lift and a free beer at Stiegl on one rainy day, plus what it costs and whether it's worth it.</p>
-        <span class="bl-read">Read the post &rarr;</span>
-      </div>
-    </a>
-    <a href="hallstatt.html" class="bl-card rv" style="display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:1.5rem auto 0;text-decoration:none;">
-      <div class="bl-img" style="height:auto;min-height:300px;background:var(--ink-2);">
-        <img src="blog/salzburg images/Hallstatt.jpg" alt="Hallstatt on the edge of the lake" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
-        <span class="bl-badge" style="background:var(--gold);color:var(--ink);">Live now</span>
-      </div>
-      <div class="bl-body" style="display:flex;flex-direction:column;justify-content:center;">
-        <div class="bl-meta"><span class="bl-cat">Day Trip</span><span class="bl-reg">Austria · from Salzburg</span></div>
-        <h2 class="bl-title" style="font-size:1.5rem;">Is Hallstatt Overrated? I Went to Find Out</h2>
-        <p class="bl-exc">The day trip from Salzburg by train and ferry, what to do in three or four hours, and why the way you arrive matters so much.</p>
-        <span class="bl-read">Read the post &rarr;</span>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="s adv-s">
-  <div class="s-inner">
-    <div class="adv-intro rv"><h2 class="h-display">The ones I'm still writing up</h2><p style="color:var(--smoke);max-width:560px;margin:.8rem auto 0;line-height:1.78;">These are the trips I'm planning at the moment. Once I've been, seen it properly and eaten enough of the local food to have an opinion, the guide goes up.</p></div>
-    <div class="adv-grid">
-      <div class="soon-c rv"><div class="soon-top"><span class="bl-badge" style="background:rgba(14,191,184,.85);color:var(--ink)">Coming Soon</span></div><div class="soon-body"><div class="bl-meta"><span class="bl-cat">Hidden Gems</span><span class="bl-reg">Europe · Balkans</span></div><h4 class="soon-t">Montenegro and the Bay of Kotor</h4><p class="soon-lbl">Trip planned, guide to follow</p></div></div>
-      <div class="soon-c rv rv1"><div class="soon-top"><span class="bl-badge" style="background:rgba(14,191,184,.85);color:var(--ink)">Coming Soon</span></div><div class="soon-body"><div class="bl-meta"><span class="bl-cat">City Breaks</span><span class="bl-reg">Africa · Morocco</span></div><h4 class="soon-t">Marrakech: Navigating the Medina</h4><p class="soon-lbl">Trip planned, guide to follow</p></div></div>
-      <div class="soon-c rv"><div class="soon-top"><span class="bl-badge" style="background:rgba(14,191,184,.85);color:var(--ink)">Coming Soon</span></div><div class="soon-body"><div class="bl-meta"><span class="bl-cat">Hidden Gems</span><span class="bl-reg">Europe · Netherlands</span></div><h4 class="soon-t">Beyond Amsterdam: Giethoorn</h4><p class="soon-lbl">Trip planned, guide to follow</p></div></div>
-      <div class="soon-c rv rv1"><div class="soon-top"><span class="bl-badge" style="background:rgba(14,191,184,.85);color:var(--ink)">Coming Soon</span></div><div class="soon-body"><div class="bl-meta"><span class="bl-cat">Hidden Gems</span><span class="bl-reg">Europe · Balkans</span></div><h4 class="soon-t">Slovenia, Lake Bled and beyond</h4><p class="soon-lbl">Trip planned, guide to follow</p></div></div>
-      <div class="soon-c rv rv2"><div class="soon-top"><span class="bl-badge" style="background:rgba(14,191,184,.85);color:var(--ink)">Coming Soon</span></div><div class="soon-body"><div class="bl-meta"><span class="bl-cat">City Breaks</span><span class="bl-reg">Europe · Hungary</span></div><h4 class="soon-t">Budapest: Baths, Ruin Bars &amp; the Danube</h4><p class="soon-lbl">Trip planned, guide to follow</p></div></div>
+<section class="bp-sec" style="padding-top:0" aria-labelledby="fav-h">
+  <div class="bp-wrap">
+    <h2 id="fav-h">Some of my favourite places</h2>
+    <div class="fav-row">
+      <a class="pc" href="lapland.html">
+        <div class="pc-img"><img src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" loading="lazy" decoding="async"></div>
+        <span class="pc-title">Finnish Lapland</span>
+        <span class="pc-exc">Northern Lights and night skiing</span>
+      </a>
+      <a class="pc" href="blog/athens.html">
+        <div class="pc-img"><img src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <span class="pc-title">Athens and the islands</span>
+        <span class="pc-exc">Acropolis, beaches, a pirate ship</span>
+      </a>
+      <a class="pc" href="countries/austria.html">
+        <div class="pc-img"><img src="blog/salzburg%20images/Gaisberg.jpg" alt="The Salzburg valley and the Alps from the Gaisberg" loading="lazy" decoding="async"></div>
+        <span class="pc-title">Austria</span>
+        <span class="pc-exc">Salzburg, Hallstatt and the Alps</span>
+      </a>
+      <a class="pc" href="ski/les-gets.html">
+        <div class="pc-img"><img src="images/ski/les-gets/cover.jpg" alt="Snowy pistes above Les Gets" loading="lazy" decoding="async" style="object-position:center 40%"></div>
+        <span class="pc-title">Les Gets &amp; Morzine</span>
+        <span class="pc-exc">Seven ski trips and counting</span>
+      </a>
+      <a class="pc" href="ski/chamonix.html">
+        <div class="pc-img"><img src="images/ski/chamonix/cover.jpg" alt="The mountains above Chamonix in winter" loading="lazy" decoding="async" style="object-position:center 80%"></div>
+        <span class="pc-title">Chamonix</span>
+        <span class="pc-exc">Skiing under Mont Blanc</span>
+      </a>
     </div>
   </div>
 </section>
-<div class="nl2-s">
-  <div class="nl2-box rv">
-    <h3>Want the next guide in your inbox?</h3>
-    <p>I'll email you when a new guide goes up. No spam.</p>
-    <form style="display:flex;max-width:400px;margin:0 auto;" action="https://formspree.io/f/mjgelkpz" method="POST">
-      <input type="hidden" name="_subject" value="Newsletter Signup"/>
-      <input type="email" name="email" placeholder="Your email address" required style="flex:1;padding:.9rem 1.2rem;background:var(--white);border:1px solid rgba(11,13,16,.14);border-right:none;border-radius:var(--r-sm) 0 0 var(--r-sm);font-size:.88rem;color:var(--ink);outline:none;"/>
-      <button type="submit" style="background:var(--gold);color:var(--ink);border:none;border-radius:0 var(--r-sm) var(--r-sm) 0;padding:.9rem 1.4rem;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;">Subscribe</button>
+
+<section class="find" aria-labelledby="find-h">
+  <div class="bp-wrap">
+    <div>
+      <h2 id="find-h">Got somewhere in mind?</h2>
+      <p>Search every post and ski guide by country, city or resort.</p>
+    </div>
+    <form class="find-form" role="search" action="blog.html" method="get" onsubmit="return false">
+      <label for="q" class="sr-only">Search the blog</label>
+      <div class="find-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Try a country, city or ski resort" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="find-try">Popular: <button type="button" data-q="Austria">Austria</button>, <button type="button" data-q="Lapland">Lapland</button>, <button type="button" data-q="Ski">Ski</button>, <button type="button" data-q="Greece">Greece</button></p>
     </form>
   </div>
-</div>
+</section>
+
+<section class="bp-sec" id="results" hidden aria-live="polite">
+  <div class="bp-wrap">
+    <div class="res-head"><h2 id="res-h">Results</h2><button type="button" id="res-clear">Clear search</button></div>
+    <div class="post-grid" id="res-grid"></div>
+  </div>
+</section>
+
+<section class="bp-sec" id="latest" aria-labelledby="latest-h">
+  <div class="bp-wrap">
+    <h2 id="latest-h">Latest posts</h2>
+    <div class="post-grid">
+      <a class="pc" href="blog/athens.html">
+        <div class="pc-img"><img src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <span class="pc-title">What I Got Up To in Athens</span>
+        <span class="pc-exc">A guided tour of the Acropolis, a day on the beach at Glyfada, and a pirate ship to Agistri and Aegina (pistachio island).</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="lapland.html">
+        <div class="pc-img"><img src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" loading="lazy" decoding="async"></div>
+        <span class="pc-title">Finnish Lapland in Winter: What We Got Up To in Ylläs</span>
+        <span class="pc-exc">The Northern Lights, snowmobiles at dusk, fat bikes, a sauna in the Airbnb and one (not enough) day of night skiing.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="salzburg-card.html">
+        <div class="pc-img"><img src="images/salzburg-card/monchsberg-view.jpg" alt="Salzburg old town and the fortress from the Mönchsberg" loading="lazy" decoding="async"></div>
+        <span class="pc-title">I Bought the Salzburg Card. Here's Exactly What I Used It For</span>
+        <span class="pc-exc">The fortress, the DomQuartier, the Mönchsberg lift and a free beer at Stiegl on one rainy day, plus what it costs and whether it's worth it.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="salzburg.html">
+        <div class="pc-img"><img src="blog/salzburg%20images/SnowySalzburg.jpg" alt="Salzburg in winter snow" loading="lazy" decoding="async"></div>
+        <span class="pc-title">5 Days in Salzburg on a Budget</span>
+        <span class="pc-exc">Five days in March on a budget: the Hallstatt day trip, whether the Salzburg Card is worth it, what it all cost, and the walk up Gaisberg that turned out to be the best bit.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="hallstatt.html">
+        <div class="pc-img"><img src="blog/salzburg%20images/Hallstatt.jpg" alt="Hallstatt on the edge of the lake" loading="lazy" decoding="async"></div>
+        <span class="pc-title">Is Hallstatt Overrated? I Went to Find Out</span>
+        <span class="pc-exc">The day trip from Salzburg by train and ferry, what to do in three or four hours, and why the way you arrive matters so much.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="ski/yllas.html">
+        <div class="pc-img"><img src="images/ski/yllas/cover.jpg" alt="Ylläs fell under snow in Finnish Lapland" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <span class="pc-title">Ylläs Ski Guide: Night Skiing in Finnish Lapland</span>
+        <span class="pc-exc">One day on the fell, a sauna in Äkäslompolo, and the best night skiing I've ever done.</span>
+        <span class="pc-more">Read the ski guide <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="bp-sec" aria-labelledby="soon-h" style="padding-top:clamp(1rem,2vw,1.5rem)">
+  <div class="bp-wrap">
+    <h2 id="soon-h">The ones I'm still writing up</h2>
+    <p class="soon-intro">These are the trips I'm planning at the moment. Once I've been, seen it properly and eaten enough of the local food to have an opinion, the guide goes up.</p>
+    <ul class="soon-list">
+      <li><strong>Montenegro and the Bay of Kotor</strong><span>Balkans</span></li>
+      <li><strong>Marrakech: Navigating the Medina</strong><span>Morocco</span></li>
+      <li><strong>Beyond Amsterdam: Giethoorn</strong><span>Netherlands</span></li>
+      <li><strong>Slovenia, Lake Bled and beyond</strong><span>Balkans</span></li>
+      <li><strong>Budapest: Baths, Ruin Bars &amp; the Danube</strong><span>Hungary</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="nl3" aria-labelledby="nl-h">
+  <div class="bp-wrap">
+    <div>
+      <h2 id="nl-h">Want the next guide in your inbox?</h2>
+      <p>I'll email you when a new guide goes up. No spam.</p>
+    </div>
+    <form action="https://formspree.io/f/mjgelkpz" method="POST">
+      <input type="hidden" name="_subject" value="Newsletter Signup"/>
+      <label for="nl-email" class="sr-only">Email address</label>
+      <input id="nl-email" type="email" name="email" placeholder="Your email address" required/>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+</main>
 <footer>
   <div class="ft-top">
     <div class="ft-brand">
@@ -222,5 +321,51 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 // Also immediately reveal anything already in viewport
 window.addEventListener('load',function(){document.querySelectorAll('.rv').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('vis');});});
 })();
-</script><script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="dropeverythingandgo" data-description="Support me on Buy me a coffee!" data-message="" data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+</script>
+<script src="search-index.js"></script>
+<script>
+(function(){
+  var items = window.DEAG_INDEX || [];
+  var input = document.getElementById('q'), box = document.getElementById('results'),
+      grid = document.getElementById('res-grid'), head = document.getElementById('res-h');
+  if (!input || !box) return;
+  function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and '); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  items.forEach(function(it){ it._hay = norm([it.title, it.place, it.type, it.exc, it.tags].join(' ')); it._t = norm(it.title + ' ' + it.place); });
+  function more(it){ return it.type === 'Ski guide' ? 'Read the ski guide' : it.type === 'Country guide' ? 'Read the country guide' : 'Read more'; }
+  function card(it){
+    return '<a class="pc" href="'+esc(it.url)+'"><div class="pc-img"><img src="'+esc(it.img)+'" alt="" loading="lazy" decoding="async"'+(it.pos?' style="object-position:'+esc(it.pos)+'"':'')+'></div>'+
+      '<span class="pc-title">'+esc(it.title)+'</span><span class="pc-exc">'+esc(it.exc)+'</span>'+
+      '<span class="pc-more">'+more(it)+' <span aria-hidden="true">&rarr;</span></span></a>';
+  }
+  function run(){
+    var raw = input.value.trim(), q = norm(raw);
+    var url = new URL(location.href);
+    if (raw) url.searchParams.set('q', raw); else url.searchParams.delete('q');
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+    if (!q) { box.hidden = true; return; }
+    var words = q.split(/\s+/).filter(Boolean);
+    var hits = items.map(function(it){
+      var score = 0;
+      for (var i=0;i<words.length;i++){ var w = words[i]; if (it._hay.indexOf(w) < 0) return null; score += it._t.indexOf(w) >= 0 ? 2 : 1; if (norm(it.title) === w) score += 3; }
+      return { it: it, score: score };
+    }).filter(Boolean).sort(function(a,b){ return b.score - a.score; });
+    box.hidden = false;
+    if (hits.length) {
+      head.textContent = hits.length + (hits.length === 1 ? ' match' : ' matches') + ' for “' + raw + '”';
+      grid.innerHTML = hits.map(function(h){ return card(h.it); }).join('');
+    } else {
+      head.textContent = 'Nothing for “' + raw + '” yet';
+      grid.innerHTML = '<p class="res-empty">I only write about places I’ve actually been, so it might not be on here yet. Try a country, like Austria or Finland, or <a href="contact.html">tell me where you’re thinking of going</a>.</p>';
+    }
+  }
+  var t; input.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(run, 120); });
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); run(); box.scrollIntoView({behavior:'smooth', block:'start'}); } });
+  document.querySelectorAll('.find-try button').forEach(function(b){ b.addEventListener('click', function(){ input.value = b.getAttribute('data-q'); run(); }); });
+  document.getElementById('res-clear').addEventListener('click', function(){ input.value = ''; run(); input.focus(); });
+  var start = new URLSearchParams(location.search).get('q');
+  if (start) { input.value = start; run(); }
+})();
+</script>
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="dropeverythingandgo" data-description="Support me on Buy me a coffee!" data-message="" data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
 </body></html>
