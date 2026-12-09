@@ -309,20 +309,6 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 .theme-post .ski-map-note a { color: var(--text-2); }
 .theme-light .btn-gold, .theme-light .btn-gold:hover { box-shadow: none; }
 
-/* ════════════════════════════════════════════════════════════
-   CARDS: the photo and one plain title, nothing else (Blake, 9 Dec)
-   ════════════════════════════════════════════════════════════ */
-.theme-light .pc-exc, .theme-light .pc-more,
-.theme-light .related-exc, .theme-light .related-read,
-.theme-light .ski-hub-card .shc-loc, .theme-light .ski-hub-card .shc-exc, .theme-light .ski-hub-card .shc-train, .theme-light .ski-hub-card .shc-go,
-.theme-flip .blog-card-desc, .theme-flip .blog-card-arr,
-.theme-flip .cc-desc, .theme-flip .cc-arr { display: none !important; }
-.theme-light .pc-title, .theme-light .fav-row .pc-title,
-.theme-light .related-post-title, .theme-flip .blog-card-title, .theme-flip .blog-card--featured .blog-card-title,
-.theme-light .ski-hub-card .shc-name, .theme-flip .cc-name {
-  font-family: var(--ff-text) !important; font-weight: 500 !important;
-  font-size: 1.06rem !important; line-height: 1.4 !important; letter-spacing: 0 !important;
-  color: var(--text); margin: .8rem 0 0 !important; text-wrap: balance;
-}
-.theme-light .ski-hub-card .shc-name em { font-style: normal; }
-.theme-light .related-body, .theme-flip .blog-card-body, .theme-flip .cc-ov { padding-top: 0 !important; }
+/* ski hub cards: title, one line, read more (airports are in the table below) */
+.theme-light .ski-hub-card .shc-loc, .theme-light .ski-hub-card .shc-train { display: none; }
+.theme-light .ski-hub-card .shc-name { margin-top: 0; }
