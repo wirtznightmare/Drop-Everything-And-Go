@@ -160,7 +160,7 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 .theme-post .author-info-label { color: var(--text-2); }
 .theme-post .author-info-name { color: var(--text); }
 .theme-post .author-info-bio { color: #36312B; }
-.theme-post .author-avatar { background: var(--text) !important; }
+.theme-post .author-avatar { background: transparent !important; padding: 0; }
 
 /* keep reading: same clean cards as the blog page */
 .theme-light .related-s { background: var(--paper); border-top: 1px solid var(--rule); }
