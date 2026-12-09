@@ -387,3 +387,50 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 .map-list a { color: var(--amber); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .18em; }
 @media (max-width: 600px) { .map-list ul { grid-template-columns: 1fr; } }
 .map-box .leaflet-tile-pane { filter: saturate(.55) sepia(.12); }
+
+/* ── Search band (blog + homepage) ── */
+.find { background: var(--stone); padding: clamp(2.6rem, 5vw, 4rem) 0; }
+.find .bp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem 4rem; align-items: center; }
+.find p { margin-top: .6rem; color: var(--text-2); line-height: 1.6; max-width: 38ch; }
+.find-box { position: relative; }
+.find-box svg { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: var(--text-2); pointer-events: none; }
+.find-box input {
+  width: 100%; padding: 1.05rem 1.2rem 1.05rem 3.1rem;
+  font: 400 1.02rem/1.2 var(--ff-text); color: var(--text);
+  background: var(--paper); border: 1px solid var(--stone-2); border-radius: 3px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.find-box input::placeholder { color: #6E685E; }
+.find-box input:hover { border-color: #C9C2B4; }
+.find-box input:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 3px rgba(31,28,24,.08); }
+.find-box input::-webkit-search-cancel-button { cursor: pointer; }
+.find-try { margin-top: .85rem; font-size: .88rem; color: var(--text-2); }
+.find-try button, .find-try a { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .2em; }
+.find-try button:hover, .find-try a:hover { text-decoration-color: var(--text); }
+
+@media (max-width: 760px) { .find .bp-wrap { grid-template-columns: 1fr; } }
+
+/* ── Homepage: more ways in (Dec 2026) ── */
+.hp .bp-sec h2 { margin-bottom: 0; }
+.hp-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .6rem 3rem; margin-bottom: clamp(1.4rem, 3vw, 2rem); }
+.hp-head p { margin-top: .5rem; color: var(--text-2); line-height: 1.6; max-width: 52ch; }
+.hp-all { font-size: .92rem; font-weight: 600; color: var(--amber); white-space: nowrap; }
+.hp-all span { display: inline-block; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.hp-all:hover span { transform: translateX(4px); }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.9rem, 1.6vw, 1.4rem); }
+.door { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 3px; background: var(--stone); color: #FBFAF7; }
+.door img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.door:hover img { transform: scale(1.035); }
+.door::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,18,15,.62), rgba(20,18,15,.05) 55%, transparent); }
+.door-txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: clamp(1.1rem, 2.2vw, 1.6rem); }
+.door-txt strong { display: block; font-family: var(--ff-display); font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.05; }
+.door-txt span { display: block; margin-top: .4rem; font-size: .95rem; line-height: 1.5; color: rgba(251,250,247,.92); }
+.post-grid.hp-four { grid-template-columns: repeat(4, 1fr); }
+.tt-band { background: var(--paper); border-top: 1px solid var(--rule); padding: clamp(2.6rem, 5vw, 4rem) 0; }
+.tt-band .bp-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.2rem 3rem; }
+.tt-band p { margin-top: .5rem; color: var(--text-2); line-height: 1.6; max-width: 50ch; }
+.tt-btn { display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.5rem; border-radius: 3px; background: var(--text); color: var(--paper); font: 600 .92rem var(--ff-ui); transition: background .2s; }
+.tt-btn:hover { background: #3A352E; }
+@media (max-width: 1024px) { .post-grid.hp-four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .doors { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; } .door { scroll-snap-align: start; } }
+@media (max-width: 600px) { .post-grid.hp-four { grid-template-columns: 1fr; } }

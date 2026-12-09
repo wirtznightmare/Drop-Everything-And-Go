@@ -446,12 +446,92 @@
   </div>
 </section>
 
+<!-- ── FIND: search from the homepage ── -->
+<div class="bp hp">
+<section class="find" aria-labelledby="hp-find-h">
+  <div class="bp-wrap">
+    <div>
+      <h2 id="hp-find-h">Got somewhere in mind?</h2>
+      <p>Search every post and ski guide by country, city or resort.</p>
+    </div>
+    <form class="find-form" role="search" action="blog.html" method="get">
+      <label for="hp-q" class="sr-only">Search the site</label>
+      <div class="find-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="hp-q" name="q" type="search" placeholder="Try a country, city or ski resort" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="find-try">Popular: <a href="blog.html?q=Austria">Austria</a>, <a href="blog.html?q=Lapland">Lapland</a>, <a href="blog.html?q=Ski">Ski</a>, <a href="blog.html?q=Greece">Greece</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- ── WAYS IN: places, ski, stories ── -->
+<section class="bp-sec" aria-labelledby="doors-h">
+  <div class="bp-wrap">
+    <div class="hp-head"><h2 id="doors-h">Where do you want to start?</h2></div>
+    <div class="doors">
+      <a class="door" href="places.html">
+        <img src="images/athens/odeon-view.jpg" alt="Looking over Athens from beside the Odeon on the Acropolis" loading="lazy" decoding="async">
+        <span class="door-txt"><strong>Places</strong><span>Everything I've written, sorted by country.</span></span>
+      </a>
+      <a class="door" href="ski.html">
+        <img src="images/ski/chamonix/vallee-blanche.jpg" alt="Snowfields of the Vallée Blanche above Chamonix" loading="lazy" decoding="async">
+        <span class="door-txt"><strong>Ski</strong><span>Eight resorts I've actually skied.</span></span>
+      </a>
+      <a class="door" href="blog.html">
+        <img src="images/lapland/northern-lights-snowmobiles.jpg" alt="Northern Lights over snowmobiles in Finnish Lapland" loading="lazy" decoding="async">
+        <span class="door-txt"><strong>Trip reports</strong><span>What I got up to, and what it cost.</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKI ROW ── -->
+<section class="bp-sec" style="padding-top:0" aria-labelledby="hp-ski-h">
+  <div class="bp-wrap">
+    <div class="hp-head">
+      <div>
+        <h2 id="hp-ski-h">Ski trips</h2>
+        <p>Where I learned, where I go back to, and where I'd go next.</p>
+      </div>
+      <a class="hp-all" href="ski.html">All my ski guides <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="post-grid hp-four">
+      <a class="pc" href="ski/les-gets.html">
+        <div class="pc-img"><img src="images/ski/les-gets/cover.jpg" alt="Snowy pistes above Les Gets" loading="lazy" decoding="async" style="object-position:center 40%"></div>
+        <span class="pc-title">Les Gets &amp; Morzine</span>
+        <span class="pc-exc">Seven trips in, with Morzine one lift away.</span>
+        <span class="pc-more">Read the ski guide <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="ski/val-thorens.html">
+        <div class="pc-img"><img src="images/ski/val-thorens/cover.jpg" alt="Val Thorens in the Three Valleys" loading="lazy" decoding="async" style="object-position:center 62%"></div>
+        <span class="pc-title">Val Thorens</span>
+        <span class="pc-exc">A week skiing the whole Three Valleys.</span>
+        <span class="pc-more">Read the ski guide <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="ski/champery.html">
+        <div class="pc-img"><img src="images/ski/champery/cover.jpg" alt="The slopes above Champéry" loading="lazy" decoding="async" style="object-position:center 45%"></div>
+        <span class="pc-title">Champéry &amp; Avoriaz</span>
+        <span class="pc-exc">The Swiss side, and over the Swiss Wall into France.</span>
+        <span class="pc-more">Read the ski guide <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="ski/yllas.html">
+        <div class="pc-img"><img src="images/ski/yllas/cover.jpg" alt="Ylläs fell under snow in Finnish Lapland" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <span class="pc-title">Ylläs</span>
+        <span class="pc-exc">One day on the fell and the best night skiing I've done.</span>
+        <span class="pc-more">Read the ski guide <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
+
 <!-- ── MAP: everywhere I've written about ── -->
 <section class="map-s" aria-labelledby="map-h">
   <div class="map-wrap">
     <div class="map-head">
       <h2 id="map-h">Everywhere I've been so far</h2>
-      <p>Every dot is a trip I've written up. Tap one to open the post.</p>
+      <p>Every dot is a trip I've written up so far. Tap one to open the post, or zoom in on the Alps.</p>
     </div>
     <div id="deag-map" class="map-box" role="region" aria-label="Map of every place on the site"></div>
     <details class="map-list">
@@ -473,19 +553,16 @@
   </div>
 </section>
 
-<!-- ── GUIDES STRIP - de-emphasised, honest ── -->
-<div class="guides-strip">
-  <div class="gs-inner">
-    <div class="gs-text">
-      <div class="gs-title">Austria country guide · first-hand ski guides · more on the way</div>
-      <p class="gs-sub">Austria is the first full country guide. The ski guides are only for resorts I've actually skied, from Les Gets all the way up to Lapland, and I'll add more countries as I go.</p>
+<!-- ── TIKTOK ── -->
+<section class="bp tt-band" aria-labelledby="tt-h">
+  <div class="bp-wrap">
+    <div>
+      <h2 id="tt-h">Follow along on TikTok</h2>
+      <p>Ski clips and trip videos, usually long before the write-up lands here.</p>
     </div>
-    <div class="gs-links">
-      <a href="countries/austria.html" class="btn btn-wire">Explore Austria →</a>
-      <a href="ski.html" class="btn btn-wire">Ski Resorts →</a>
-    </div>
+    <a class="tt-btn" href="https://www.tiktok.com/@dropeverythingandgo" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.59-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.690 5.690 0 0 0-6.49 5.64A5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.880.09-3.24-1.48Z"/></svg>@dropeverythingandgo</a>
   </div>
-</div>
+</section>
 
 <!-- ── NEWSLETTER ── -->
 
@@ -621,7 +698,7 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
     var css = document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
     var s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
     s.onload = function(){
-      var m = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 });
+      var m = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 1, worldCopyJump: true });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
       var pts = [];
       places.forEach(function(p){
@@ -630,7 +707,8 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
         mk.bindTooltip(esc(p.n), { direction: 'top', offset: [0, -8] });
         pts.push([p.lat, p.lng]);
       });
-      m.fitBounds(pts, { padding: [30, 30] });
+      // Start on the whole world (Europe to South America), then zoom in from there
+      m.fitBounds([[-50, -115], [70, 45]]);
       m.on('focus', function(){ m.scrollWheelZoom.enable(); });
       m.on('blur', function(){ m.scrollWheelZoom.disable(); });
     };
