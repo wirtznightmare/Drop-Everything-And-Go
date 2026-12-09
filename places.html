@@ -20,11 +20,12 @@
 .pl-all:hover span { transform: translateX(4px); }
 .post-grid.pl-grid { grid-template-columns: repeat(4, 1fr); }
 .pl-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.2rem, 2.4vw, 2rem); }
+.pl-trio.pl-duo { grid-template-columns: repeat(2, 1fr); }
 .pl-small { scroll-margin-top: 90px; display: flex; flex-direction: column; }
 .pl-small > p { margin: .55rem 0 1.4rem; color: var(--text-2); line-height: 1.65; min-height: 3.3em; }
 .pl-small .pc-img { aspect-ratio: 4 / 3; }
 @media (max-width: 1024px) { .post-grid.pl-grid { grid-template-columns: repeat(2, 1fr); } .pl-trio { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .post-grid.pl-grid, .pl-trio { grid-template-columns: 1fr; } .pl-small > p { min-height: 0; } }
+@media (max-width: 600px) { .post-grid.pl-grid, .pl-trio, .pl-trio.pl-duo { grid-template-columns: 1fr; } .pl-small > p { min-height: 0; } }
 </style>
 <link rel="canonical" href="https://dropeverythingandgo.com/places.html"/>
 <script src="consent.js" defer></script>
@@ -72,7 +73,7 @@
   <div class="bp-wrap">
     <h1>Places</h1>
     <p>Everything I've written so far, sorted by country. Every one is somewhere I've actually been.</p>
-    <nav class="pl-jump" aria-label="Countries"><a href="#austria">Austria <span>7</span></a> <a href="#france">France <span>4</span></a> <a href="#finland">Finland <span>3</span></a> <a href="#greece">Greece <span>1</span></a> <a href="#italy">Italy <span>1</span></a> <a href="#switzerland">Switzerland <span>1</span></a></nav>
+    <nav class="pl-jump" aria-label="Countries"><a href="#austria">Austria <span>7</span></a> <a href="#france">France <span>4</span></a> <a href="#finland">Finland <span>3</span></a> <a href="#greece">Greece <span>4</span></a> <a href="#italy">Italy <span>1</span></a> <a href="#switzerland">Switzerland <span>1</span></a></nav>
   </div>
 </header>
 
@@ -124,7 +125,7 @@
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="ski/obergurgl.html">
-        <div class="pc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Obergurgl.JPG/1280px-Obergurgl.JPG" alt="Obergurgl village in the snow" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img src="images/ski/obergurgl/cover.jpg" alt="Snowy peaks above the Ötztal from the pistes at Obergurgl" loading="lazy" decoding="async"></div>
         <span class="pc-title">Obergurgl</span>
         <span class="pc-exc">A school ski week at the top of the Ötztal.</span>
         <span class="pc-more">Read the ski guide <span aria-hidden="true">&rarr;</span></span>
@@ -199,18 +200,44 @@
     </div>
   </div>
 </section>
-<section class="pl-country">
-  <div class="bp-wrap pl-trio">
-    <div class="pl-small" id="greece" aria-labelledby="greece-h">
-      <h2 id="greece-h">Greece</h2>
-      <p>Five days in Athens in April, with a boat trip out to the islands.</p>
+<section class="pl-country" id="greece" aria-labelledby="greece-h">
+  <div class="bp-wrap">
+    <div class="pl-top">
+      <div>
+        <h2 id="greece-h">Greece</h2>
+        <p>Five days in Athens in April, with a boat trip out to the islands. Lillie wrote these ones.</p>
+      </div>
+    </div>
+    <div class="post-grid pl-grid">
       <a class="pc" href="blog/athens.html">
         <div class="pc-img"><img src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" loading="lazy" decoding="async" style="object-position:center 60%"></div>
         <span class="pc-title">What I Got Up To in Athens</span>
         <span class="pc-exc">The Acropolis, a beach day and a pirate ship to the islands.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
+      <a class="pc" href="where-to-stay-athens.html">
+        <div class="pc-img"><img src="images/athens/national-library.jpg" alt="The National Library in central Athens" loading="lazy" decoding="async" style="object-position:center 55%"></div>
+        <span class="pc-title">Where to Stay in Athens: Kolonaki and the Best Areas</span>
+        <span class="pc-exc">Kolonaki, and the other areas worth a look.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="athens-know-before-you-go.html">
+        <div class="pc-img"><img src="images/athens/odeon-view.jpg" alt="The Odeon of Herodes Atticus with Athens beyond" loading="lazy" decoding="async" style="object-position:center 55%"></div>
+        <span class="pc-title">Things to Know Before You Go to Athens</span>
+        <span class="pc-exc">Passport queues, the heat, and where not to eat.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="athens-island-day-trip.html">
+        <div class="pc-img"><img src="images/athens/agistri-pirate-ship.jpg" alt="The pirate ship in the harbour at Agistri" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <span class="pc-title">Agistri and Aegina: An Island Day Trip from Athens</span>
+        <span class="pc-exc">Two islands, a pirate ship and pistachio everything.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
     </div>
+  </div>
+</section>
+<section class="pl-country">
+  <div class="bp-wrap pl-trio pl-duo">
     <div class="pl-small" id="italy" aria-labelledby="italy-h">
       <h2 id="italy-h">Italy</h2>
       <p>One ski trip so far, to La Thuile in the Aosta Valley.</p>
