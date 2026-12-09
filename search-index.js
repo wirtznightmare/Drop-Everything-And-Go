@@ -3,6 +3,15 @@
    img: the page's one cover photo (same as its header and og:image).
    pos: optional object-position for the card crop. */
 window.DEAG_INDEX = [
+  { type: "Post", title: "Where to Stay in Athens: Kolonaki and the Best Areas", url: "where-to-stay-athens.html", img: "images/athens/national-library.jpg", pos: "center 55%",
+    place: "Athens, Greece", exc: "Kolonaki, and the other areas worth a look.",
+    tags: "greece athens where to stay accommodation airbnb kolonaki plaka koukaki monastiraki neighbourhood city break europe" },
+  { type: "Post", title: "Things to Know Before You Go to Athens", url: "athens-know-before-you-go.html", img: "images/athens/odeon-view.jpg", pos: "center 55%",
+    place: "Athens, Greece", exc: "Passport queues, the heat, and where not to eat.",
+    tags: "greece athens know before you go tips advice acropolis airport metro heat food city break europe" },
+  { type: "Post", title: "Agistri and Aegina: An Island Day Trip from Athens", url: "athens-island-day-trip.html", img: "images/athens/agistri-pirate-ship.jpg", pos: "center 60%",
+    place: "Athens, Greece", exc: "Two islands, a pirate ship and pistachio everything.",
+    tags: "greece athens day trip islands agistri aegina cruise boat pirate ship pistachio europe summer" },
   { type: "Post", title: "Where to Stay in Salzburg (and Where I'd Stay Again)", url: "where-to-stay-salzburg.html", img: "blog/salzburg%20images/SalzachRiver.jpg", pos: "center 60%",
     place: "Salzburg, Austria", exc: "Why I'd stay by the river, just outside the Old Town.",
     tags: "austria salzburg where to stay accommodation airbnb hotel neighbourhood old town neustadt budget europe" },
@@ -54,7 +63,7 @@ window.DEAG_INDEX = [
   { type: "Ski guide", title: "Les Deux Alpes", url: "ski/les-deux-alpes.html", img: "images/ski/les-deux-alpes/cover.jpg", pos: "center 40%",
     place: "Isère, France", exc: "A family week with glacier skiing at the top.",
     tags: "ski skiing france les deux alpes glacier isere grenoble family alps winter" },
-  { type: "Ski guide", title: "Obergurgl", url: "ski/obergurgl.html", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Obergurgl.JPG/1280px-Obergurgl.JPG",
+  { type: "Ski guide", title: "Obergurgl", url: "ski/obergurgl.html", img: "images/ski/obergurgl/cover.jpg",
     place: "Ötztal, Austria", exc: "A school ski week at the top of the Ötztal.",
     tags: "ski skiing austria obergurgl otztal innsbruck school trip alps winter" },
   { type: "Ski guide", title: "Ylläs", url: "ski/yllas.html", img: "images/ski/yllas/cover.jpg", pos: "center 60%",
