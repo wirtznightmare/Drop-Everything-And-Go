@@ -15,7 +15,7 @@ window.DEAG_INDEX = [
   { type: "Post", title: "Lapland in Winter: Things to Know Before You Go", url: "lapland-know-before-you-go.html", img: "images/lapland/snowmobile-dusk.jpg", pos: "center 60%",
     place: "Ylläs, Finland", exc: "The dark, the cold, the prices and where to stay.",
     tags: "finland lapland yllas akaslompolo yllasjarvi know before you go tips where to stay northern lights aurora winter arctic" },
-  { type: "Post", title: "Things to Know Before Your First Ski Trip to the Alps", url: "first-ski-trip-alps.html", img: "images/ski/val-thorens/chairlift-skis.jpg", pos: "center 70%",
+  { type: "Post", title: "Things to Know Before Your First Ski Trip to the Alps", url: "first-ski-trip-alps.html", img: "images/ski/first-trip-cover.jpg", pos: "center 70%",
     place: "The Alps", exc: "What a dozen ski trips have taught me.",
     tags: "ski skiing first ski trip beginner tips know before you go alps geneva france switzerland italy austria winter" },
   { type: "Post", title: "What I Got Up To in Athens", url: "blog/athens.html", img: "images/athens/parthenon.jpg", pos: "center 60%",
