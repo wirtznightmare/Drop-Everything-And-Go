@@ -14,20 +14,20 @@
 
 /* ── Country cards ── */
 .country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
-.country-card{position:relative;overflow:hidden;border-radius:var(--r-md);display:block;border:1px solid rgba(245,239,224,.08);transition:border-color .3s,transform .4s var(--ease-spring),box-shadow .4s;height:340px;text-decoration:none;}
+.country-card{position:relative;overflow:hidden;border-radius:var(--r-md);display:block;border:1px solid var(--border);transition:border-color .3s,transform .4s var(--ease-spring),box-shadow .4s;height:340px;text-decoration:none;}
 .country-card:hover{border-color:rgba(200,145,42,.3);transform:translateY(-6px);box-shadow:0 24px 55px rgba(0,0,0,.45);}
 .country-card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
 .cc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,13,16,.95) 0%,rgba(11,13,16,.25) 55%,transparent 80%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem;}
 .cc-status{font-family:var(--ff-mono);font-size: 0.7rem;letter-spacing: .06em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem; font-stretch: 87.5%; font-weight: 600; }
 .cc-name{font-family:var(--ff-display);font-size:1.7rem;font-weight:800;color:var(--parchment);letter-spacing:-.02em;line-height:1;margin-bottom:.5rem; font-stretch: 112%; }
-.cc-desc{font-size:.8rem;color:rgba(245,239,224,.65);line-height:1.7;margin-bottom:.8rem;}
+.cc-desc{font-size:.8rem;color:var(--smoke);line-height:1.7;margin-bottom:.8rem;}
 .cc-arr{font-family:var(--ff-mono);font-size: 0.7rem;letter-spacing: .06em;text-transform:uppercase;color:var(--gold);opacity:0;transform:translateX(-4px);transition:opacity .3s,transform .3s; font-stretch: 87.5%; font-weight: 600; }
 .country-card:hover .cc-arr{opacity:1;transform:translateX(0);}
 
 /* ── Coming soon card ── */
-.cc-soon{position:relative;overflow:hidden;border-radius:var(--r-md);border:1px dashed rgba(245,239,224,.15);height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.6rem;background:rgba(245,239,224,.02);}
+.cc-soon{position:relative;overflow:hidden;border-radius:var(--r-md);border:1px dashed rgba(245,239,224,.15);height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.6rem;background:#fff;}
 .cc-soon-icon{font-size:1.8rem;margin-bottom:.8rem;opacity:.4;}
-.cc-soon-text{font-family:var(--ff-mono);font-size: 0.7rem;letter-spacing: .06em;text-transform:uppercase;color:rgba(245,239,224,.3); font-stretch: 87.5%; font-weight: 600; }
+.cc-soon-text{font-family:var(--ff-mono);font-size: 0.7rem;letter-spacing: .06em;text-transform:uppercase;color:var(--smoke); font-stretch: 87.5%; font-weight: 600; }
 
 @media(max-width:960px){.country-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:600px){.country-grid{grid-template-columns:1fr;}.country-card,.cc-soon{height:300px;}}
@@ -36,8 +36,9 @@
 <script src="consent.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="light.css">
 </head>
-<body>
+<body class="theme-light theme-flip">
 <div id="progress-bar"></div>
 
 <div class="ck" id="ck">
@@ -46,15 +47,15 @@
 </div>
 
 <div class="ann-bar">
-  <a href="salzburg.html">
+  <a href="blog/athens.html">
     <span class="ann-badge">LATEST</span>
-    5 Days in Salzburg on a Budget
+    What I Got Up To in Athens
     <span class="ann-arr">→</span>
   </a>
 </div>
 
 <nav id="nav">
-  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="journeys.html" class="active">Destinations</a></li>
     <li><a href="ski.html">Ski</a></li>

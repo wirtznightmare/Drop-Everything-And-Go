@@ -11,9 +11,9 @@
 .svc-main{background:var(--ink-2);}
 .svc-main-inner{max-width:1300px;margin:0 auto;position:relative;z-index:1;}
 .svc-cards{max-width:1300px;margin:3.5rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
-.sv-c{background:rgba(245,239,224,.04);border:1px solid rgba(245,239,224,.08);border-radius:var(--r-md);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s,border-color .3s,transform .4s var(--ease-spring);}
+.sv-c{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s,border-color .3s,transform .4s var(--ease-spring);}
 .sv-c::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(to right,var(--teal),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-expo);}
-.sv-c:hover{background:rgba(245,239,224,.07);border-color:rgba(200,145,42,.22);transform:translateY(-5px);}
+.sv-c:hover{background:#fff;border-color:rgba(200,145,42,.22);transform:translateY(-5px);}
 .sv-c:hover::before{transform:scaleX(1);}
 .sv-icon{font-size:2.3rem;margin-bottom:1.3rem;}
 .sv-name{font-family:var(--ff-display);font-size:1.35rem;font-weight:700;color:var(--parchment);margin-bottom:.65rem; font-stretch: 112%; }
@@ -27,7 +27,7 @@
 .ps-title{font-family:var(--ff-display);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:.5rem; font-stretch: 112%; }
 .ps-desc{font-size:.83rem;color:#6A7080;line-height:1.68;}
 .qf-s{background:var(--ink);}
-.qf-box{max-width:780px;margin:0 auto;background:rgba(245,239,224,.04);border:1px solid rgba(245,239,224,.1);border-radius:var(--r-xl);padding:4rem;}
+.qf-box{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:var(--r-xl);padding:4rem;}
 .qf-box h2{font-family:var(--ff-display);font-size:2.2rem;font-weight:700;color:var(--parchment);margin-bottom:.5rem; font-stretch: 112%; }
 .qf-box>p{color:var(--smoke);margin-bottom:2.5rem;line-height:1.7;font-size:.93rem;}
 .qf{display:flex;flex-direction:column;gap:1.2rem;}
@@ -56,22 +56,23 @@
 <script src="consent.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="light.css">
 </head>
-<body>
+<body class="theme-light theme-flip">
 <div id="progress-bar"></div>
 <div class="ck" id="ck">
   <p class="ck-text">We use analytics and affiliate cookies to see how the site is used. Nothing non-essential loads unless you accept. <a href="privacy.html#cookies">Cookie policy</a></p>
   <div class="ck-btns"><button class="ck-acc" onclick="ckAccept()">Accept</button><button class="ck-dec" onclick="ckDecline()">Decline</button></div>
 </div>
 <div class="ann-bar">
-  <a href="salzburg.html">
+  <a href="blog/athens.html">
     <span class="ann-badge">LATEST</span>
-    5 Days in Salzburg on a Budget
+    What I Got Up To in Athens
     <span class="ann-arr">→</span>
   </a>
 </div>
 <nav id="nav">
-  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="journeys.html">Destinations</a></li>
     <li><a href="ski.html">Ski</a></li>
