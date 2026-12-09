@@ -386,3 +386,4 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 .map-list strong { color: var(--text); margin-right: .3rem; }
 .map-list a { color: var(--amber); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .18em; }
 @media (max-width: 600px) { .map-list ul { grid-template-columns: 1fr; } }
+.map-box .leaflet-tile-pane { filter: saturate(.55) sepia(.12); }
