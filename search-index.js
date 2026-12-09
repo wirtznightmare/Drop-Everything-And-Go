@@ -3,6 +3,21 @@
    img: the page's one cover photo (same as its header and og:image).
    pos: optional object-position for the card crop. */
 window.DEAG_INDEX = [
+  { type: "Post", title: "Where to Stay in Salzburg (and Where I'd Stay Again)", url: "where-to-stay-salzburg.html", img: "blog/salzburg%20images/SalzachRiver.jpg", pos: "center 60%",
+    place: "Salzburg, Austria", exc: "Why I'd stay by the river, just outside the Old Town.",
+    tags: "austria salzburg where to stay accommodation airbnb hotel neighbourhood old town neustadt budget europe" },
+  { type: "Post", title: "Things to Know Before You Go to Salzburg", url: "salzburg-know-before-you-go.html", img: "blog/salzburg%20images/Mirabell.jpg",
+    place: "Salzburg, Austria", exc: "The bits I wish I'd known before our trip.",
+    tags: "austria salzburg know before you go tips advice tipping airport sound of music city break europe" },
+  { type: "Post", title: "The Gaisberg Walk: Salzburg's Mountain by Bus", url: "gaisberg-walk.html", img: "blog/salzburg%20images/Gaisberg.jpg",
+    place: "Salzburg, Austria", exc: "Salzburg's mountain, a snowy loop and a beer at the top.",
+    tags: "austria salzburg gaisberg hike hiking walk walking mountain snow view europe" },
+  { type: "Post", title: "Lapland in Winter: Things to Know Before You Go", url: "lapland-know-before-you-go.html", img: "images/lapland/snowmobile-dusk.jpg", pos: "center 60%",
+    place: "Ylläs, Finland", exc: "The dark, the cold, the prices and where to stay.",
+    tags: "finland lapland yllas akaslompolo yllasjarvi know before you go tips where to stay northern lights aurora winter arctic" },
+  { type: "Post", title: "Things to Know Before Your First Ski Trip to the Alps", url: "first-ski-trip-alps.html", img: "images/ski/val-thorens/chairlift-skis.jpg", pos: "center 70%",
+    place: "The Alps", exc: "What a dozen ski trips have taught me.",
+    tags: "ski skiing first ski trip beginner tips know before you go alps geneva france switzerland italy austria winter" },
   { type: "Post", title: "What I Got Up To in Athens", url: "blog/athens.html", img: "images/athens/parthenon.jpg", pos: "center 60%",
     place: "Athens, Greece", exc: "The Acropolis, a beach day and a pirate ship to the islands.",
     tags: "greece athens acropolis parthenon islands aegina agistri glyfada beach city break europe summer" },
