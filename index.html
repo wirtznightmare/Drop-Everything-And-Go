@@ -328,7 +328,7 @@
 <nav id="nav">
   <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak-ink.svg?v=2" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
-    <li><a href="journeys.html">Destinations</a></li>
+    <li><a href="places.html">Places</a></li>
     <li><a href="ski.html">Ski</a></li>
     <li><a href="blog.html">Blog</a></li>
     <li><a href="about.html">About</a></li>
@@ -338,7 +338,7 @@
   <button class="nav-ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <ul class="nav-mob" id="mob">
-  <li><a href="journeys.html">Destinations</a></li>
+  <li><a href="places.html">Places</a></li>
   <li><a href="ski.html">Ski</a></li>
   <li><a href="blog.html">Blog</a></li>
   <li><a href="about.html">About</a></li>
@@ -367,7 +367,7 @@
     </p>
     <div class="ih-btns">
       <a href="blog.html" class="btn btn-coral btn-arr">Read the Blog</a>
-      <a href="journeys.html" class="btn btn-wire">Explore Destinations</a>
+      <a href="places.html" class="btn btn-wire">See all places</a>
     </div>
     <div class="ih-stats">
       <div>
@@ -446,6 +446,33 @@
   </div>
 </section>
 
+<!-- ── MAP: everywhere I've written about ── -->
+<section class="map-s" aria-labelledby="map-h">
+  <div class="map-wrap">
+    <div class="map-head">
+      <h2 id="map-h">Everywhere I've been so far</h2>
+      <p>Every dot is a trip I've written up. Tap one to open the post.</p>
+    </div>
+    <div id="deag-map" class="map-box" role="region" aria-label="Map of every place on the site"></div>
+    <details class="map-list">
+      <summary>See them as a list</summary>
+      <ul>
+        <li><strong>Salzburg</strong> <a href="salzburg.html">5 Days in Salzburg on a Budget</a> · <a href="salzburg-card.html">The Salzburg Card</a></li>
+        <li><strong>Hallstatt</strong> <a href="hallstatt.html">Is Hallstatt Overrated?</a></li>
+        <li><strong>Obergurgl</strong> <a href="ski/obergurgl.html">Obergurgl ski guide</a></li>
+        <li><strong>Athens</strong> <a href="blog/athens.html">What I Got Up To in Athens</a></li>
+        <li><strong>Ylläs, Lapland</strong> <a href="lapland.html">Finnish Lapland in Winter</a> · <a href="ski/yllas.html">Ylläs ski guide</a></li>
+        <li><strong>Les Gets &amp; Morzine</strong> <a href="ski/les-gets.html">Les Gets &amp; Morzine ski guide</a></li>
+        <li><strong>Champéry</strong> <a href="ski/champery.html">Champéry &amp; Avoriaz ski guide</a></li>
+        <li><strong>Chamonix</strong> <a href="ski/chamonix.html">Chamonix ski guide</a></li>
+        <li><strong>La Thuile</strong> <a href="ski/la-thuile.html">La Thuile ski guide</a></li>
+        <li><strong>Val Thorens</strong> <a href="ski/val-thorens.html">Val Thorens ski guide</a></li>
+        <li><strong>Les Deux Alpes</strong> <a href="ski/les-deux-alpes.html">Les Deux Alpes ski guide</a></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
 <!-- ── GUIDES STRIP - de-emphasised, honest ── -->
 <div class="guides-strip">
   <div class="gs-inner">
@@ -479,8 +506,8 @@
     <div style="padding:1.8rem;background:rgba(14,191,184,.04);border:1px solid rgba(14,191,184,.15);border-radius:var(--r-md);position:relative;">
       <div style="position:absolute;top:1rem;right:1rem;font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;background:rgba(14,191,184,.15);color:var(--teal);border-radius:100px;padding:.2rem .55rem;font-stretch:87.5%;font-weight:600;">Soon</div>
       <div class="icon-tile"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
-      <div style="font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--parchment);margin-bottom:.5rem;font-stretch:112%;">Itinerary newsletter</div>
-      <p style="font-size:.8rem;color:var(--smoke);line-height:1.75;">Day-by-day plans from trips I've actually done, ready to use. Subscribers will get them first, and for less, when they launch.</p>
+      <div style="font-family:var(--ff-display);font-size:1rem;font-weight:700;color:var(--parchment);margin-bottom:.5rem;font-stretch:112%;">Ready-made itineraries</div>
+      <p style="font-size:.8rem;color:var(--smoke);line-height:1.75;">Day-by-day plans from trips I've actually done, ready to use. Out of Office subscribers will get them first, and for less, when they launch.</p>
     </div>
 
   </div>
@@ -490,12 +517,12 @@
 
 <section class="s nl-s">
   <div class="nl-inner">
-    <h2 class="h-display on-light rv" style="color:var(--ink)">Want the next post<br>in your inbox?</h2>
-    <p class="rv">Trip reports and guides when they go up, plus ready-made itineraries once they're done. Nothing sponsored and no spam, I promise.</p>
+    <h2 class="h-display on-light rv" style="color:var(--ink)">Out of Office</h2>
+    <p class="rv">My newsletter. New guides and trip reports when they go up, plus ready-made itineraries once they're done. Nothing sponsored and no spam.</p>
     <form class="nl-form rv" action="https://formspree.io/f/mjgelkpz" method="POST">
-      <input type="hidden" name="_subject" value="New Subscriber: Drop Everything And Go"/>
+      <input type="hidden" name="_subject" value="New Out of Office subscriber"/>
       <input type="hidden" name="_replyto" value="dropeverythingandgo2026@gmail.com"/>
-      <input type="hidden" name="_autoresponse" value="Thanks for subscribing to Drop Everything And Go! You'll get honest travel stories, destination guides and trip planning tips straight to your inbox. No spam, ever. Cheers, Blake"/>
+      <input type="hidden" name="_autoresponse" value="Thanks for signing up to Out of Office, the Drop Everything And Go newsletter. I'll email you when a new guide or trip report goes up. No spam, ever. Cheers, Blake"/>
       <input type="hidden" name="_next" value="https://dropeverythingandgo.com/index.html#subscribed"/>
       <input type="text" name="_gotcha" style="display:none"/>
       <input type="email" name="email" placeholder="Your email address" required/>
@@ -533,7 +560,7 @@
       </div>
     </div>
     <div class="ft-col"><h5>Explore</h5><ul>
-      <li><a href="journeys.html">Destinations</a></li>
+      <li><a href="places.html">Places</a></li>
       <li><a href="ski.html">Ski</a></li>
       <li><a href="blog.html">Blog</a></li>
     </ul></div>
@@ -555,6 +582,7 @@
     <span class="ft-badge">Affiliate links disclosed</span>
   </div>
   <div class="ft-bottom">
+    <p class="ft-indie">Drop Everything And Go is an independent travel blog by Blake. Nothing on it is sponsored, and every photo and every word comes from trips I&#x27;ve actually taken.</p>
     <p>© 2026 Drop Everything And Go. All rights reserved.</p>
   </div>
 </footer>
@@ -610,5 +638,35 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
 })();
 </script>
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="dropeverythingandgo" data-description="Support me on Buy me a coffee!" data-message="" data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+<script>
+(function(){
+  var el = document.getElementById('deag-map'); if (!el) return;
+  var places = [{"n": "Salzburg", "lat": 47.8095, "lng": 13.055, "p": [{"t": "5 Days in Salzburg on a Budget", "u": "salzburg.html"}, {"t": "The Salzburg Card", "u": "salzburg-card.html"}]}, {"n": "Hallstatt", "lat": 47.5622, "lng": 13.6493, "p": [{"t": "Is Hallstatt Overrated?", "u": "hallstatt.html"}]}, {"n": "Obergurgl", "lat": 46.8701, "lng": 11.0275, "p": [{"t": "Obergurgl ski guide", "u": "ski/obergurgl.html"}]}, {"n": "Athens", "lat": 37.9838, "lng": 23.7275, "p": [{"t": "What I Got Up To in Athens", "u": "blog/athens.html"}]}, {"n": "Ylläs, Lapland", "lat": 67.606, "lng": 24.15, "p": [{"t": "Finnish Lapland in Winter", "u": "lapland.html"}, {"t": "Ylläs ski guide", "u": "ski/yllas.html"}]}, {"n": "Les Gets & Morzine", "lat": 46.159, "lng": 6.67, "p": [{"t": "Les Gets & Morzine ski guide", "u": "ski/les-gets.html"}]}, {"n": "Champéry", "lat": 46.178, "lng": 6.87, "p": [{"t": "Champéry & Avoriaz ski guide", "u": "ski/champery.html"}]}, {"n": "Chamonix", "lat": 45.9237, "lng": 6.8694, "p": [{"t": "Chamonix ski guide", "u": "ski/chamonix.html"}]}, {"n": "La Thuile", "lat": 45.716, "lng": 6.953, "p": [{"t": "La Thuile ski guide", "u": "ski/la-thuile.html"}]}, {"n": "Val Thorens", "lat": 45.298, "lng": 6.58, "p": [{"t": "Val Thorens ski guide", "u": "ski/val-thorens.html"}]}, {"n": "Les Deux Alpes", "lat": 45.0055, "lng": 6.124, "p": [{"t": "Les Deux Alpes ski guide", "u": "ski/les-deux-alpes.html"}]}];
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function init(){
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    var s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    s.onload = function(){
+      var m = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 });
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(m);
+      var pts = [];
+      places.forEach(function(p){
+        var mk = L.circleMarker([p.lat, p.lng], { radius: 8, color: '#1F1C18', weight: 2, fillColor: '#E09420', fillOpacity: 1 }).addTo(m);
+        mk.bindPopup('<strong class="mp-name">'+esc(p.n)+'</strong>'+p.p.map(function(x){ return '<a class="mp-link" href="'+esc(x.u)+'">'+esc(x.t)+' &rarr;</a>'; }).join(''));
+        mk.bindTooltip(esc(p.n), { direction: 'top', offset: [0, -8] });
+        pts.push([p.lat, p.lng]);
+      });
+      m.fitBounds(pts, { padding: [30, 30] });
+      m.on('focus', function(){ m.scrollWheelZoom.enable(); });
+      m.on('blur', function(){ m.scrollWheelZoom.disable(); });
+    };
+    document.body.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); init(); } }, { rootMargin: '300px' });
+    io.observe(el);
+  } else { init(); }
+})();
+</script>
 </body>
 </html>
