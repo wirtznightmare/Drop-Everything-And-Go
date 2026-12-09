@@ -622,7 +622,7 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
     var s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
     s.onload = function(){
       var m = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 });
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(m);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
       var pts = [];
       places.forEach(function(p){
         var mk = L.circleMarker([p.lat, p.lng], { radius: 8, color: '#1F1C18', weight: 2, fillColor: '#E09420', fillOpacity: 1 }).addTo(m);
