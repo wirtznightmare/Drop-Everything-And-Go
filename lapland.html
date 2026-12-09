@@ -315,8 +315,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <script src="consent.js" data-travelpayouts="1" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="light.css">
 </head>
-<body>
+<body class="theme-light theme-post">
 
 <div id="progress-bar"></div>
 
@@ -329,7 +330,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </div>
 
 <nav id="nav">
-  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="journeys.html">Destinations</a></li>
     <li><a href="ski.html">Ski</a></li>
@@ -350,16 +351,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </ul>
 
 <!-- HERO -->
-<div class="post-hero">
-  <img class="post-hero-img" src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" fetchpriority="high" style="object-position:center 58%"/>
-  <div class="post-hero-overlay"></div>
-  <div class="post-hero-inner">
-    <div class="post-hero-headline">
-      Lapland
-      <em>winter in Ylläs</em>
-    </div>
-  </div>
-</div>
+
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <div class="breadcrumb-inner">
@@ -371,25 +363,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   </div>
 </nav>
 
-<div class="post-meta-bar">
-  <div class="post-meta-inner">
-    <span class="pm-cat">Winter Trip · Finland</span>
-    <span class="pm-sep">·</span>
-    <span class="pm-date">January 2026</span>
-    <span class="pm-sep">·</span>
-    <span class="pm-read">6 min read</span>
-  </div>
-</div>
 
-<div class="trip-stats">
-  <div class="trip-stats-inner">
-    <div class="ts-item"><div class="ts-label">Trip</div><div class="ts-value">Friends</div></div>
-    <div class="ts-item"><div class="ts-label">When</div><div class="ts-value">January</div></div>
-    <div class="ts-item"><div class="ts-label">Stayed in</div><div class="ts-value">Äkäslompolo</div></div>
-    <div class="ts-item"><div class="ts-label">Fly to</div><div class="ts-value">Kittilä <em>or Rovaniemi</em></div></div>
-    <div class="ts-item"><div class="ts-label">Saw</div><div class="ts-value">Northern <em>Lights</em></div></div>
-  </div>
-</div>
+
+
 
 <!-- ARTICLE -->
 <div class="article-wrap">
@@ -400,6 +376,31 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <h1 class="post-title rv">Finnish Lapland in Winter<br><em>What We Got Up To in Ylläs</em></h1>
 
       <p class="post-intro rv rv1">If seeing the Northern Lights has been sat on your list for years, this is your sign to finally go.</p>
+
+      <div class="post-meta-bar">
+  <div class="post-meta-inner">
+    <span class="pm-cat">Winter Trip · Finland</span>
+    <span class="pm-sep">·</span>
+    <span class="pm-date">January 2026</span>
+    <span class="pm-sep">·</span>
+    <span class="pm-read">6 min read</span>
+  </div>
+</div>
+
+      <figure class="post-hero">
+        <img class="post-hero-img" src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" fetchpriority="high" style="object-position:center 58%"/>
+      </figure>
+
+      <div class="trip-stats">
+  <div class="trip-stats-inner">
+    <div class="ts-item"><div class="ts-label">Trip</div><div class="ts-value">Friends</div></div>
+    <div class="ts-item"><div class="ts-label">When</div><div class="ts-value">January</div></div>
+    <div class="ts-item"><div class="ts-label">Stayed in</div><div class="ts-value">Äkäslompolo</div></div>
+    <div class="ts-item"><div class="ts-label">Fly to</div><div class="ts-value">Kittilä <em>or Rovaniemi</em></div></div>
+    <div class="ts-item"><div class="ts-label">Saw</div><div class="ts-value">Northern <em>Lights</em></div></div>
+  </div>
+</div>
+
 
       <hr class="article-divider"/>
 

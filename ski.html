@@ -341,8 +341,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <script src="consent.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="light.css">
 </head>
-<body>
+<body class="theme-light theme-post">
 
 <div id="progress-bar"></div>
 
@@ -355,7 +356,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </div>
 
 <nav id="nav">
-  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
+  <a href="index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="deag-peak-ink.svg" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
     <li><a href="journeys.html">Destinations</a></li>
     <li><a href="ski.html" class="active">Ski</a></li>
@@ -376,16 +377,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </ul>
 
 <!-- HERO -->
-<div class="post-hero post-hero--ski">
-  <img class="post-hero-img" src="images/ski/ski-hub-cover.jpg" alt="Skiers on the snowy ridge below the jagged peaks of the Mont Blanc massif" fetchpriority="high" style="object-position:center 65%"/>
-  <div class="post-hero-overlay"></div>
-  <div class="post-hero-inner">
-    <div class="post-hero-headline">
-      Ski
-      <em>only resorts I have skied</em>
-    </div>
-  </div>
-</div>
+
 
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <div class="breadcrumb-inner">
@@ -395,24 +387,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   </div>
 </nav>
 
-<div class="post-meta-bar">
-  <div class="post-meta-inner">
-    <span class="pm-cat">Ski Guides</span>
-    <span class="pm-sep">·</span>
-    <span class="pm-date">Updated November 2026</span>
-    <span class="pm-sep">·</span>
-    <span class="pm-read">3 min read</span>
-  </div>
-</div>
 
-<div class="trip-stats">
-  <div class="trip-stats-inner">
-    <div class="ts-item"><div class="ts-label">Resorts</div><div class="ts-value">11 <em>skied</em></div></div>
-    <div class="ts-item"><div class="ts-label">Guides</div><div class="ts-value">8</div></div>
-    <div class="ts-item"><div class="ts-label">Countries</div><div class="ts-value">France, Switzerland, Italy, Austria, Finland</div></div>
-    <div class="ts-item"><div class="ts-label">Usual airport</div><div class="ts-value">Geneva</div></div>
-  </div>
-</div>
+
+
 
 <!-- ARTICLE -->
 <div class="article-wrap">
@@ -423,6 +400,30 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <h1 class="post-title rv">Ski guides: <em>from my own trips</em></h1>
 
       <p class="post-intro rv rv1">I've skied every resort on this page myself, whether that was with family, with friends, on a uni trip or on a school trip.</p>
+
+      <div class="post-meta-bar">
+  <div class="post-meta-inner">
+    <span class="pm-cat">Ski Guides</span>
+    <span class="pm-sep">·</span>
+    <span class="pm-date">Updated November 2026</span>
+    <span class="pm-sep">·</span>
+    <span class="pm-read">3 min read</span>
+  </div>
+</div>
+
+      <figure class="post-hero post-hero--ski">
+        <img class="post-hero-img" src="images/ski/ski-hub-cover.jpg" alt="Skiers on the snowy ridge below the jagged peaks of the Mont Blanc massif" fetchpriority="high" style="object-position:center 65%"/>
+      </figure>
+
+      <div class="trip-stats">
+  <div class="trip-stats-inner">
+    <div class="ts-item"><div class="ts-label">Resorts</div><div class="ts-value">11 <em>skied</em></div></div>
+    <div class="ts-item"><div class="ts-label">Guides</div><div class="ts-value">8</div></div>
+    <div class="ts-item"><div class="ts-label">Countries</div><div class="ts-value">France, Switzerland, Italy, Austria, Finland</div></div>
+    <div class="ts-item"><div class="ts-label">Usual airport</div><div class="ts-value">Geneva</div></div>
+  </div>
+</div>
+
 
       <hr class="article-divider"/>
 
