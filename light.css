@@ -365,3 +365,7 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 @media (max-width: 1024px) { .post-grid.cp-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .post-grid.cp-grid { grid-template-columns: 1fr; } .cp-hero { margin-top: .8rem; } }
 .theme-post h2.post-title { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+
+/* Footer: who's behind the site */
+.ft-bottom .ft-indie { max-width: 62ch; line-height: 1.6; font-size: .8rem; color: var(--text-2); }
+.theme-light .ft-bottom { gap: .8rem 3rem; flex-wrap: wrap; }
