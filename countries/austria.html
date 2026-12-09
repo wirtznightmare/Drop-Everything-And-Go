@@ -335,7 +335,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <nav id="nav">
   <a href="../index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="../deag-peak-ink.svg?v=2" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
   <ul class="nav-links">
-    <li><a href="../journeys.html" class="active">Destinations</a></li>
+    <li><a href="../places.html" class="active">Places</a></li>
     <li><a href="../ski.html">Ski</a></li>
     <li><a href="../blog.html">Blog</a></li>
     <li><a href="../about.html">About</a></li>
@@ -345,7 +345,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   <button class="nav-ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <ul class="nav-mob" id="mob">
-  <li><a href="../journeys.html">Destinations</a></li>
+  <li><a href="../places.html">Places</a></li>
   <li><a href="../ski.html">Ski</a></li>
   <li><a href="../blog.html">Blog</a></li>
   <li><a href="../about.html">About</a></li>
@@ -360,7 +360,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   <div class="breadcrumb-inner">
     <a href="../index.html">Home</a>
     <span class="breadcrumb-sep">/</span>
-    <a href="../journeys.html">Destinations</a>
+    <a href="../places.html">Places</a>
     <span class="breadcrumb-sep">/</span>
     <span>Austria</span>
   </div>
@@ -370,13 +370,56 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
 
 
+<!-- COUNTRY HERO (Places layout, Dec 2026) -->
+<header class="cp-hero">
+  <img src="../blog/salzburg%20images/Gaisberg.jpg" alt="The Salzburg valley and the Alps from the top of the Gaisberg" fetchpriority="high">
+  <div class="cp-hero-in"><h1>Austria</h1></div>
+</header>
+
+<section class="cp-intro">
+  <p class="cp-lede">Austria's the country I keep going back to.</p>
+  <p>It started with a snowy March in Salzburg, which turned into a day out to Hallstatt and a rainy day spent racing round the city on the Salzburg Card. I've also skied Obergurgl, right at the top of the Ötztal, on a school ski week. Everything I've written about Austria is below, and further down there's what I'd want to know before planning a trip.</p>
+</section>
+
+<section class="cp-guides bp" aria-labelledby="cp-guides-h">
+  <div class="bp-wrap">
+    <h2 id="cp-guides-h">My Austria posts</h2>
+    <div class="post-grid cp-grid">
+      <a class="pc" href="../salzburg.html">
+        <div class="pc-img"><img src="../blog/salzburg%20images/SnowySalzburg.jpg" alt="Salzburg in winter snow" loading="lazy" decoding="async"></div>
+        <span class="pc-title">5 Days in Salzburg on a Budget</span>
+        <span class="pc-exc">Five days in March, the Gaisberg walk and what it all cost.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="../salzburg-card.html">
+        <div class="pc-img"><img src="../images/salzburg-card/monchsberg-view.jpg" alt="Salzburg old town and the fortress from the Mönchsberg" loading="lazy" decoding="async"></div>
+        <span class="pc-title">I Bought the Salzburg Card. Here's Exactly What I Used It For</span>
+        <span class="pc-exc">What I used the 24-hour card for, and if it's worth it.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="../hallstatt.html">
+        <div class="pc-img"><img src="../blog/salzburg%20images/Hallstatt.jpg" alt="Hallstatt on the edge of the lake" loading="lazy" decoding="async"></div>
+        <span class="pc-title">Is Hallstatt Overrated? I Went to Find Out</span>
+        <span class="pc-exc">A day trip from Salzburg by train and ferry.</span>
+        <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="pc" href="../ski/obergurgl.html">
+        <div class="pc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Obergurgl.JPG/1280px-Obergurgl.JPG" alt="Obergurgl village in the snow" loading="lazy" decoding="async"></div>
+        <span class="pc-title">Obergurgl</span>
+        <span class="pc-exc">A school ski week at the top of the Ötztal.</span>
+        <span class="pc-more">Read the ski guide <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ARTICLE -->
 <div class="article-wrap">
   <div class="article-layout">
 
     <article class="article-body">
 
-      <h1 class="post-title rv">Austria: <em>the country guide</em></h1>
+      <h2 class="post-title rv" id="planning">Planning a trip to Austria</h2>
 
       <p class="post-intro rv rv1">Imperial palaces in Vienna, Mozart's home town, a lake village that looks like a painting, and some of the best skiing in Europe. Here's when to go, what to do and what to watch out for.</p>
 
@@ -389,10 +432,6 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
     <span class="pm-read">9 min read</span>
   </div>
 </div>
-
-      <figure class="post-hero">
-        <img class="post-hero-img" src="../blog/salzburg%20images/Gaisberg.jpg" alt="The Salzburg valley and the Alps from the top of the Gaisberg" style="object-position:center 45%"/>
-      </figure>
 
       <div class="trip-stats">
   <div class="trip-stats-inner">
@@ -468,7 +507,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <h2 class="chapter-title">Things to do</h2>
       </div>
 
-      <p class="p rv">My quick picks. There's more detail in the city guides further down.</p>
+      <p class="p rv">My quick picks. There's more detail in my posts at the top of the page.</p>
 
       <h3 class="h3 rv">1. Vienna&#x27;s Imperial Palaces</h3>
       <p class="p rv">Between them, Schönbrunn and the Hofburg tell the whole Habsburg story. Give it a full day and don't skip the gardens.</p>
@@ -477,20 +516,10 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <h3 class="h3 rv">2. Salzburg Old Town</h3>
       <p class="p rv">Mozart's birthplace, baroque churches and the fortress above the rooftops. It's small enough to walk everywhere, and there's far more than a day trip's worth to see.</p>
       <p class="p rv"><strong>Tip:</strong> Stay at least one night. The city empties out after 6pm and feels completely different. <a href="https://www.getyourguide.com/salzburg-l4/salzburg-2-hour-walking-tour-mozart-old-town-more-t22705/?partner_id=YHIEWDZ&amp;cmp=share_to_earn" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">See tours on GetYourGuide</a></p>
-      <div class="highlight-box rv">
-        <div class="highlight-box-label">Mozart&#x27;s City · Baroque · Alps Gateway</div>
-        <p><strong style="color:var(--parchment)">Salzburg.</strong> My full five-day trip report, with the fortress, the Old Town, the Hallstatt day trip and what it all cost.</p>
-        <p><a href="../salzburg.html" style="color:var(--gold-lt);text-decoration:underline;text-underline-offset:3px;">Read the trip report →</a></p>
-      </div>
 
       <h3 class="h3 rv">3. Hallstatt</h3>
       <p class="p rv">It's one of the most photographed villages in Europe, and for good reason. Go early, or stay the night, before the day-trip coaches arrive.</p>
       <p class="p rv"><strong>Tip:</strong> The viewpoint above the village is worth the 20-min climb. <a href="https://www.getyourguide.com/salzburg-l4/halbtages-tour-nach-hallstatt-ab-salzburg-t51222/?partner_id=YHIEWDZ&amp;cmp=share_to_earn" target="_blank" rel="noopener sponsored" style="text-decoration:underline;text-underline-offset:3px;">See tours on GetYourGuide</a></p>
-      <div class="highlight-box rv">
-        <div class="highlight-box-label">Lake Village · Day Trip · Salt Mine</div>
-        <p><strong style="color:var(--parchment)">Hallstatt.</strong> My day trip from Salzburg by train and ferry, where to stand on the boat, how to dodge the tour groups and what to do in three or four hours.</p>
-        <p><a href="../hallstatt.html" style="color:var(--gold-lt);text-decoration:underline;text-underline-offset:3px;">Read the day trip →</a></p>
-      </div>
 
       <h3 class="h3 rv">4. Vienna&#x27;s coffee house culture</h3>
       <p class="p rv">Café Central, Landtmann and Hawelka are Vienna institutions. Sit for hours with a Melange and a newspaper, the way locals have done since 1876.</p>
@@ -511,12 +540,6 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <h3 class="h3 rv">8. Skiing the Austrian Alps</h3>
       <p class="p rv">Kitzbühel, St Anton and Zell am See are some of the best-known resorts in Europe, and they're easier to get to from Salzburg or Innsbruck than you'd think. The one I've skied is Obergurgl, right at the top of the Ötztal.</p>
       <p class="p rv"><strong>Tip:</strong> Go between December and March, and book passes and lessons ahead in the busy weeks.</p>
-
-      <div class="highlight-box rv">
-        <div class="highlight-box-label">Ötztal · High Altitude · Snow-Sure</div>
-        <p><strong style="color:var(--parchment)">Obergurgl.</strong> A week in one of the highest villages in Austria, about 1,930m up. You can get there by train to Ötztal station and then a bus.</p>
-        <p><a href="../ski/obergurgl.html" style="color:var(--gold-lt);text-decoration:underline;text-underline-offset:3px;">Read the ski guide →</a></p>
-      </div>
 
       <p class="p rv"><a href="../ski.html" style="text-decoration:underline;text-underline-offset:3px;">See all my ski guides →</a></p>
 
@@ -672,7 +695,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       </div>
     </div>
     <div class="ft-col"><h5>Explore</h5><ul>
-      <li><a href="../journeys.html">Destinations</a></li>
+      <li><a href="../places.html">Places</a></li>
       <li><a href="../ski.html">Ski</a></li>
       <li><a href="../blog.html">Blog</a></li>
     </ul></div>
