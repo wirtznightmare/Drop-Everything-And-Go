@@ -3,6 +3,12 @@
    img: the page's one cover photo (same as its header and og:image).
    pos: optional object-position for the card crop. */
 window.DEAG_INDEX = [
+  { type: "Post", title: "Gdańsk Christmas Market: A Last-Minute Weekend in the Snow", url: "gdansk-christmas-market.html", img: "images/gdansk/cover.jpg",
+    place: "Gdańsk, Poland", exc: "Two snowy nights, a lot of food and my first time in Poland.",
+    tags: "poland gdansk gdańsk christmas market winter snow city break weekend boat tour westerplatte brunch europe" },
+  { type: "Post", title: "Gdańsk at Christmas: Things to Know Before You Go", url: "gdansk-know-before-you-go.html", img: "images/gdansk/kbyg-cover.jpg",
+    place: "Gdańsk, Poland", exc: "Boots, layers, money and getting in from the airport.",
+    tags: "poland gdansk gdańsk christmas market know before you go tips what to wear packing airport zloty winter europe" },
   { type: "Post", title: "Where to Stay in Athens: Kolonaki and the Best Areas", url: "where-to-stay-athens.html", img: "images/athens/national-library.jpg", pos: "center 55%",
     place: "Athens, Greece", exc: "Kolonaki, and the other areas worth a look.",
     tags: "greece athens where to stay accommodation airbnb kolonaki plaka koukaki monastiraki neighbourhood city break europe" },
