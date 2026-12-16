@@ -6,7 +6,7 @@ window.DEAG_INDEX = [
   { type: "Post", title: "Gdańsk Christmas Market: A Last-Minute Weekend in the Snow", url: "gdansk-christmas-market.html", img: "images/gdansk/cover.jpg",
     place: "Gdańsk, Poland", exc: "Two snowy nights, a lot of food and my first time in Poland.",
     tags: "poland gdansk gdańsk christmas market winter snow city break weekend boat tour westerplatte brunch europe" },
-  { type: "Post", title: "Gdańsk in December: Things to Know Before You Go", url: "gdansk-know-before-you-go.html", img: "images/gdansk/kbyg-cover.jpg",
+  { type: "Post", title: "Gdańsk in December: Things to Know Before You Go", url: "gdansk-know-before-you-go.html", img: "images/gdansk/golden-gate-cover.jpg",
     place: "Gdańsk, Poland", exc: "Boots, layers, money and getting in from the airport.",
     tags: "poland gdansk gdańsk christmas market december know before you go tips what to wear packing airport zloty winter europe" },
   { type: "Post", title: "Where to Eat in Gdańsk: Brunch, Pizza and Market Food", url: "where-to-eat-gdansk.html", img: "images/gdansk/waffles.jpg",
