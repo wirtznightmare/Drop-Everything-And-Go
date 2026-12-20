@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; upgrade-insecure-requests"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="A first-hand La Thuile ski guide from a family trip: five days of skiing in the Aosta Valley, getting there from Geneva, and a day trip to Courmayeur."/>
 <title>La Thuile Ski Guide: Italy, With Courmayeur Next Door | Drop Everything And Go</title>
@@ -687,8 +689,8 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 (function(){
   var el = document.getElementById('ski-map'); if (!el) return;
   function init(){
-    var css = document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
-    var s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href='../vendor/leaflet/leaflet.css'; document.head.appendChild(css);
+    var s = document.createElement('script'); s.src='../vendor/leaflet/leaflet.js';
     s.onload = function(){
       var m = L.map(el, { scrollWheelZoom: false }).setView([+el.dataset.lat, +el.dataset.lng], +el.dataset.zoom);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
