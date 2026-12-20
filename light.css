@@ -51,7 +51,7 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
 .theme-light footer { background: var(--stone); border-top: 0; }
 .theme-light .ft-brand > p, .theme-light .ft-col a { color: var(--text-2); }
 .theme-light .ft-col a:hover { color: var(--text); text-decoration: underline; }
-.theme-light .ft-col h5 { color: var(--text); letter-spacing: 0.06em; }
+.theme-light .ft-col .ft-h { color: var(--text); letter-spacing: 0.06em; }
 .theme-light .ft-soc-btn { background: transparent; border-color: var(--rule); color: var(--text); }
 .theme-light .ft-soc-btn:hover { background: var(--paper); border-color: var(--text); }
 .theme-light .ft-badges, .theme-light .ft-bottom { border-top-color: var(--stone-2); }

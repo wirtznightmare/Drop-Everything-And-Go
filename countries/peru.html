@@ -248,7 +248,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 .ft-social { display: flex; gap: 0.7rem; }
 .ft-soc-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(245,239,224,0.05); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: background 0.2s, transform 0.3s; }
 .ft-soc-btn:hover { background: rgba(200,145,42,0.15); transform: translateY(-2px); }
-.ft-col h5 { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--smoke); margin-bottom: 1.2rem; font-stretch: 87.5%; font-weight: 600; }
+.ft-col .ft-h { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--smoke); margin-bottom: 1.2rem; font-stretch: 87.5%; font-weight: 600; }
 .ft-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
 .ft-col a { font-size: 0.88rem; color: rgba(200,190,170,0.55); transition: color 0.2s; }
 .ft-col a:hover { color: var(--parchment); }
@@ -320,12 +320,16 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"/>
 <link rel="apple-touch-icon" href="/favicon-180.png?v=2"/>
+<style>.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#0B0D10;color:#fff;padding:.7rem 1rem;font-weight:600}.skip-link:focus{left:1rem;top:1rem}</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dropeverythingandgo.com/"}, {"@type": "ListItem", "position": 2, "name": "Places", "item": "https://dropeverythingandgo.com/places.html"}, {"@type": "ListItem", "position": 3, "name": "Peru", "item": "https://dropeverythingandgo.com/countries/peru.html"}]}</script>
 </head>
 <body class="theme-light theme-post">
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div id="progress-bar"></div>
 
-<div class="ck" id="ck">
+<div class="ck" id="ck" role="region" aria-label="Cookie notice">
   <p class="ck-text">We use analytics and affiliate cookies to see how the site is used. Nothing non-essential loads unless you accept. <a href="../privacy.html#cookies">Cookie policy</a></p>
   <div class="ck-btns">
     <button class="ck-acc" onclick="ckAccept()">Accept</button>
@@ -343,7 +347,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
     <li><a href="../services.html">Services</a></li>
     <li><a href="../contact.html" class="nav-cta">Get in Touch</a></li>
   </ul>
-  <button class="nav-ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="nav-ham" id="ham" aria-label="Menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
 </nav>
 <ul class="nav-mob" id="mob">
   <li><a href="../places.html">Places</a></li>
@@ -353,6 +357,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   <li><a href="../services.html">Services</a></li>
   <li><a href="../contact.html" class="nav-cta" style="margin-top:.5rem">Get in Touch</a></li>
 </ul>
+<main id="main">
 
 <!-- HERO -->
 
@@ -408,7 +413,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
       <hr class="article-divider"/>
 
-      <nav class="toc rv">
+      <nav class="toc rv" aria-label="In this post">
         <div class="toc-title">In this guide</div>
         <ol>
           <li><a href="#quick-facts">Quick facts</a></li>
@@ -625,7 +630,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
     <h2 class="related-title rv">Keep reading</h2>
     <div class="related-grid">
       <a href="../countries/austria.html" class="related-card rv">
-        <div class="related-img"><img src="../blog/salzburg%20images/Gaisberg.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="related-img"><img width="1800" height="1350" src="../blog/salzburg%20images/Gaisberg.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="related-body">
           <div class="related-cat">Country Guide · Austria</div>
           <div class="related-post-title">Austria: the country guide</div>
@@ -634,7 +639,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         </div>
       </a>
       <a href="../salzburg.html" class="related-card rv rv1">
-        <div class="related-img"><img src="../blog/salzburg%20images/SnowySalzburg.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="related-img"><img width="1350" height="1800" src="../blog/salzburg%20images/SnowySalzburg.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="related-body">
           <div class="related-cat">City Break · Austria</div>
           <div class="related-post-title">5 days in Salzburg on a budget</div>
@@ -675,27 +680,29 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="ft-top">
     <div class="ft-brand">
-      <a href="../index.html" class="ft-stamp" aria-label="Drop Everything And Go home"><img src="../deag-stamp.svg?v=2" alt="DEAG: Drop Everything And Go" width="112" height="112"></a>
+      <a href="../index.html" class="ft-stamp" aria-label="Drop Everything And Go home"><img loading="lazy" decoding="async" src="../deag-stamp.svg?v=2" alt="DEAG: Drop Everything And Go" width="112" height="112"></a>
       <p>Trips I've actually taken, written up so you can take them too.</p>
       <div class="ft-social">
         <a href="https://www.tiktok.com/@dropeverythingandgo" class="ft-soc-btn" aria-label="DEAG on TikTok" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.59-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.69 5.69 0 0 0-6.49 5.64A5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
       </div>
     </div>
-    <div class="ft-col"><h5>Explore</h5><ul>
+    <div class="ft-col"><h2 class="ft-h">Explore</h2><ul>
       <li><a href="../places.html">Places</a></li>
       <li><a href="../ski.html">Ski</a></li>
       <li><a href="../blog.html">Blog</a></li>
     </ul></div>
-    <div class="ft-col"><h5>The site</h5><ul>
+    <div class="ft-col"><h2 class="ft-h">The site</h2><ul>
       <li><a href="../about.html">About</a></li>
       <li><a href="../services.html">How it works</a></li>
       <li><a href="../privacy.html#affiliates">Affiliate links</a></li>
       <li><a href="../contact.html">Contact</a></li>
     </ul></div>
-    <div class="ft-col"><h5>Legal</h5><ul>
+    <div class="ft-col"><h2 class="ft-h">Legal</h2><ul>
       <li><a href="../privacy.html">Privacy policy</a></li>
       <li><a href="../privacy.html#cookies">Cookies</a></li>
       <li><a href="../privacy.html#terms">Terms</a></li>
@@ -723,7 +730,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
   var ham = document.getElementById('ham'), mob = document.getElementById('mob');
   if(ham && mob) ham.addEventListener('click', function(){
-    ham.classList.toggle('open'); mob.classList.toggle('open');
+    ham.classList.toggle('open'); mob.classList.toggle('open');ham.setAttribute('aria-expanded',mob.classList.contains('open'));
     document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
   });
 

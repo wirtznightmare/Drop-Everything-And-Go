@@ -15,7 +15,7 @@
 body { font-family: var(--ff-text); }
 
 /* Headings */
-h1, h2, h3, .ih-h1, .ah-h1, .pg-title, .post-hero-headline, .post-title, .h2, .h3,
+h1, h2:not(.ft-h), h3, .ih-h1, .ah-h1, .pg-title, .post-hero-headline, .post-title, .h2, .h3,
 .chapter-title, .related-title, .h-display, .ph-title, .blog-card-title,
 .related-post-title, .gyg-title, .author-info-name, .aud-title {
   font-family: var(--ff-display) !important;

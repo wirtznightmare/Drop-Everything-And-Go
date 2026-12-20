@@ -4,6 +4,8 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="Every trip write-up, city guide and ski guide on Drop Everything And Go, from places I've actually been. Search by country, city or ski resort."/>
 <title>Travel Blog | Honest Stories, Routes & Tips | Drop Everything And Go</title>
+<meta property="og:title" content="Travel Blog | Honest Stories, Routes & Tips | Drop Everything And Go"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <meta property="og:image" content="https://dropeverythingandgo.com/og-deag.png?v=2"/>
 <link rel="stylesheet" href="style.css"/>
 <style>
@@ -48,15 +50,18 @@
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"/>
 <link rel="apple-touch-icon" href="/favicon-180.png?v=2"/>
-</head><body class="theme-light"><div id="progress-bar"></div>
-<div class="ck" id="ck">
+<style>.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#0B0D10;color:#fff;padding:.7rem 1rem;font-weight:600}.skip-link:focus{left:1rem;top:1rem}</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head><body class="theme-light">
+<a class="skip-link" href="#main">Skip to content</a><div id="progress-bar"></div>
+<div class="ck" id="ck" role="region" aria-label="Cookie notice">
   <p class="ck-text">We use analytics and affiliate cookies to see how the site is used. Nothing non-essential loads unless you accept. <a href="privacy.html#cookies">Cookie policy</a></p>
   <div class="ck-btns"><button class="ck-acc" onclick="ckAccept()">Accept</button><button class="ck-dec" onclick="ckDecline()">Decline</button></div>
 </div>
-<div class="ann-bar">
-  <a href="blog/athens.html">
+<div class="ann-bar" role="region" aria-label="Latest post">
+  <a href="gdansk-christmas-market.html">
     <span class="ann-badge">LATEST</span>
-    What I Got Up To in Athens
+    Gdańsk Christmas Market: A Last-Minute Weekend in the Snow
     <span class="ann-arr">→</span>
   </a>
 </div>
@@ -70,7 +75,7 @@
     <li><a href="services.html">Services</a></li>
     <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
   </ul>
-  <button class="nav-ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="nav-ham" id="ham" aria-label="Menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
 </nav>
 <ul class="nav-mob" id="mob">
   <li><a href="places.html">Places</a></li>
@@ -80,7 +85,7 @@
   <li><a href="services.html">Services</a></li>
   <li><a href="contact.html" class="nav-cta" style="margin-top:.5rem">Get in Touch</a></li>
 </ul>
-<main class="bp">
+<main id="main" class="bp">
 <header class="bp-head">
   <div class="bp-wrap">
     <h1>Everything I've written so far</h1>
@@ -93,27 +98,27 @@
     <h2 id="fav-h">Some of my favourite places</h2>
     <div class="fav-row">
       <a class="pc" href="lapland.html">
-        <div class="pc-img"><img src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1200" height="1600" src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" loading="lazy" decoding="async"></div>
         <span class="pc-title">Finnish Lapland</span>
         <span class="pc-exc">Northern Lights and night skiing</span>
       </a>
       <a class="pc" href="blog/athens.html">
-        <div class="pc-img"><img src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <div class="pc-img"><img width="1350" height="1800" src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" loading="lazy" decoding="async" style="object-position:center 60%"></div>
         <span class="pc-title">Athens and the islands</span>
         <span class="pc-exc">Acropolis, beaches, a pirate ship</span>
       </a>
       <a class="pc" href="countries/austria.html">
-        <div class="pc-img"><img src="blog/salzburg%20images/Gaisberg.jpg" alt="The Salzburg valley and the Alps from the Gaisberg" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1800" height="1350" src="blog/salzburg%20images/Gaisberg.jpg" alt="The Salzburg valley and the Alps from the Gaisberg" loading="lazy" decoding="async"></div>
         <span class="pc-title">Austria</span>
         <span class="pc-exc">Salzburg, Hallstatt and the Alps</span>
       </a>
       <a class="pc" href="ski/les-gets.html">
-        <div class="pc-img"><img src="images/ski/les-gets/cover.jpg" alt="Snowy pistes above Les Gets" loading="lazy" decoding="async" style="object-position:center 40%"></div>
+        <div class="pc-img"><img width="1600" height="1200" src="images/ski/les-gets/cover.jpg" alt="Snowy pistes above Les Gets" loading="lazy" decoding="async" style="object-position:center 40%"></div>
         <span class="pc-title">Les Gets &amp; Morzine</span>
         <span class="pc-exc">Seven ski trips and counting</span>
       </a>
       <a class="pc" href="ski/chamonix.html">
-        <div class="pc-img"><img src="images/ski/chamonix/cover.jpg" alt="The mountains above Chamonix in winter" loading="lazy" decoding="async" style="object-position:center 80%"></div>
+        <div class="pc-img"><img width="894" height="1600" src="images/ski/chamonix/cover.jpg" alt="The mountains above Chamonix in winter" loading="lazy" decoding="async" style="object-position:center 80%"></div>
         <span class="pc-title">Chamonix</span>
         <span class="pc-exc">Skiing under Mont Blanc</span>
       </a>
@@ -150,97 +155,97 @@
     <h2 id="latest-h">Latest posts</h2>
     <div class="post-grid">
       <a class="pc" href="gdansk-christmas-market.html">
-        <div class="pc-img"><img src="images/gdansk/cover.jpg" alt="Long Street in Gdańsk decorated for Christmas, with the town hall tower at the end" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1200" height="1600" src="images/gdansk/cover.jpg" alt="Long Street in Gdańsk decorated for Christmas, with the town hall tower at the end" loading="lazy" decoding="async"></div>
         <span class="pc-title">Gdańsk Christmas Market: A Last-Minute Weekend in the Snow</span>
         <span class="pc-exc">Two snowy nights, a lot of food and my first time in Poland.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="gdansk-know-before-you-go.html">
-        <div class="pc-img"><img src="images/gdansk/golden-gate-cover.jpg" alt="Snow falling by the Golden Gate in Gdańsk Old Town" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1050" height="1400" src="images/gdansk/golden-gate-cover.jpg" alt="Snow falling by the Golden Gate in Gdańsk Old Town" loading="lazy" decoding="async"></div>
         <span class="pc-title">Gdańsk in December: Things to Know Before You Go</span>
         <span class="pc-exc">Boots, layers, money and getting in from the airport.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="where-to-eat-gdansk.html">
-        <div class="pc-img"><img src="images/gdansk/waffles.jpg" alt="Sweet and savoury waffles at Doppio Club Cafe in Gdańsk" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1050" height="1400" src="images/gdansk/waffles.jpg" alt="Sweet and savoury waffles at Doppio Club Cafe in Gdańsk" loading="lazy" decoding="async"></div>
         <span class="pc-title">Where to Eat in Gdańsk: Brunch, Pizza and Market Food</span>
         <span class="pc-exc">Bagels, waffles, pizza and cheap cocktails.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="westerplatte.html">
-        <div class="pc-img"><img src="images/gdansk/westerplatte-monument.jpg" alt="The Westerplatte Monument in Gdańsk" loading="lazy" decoding="async" style="object-position:center 30%"></div>
+        <div class="pc-img"><img width="1050" height="1400" src="images/gdansk/westerplatte-monument.jpg" alt="The Westerplatte Monument in Gdańsk" loading="lazy" decoding="async" style="object-position:center 30%"></div>
         <span class="pc-title">Visiting Westerplatte from Gdańsk: A Morning Trip</span>
         <span class="pc-exc">WW2 history and a snowy beach, back for lunch.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="where-to-stay-athens.html">
-        <div class="pc-img"><img src="images/athens/national-library.jpg" alt="The National Library in central Athens" loading="lazy" decoding="async" style="object-position:center 55%"></div>
+        <div class="pc-img"><img width="1350" height="1800" src="images/athens/national-library.jpg" alt="The National Library in central Athens" loading="lazy" decoding="async" style="object-position:center 55%"></div>
         <span class="pc-title">Where to Stay in Athens: Kolonaki and the Best Areas</span>
         <span class="pc-exc">Kolonaki, and the other areas worth a look.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="athens-know-before-you-go.html">
-        <div class="pc-img"><img src="images/athens/odeon-view.jpg" alt="The Odeon of Herodes Atticus with Athens beyond" loading="lazy" decoding="async" style="object-position:center 55%"></div>
+        <div class="pc-img"><img width="1350" height="1800" src="images/athens/odeon-view.jpg" alt="The Odeon of Herodes Atticus with Athens beyond" loading="lazy" decoding="async" style="object-position:center 55%"></div>
         <span class="pc-title">Things to Know Before You Go to Athens</span>
         <span class="pc-exc">Passport queues, the heat, and where not to eat.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="athens-island-day-trip.html">
-        <div class="pc-img"><img src="images/athens/agistri-pirate-ship.jpg" alt="The pirate ship in the harbour at Agistri" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <div class="pc-img"><img width="1350" height="1800" src="images/athens/agistri-pirate-ship.jpg" alt="The pirate ship in the harbour at Agistri" loading="lazy" decoding="async" style="object-position:center 60%"></div>
         <span class="pc-title">Agistri and Aegina: An Island Day Trip from Athens</span>
         <span class="pc-exc">Two islands, a pirate ship and pistachio everything.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="where-to-stay-salzburg.html">
-        <div class="pc-img"><img src="blog/salzburg%20images/SalzachRiver.jpg" alt="The Salzach River in Salzburg" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <div class="pc-img"><img width="1350" height="1800" src="blog/salzburg%20images/SalzachRiver.jpg" alt="The Salzach River in Salzburg" loading="lazy" decoding="async" style="object-position:center 60%"></div>
         <span class="pc-title">Where to Stay in Salzburg (and Where I'd Stay Again)</span>
         <span class="pc-exc">Why I'd stay by the river, just outside the Old Town.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="salzburg-know-before-you-go.html">
-        <div class="pc-img"><img src="blog/salzburg%20images/Mirabell.jpg" alt="Mirabell Gardens with the fortress behind" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1400" height="1089" src="blog/salzburg%20images/Mirabell.jpg" alt="Mirabell Gardens with the fortress behind" loading="lazy" decoding="async"></div>
         <span class="pc-title">Things to Know Before You Go to Salzburg</span>
         <span class="pc-exc">The bits I wish I'd known before our trip.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="gaisberg-walk.html">
-        <div class="pc-img"><img src="blog/salzburg%20images/Gaisberg.jpg" alt="Salzburg below the snowy Gaisberg" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1800" height="1350" src="blog/salzburg%20images/Gaisberg.jpg" alt="Salzburg below the snowy Gaisberg" loading="lazy" decoding="async"></div>
         <span class="pc-title">The Gaisberg Walk: Salzburg's Mountain by Bus</span>
         <span class="pc-exc">Salzburg's mountain, a snowy loop and a beer at the top.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="lapland-know-before-you-go.html">
-        <div class="pc-img"><img src="images/lapland/snowmobile-dusk.jpg" alt="A snowmobile at dusk in Finnish Lapland" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <div class="pc-img"><img width="1200" height="1600" src="images/lapland/snowmobile-dusk.jpg" alt="A snowmobile at dusk in Finnish Lapland" loading="lazy" decoding="async" style="object-position:center 60%"></div>
         <span class="pc-title">Lapland in Winter: Things to Know Before You Go</span>
         <span class="pc-exc">The dark, the cold, the prices and where to stay.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="first-ski-trip-alps.html">
-        <div class="pc-img"><img src="images/ski/first-trip-cover.jpg" alt="Two skiers in helmets looking out at the mountains" loading="lazy" decoding="async" style="object-position:center 70%"></div>
+        <div class="pc-img"><img width="899" height="1119" src="images/ski/first-trip-cover.jpg" alt="Two skiers in helmets looking out at the mountains" loading="lazy" decoding="async" style="object-position:center 70%"></div>
         <span class="pc-title">Things to Know Before Your First Ski Trip to the Alps</span>
         <span class="pc-exc">What a dozen ski trips have taught me.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="blog/athens.html">
-        <div class="pc-img"><img src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" loading="lazy" decoding="async" style="object-position:center 60%"></div>
+        <div class="pc-img"><img width="1350" height="1800" src="images/athens/parthenon.jpg" alt="The Parthenon on the Acropolis in Athens" loading="lazy" decoding="async" style="object-position:center 60%"></div>
         <span class="pc-title">What I Got Up To in Athens</span>
         <span class="pc-exc">The Acropolis, a beach day and a pirate ship to the islands.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="lapland.html">
-        <div class="pc-img"><img src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1200" height="1600" src="images/lapland/arctic-sunset.jpg" alt="The low sun over snow-covered trees in Finnish Lapland" loading="lazy" decoding="async"></div>
         <span class="pc-title">Finnish Lapland in Winter: What We Got Up To in Ylläs</span>
         <span class="pc-exc">Northern Lights, snowmobiles and a sauna in Ylläs.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="salzburg-card.html">
-        <div class="pc-img"><img src="images/salzburg-card/monchsberg-view.jpg" alt="Salzburg old town and the fortress from the Mönchsberg" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1050" height="1400" src="images/salzburg-card/monchsberg-view.jpg" alt="Salzburg old town and the fortress from the Mönchsberg" loading="lazy" decoding="async"></div>
         <span class="pc-title">I Bought the Salzburg Card. Here's Exactly What I Used It For</span>
         <span class="pc-exc">What I used the 24-hour card for, and if it's worth it.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
       </a>
       <a class="pc" href="salzburg.html">
-        <div class="pc-img"><img src="blog/salzburg%20images/SnowySalzburg.jpg" alt="Salzburg in winter snow" loading="lazy" decoding="async"></div>
+        <div class="pc-img"><img width="1350" height="1800" src="blog/salzburg%20images/SnowySalzburg.jpg" alt="Salzburg in winter snow" loading="lazy" decoding="async"></div>
         <span class="pc-title">5 Days in Salzburg on a Budget</span>
         <span class="pc-exc">Five days in March, the Gaisberg walk and what it all cost.</span>
         <span class="pc-more">Read more <span aria-hidden="true">&rarr;</span></span>
@@ -281,24 +286,24 @@
 <footer>
   <div class="ft-top">
     <div class="ft-brand">
-      <a href="index.html" class="ft-stamp" aria-label="Drop Everything And Go home"><img src="deag-stamp.svg?v=2" alt="DEAG: Drop Everything And Go" width="112" height="112"></a>
+      <a href="index.html" class="ft-stamp" aria-label="Drop Everything And Go home"><img loading="lazy" decoding="async" src="deag-stamp.svg?v=2" alt="DEAG: Drop Everything And Go" width="112" height="112"></a>
       <p>Trips I've actually taken, written up so you can take them too.</p>
       <div class="ft-social">
         <a href="https://www.tiktok.com/@dropeverythingandgo" class="ft-soc-btn" aria-label="DEAG on TikTok" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.59-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.69 5.69 0 0 0-6.49 5.64A5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg></a>
       </div>
     </div>
-    <div class="ft-col"><h5>Explore</h5><ul>
+    <div class="ft-col"><h2 class="ft-h">Explore</h2><ul>
       <li><a href="places.html">Places</a></li>
       <li><a href="ski.html">Ski</a></li>
       <li><a href="blog.html">Blog</a></li>
     </ul></div>
-    <div class="ft-col"><h5>The site</h5><ul>
+    <div class="ft-col"><h2 class="ft-h">The site</h2><ul>
       <li><a href="about.html">About</a></li>
       <li><a href="services.html">How it works</a></li>
       <li><a href="privacy.html#affiliates">Affiliate links</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul></div>
-    <div class="ft-col"><h5>Legal</h5><ul>
+    <div class="ft-col"><h2 class="ft-h">Legal</h2><ul>
       <li><a href="privacy.html">Privacy policy</a></li>
       <li><a href="privacy.html#cookies">Cookies</a></li>
       <li><a href="privacy.html#terms">Terms</a></li>
@@ -322,7 +327,7 @@ if(pb)window.addEventListener('scroll',function(){pb.style.width=Math.min((scrol
 var nav=document.getElementById('nav');
 if(nav)window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>60);},{passive:true});
 var ham=document.getElementById('ham'),mob=document.getElementById('mob');
-if(ham&&mob)ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+if(ham&&mob)ham.addEventListener('click',function(){ham.classList.toggle('open');mob.classList.toggle('open');ham.setAttribute('aria-expanded',mob.classList.contains('open'));document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
 // Lower threshold + rootMargin so items visible on page load reveal immediately
 var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -20px 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
