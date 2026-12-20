@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta charset="UTF-8"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; upgrade-insecure-requests"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="Drop Everything And Go: a university student's honest travel guides. Real trip reports, real costs, real opinions. Written by Blake from the places I've actually been."/>
 <title>Drop Everything And Go | Last-Minute Travel on Any Budget</title>
 <meta property="og:title" content="Drop Everything And Go | Last-Minute Travel on Any Budget"/>
@@ -696,8 +699,8 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
   var places = [{"n": "Salzburg", "lat": 47.8095, "lng": 13.055, "p": [{"t": "5 Days in Salzburg on a Budget", "u": "salzburg.html"}, {"t": "The Salzburg Card", "u": "salzburg-card.html"}, {"t": "Where to stay in Salzburg", "u": "where-to-stay-salzburg.html"}, {"t": "Know before you go", "u": "salzburg-know-before-you-go.html"}, {"t": "The Gaisberg walk", "u": "gaisberg-walk.html"}]}, {"n": "Hallstatt", "lat": 47.5622, "lng": 13.6493, "p": [{"t": "Is Hallstatt Overrated?", "u": "hallstatt.html"}]}, {"n": "Obergurgl", "lat": 46.8701, "lng": 11.0275, "p": [{"t": "Obergurgl ski guide", "u": "ski/obergurgl.html"}]}, {"n": "Athens", "lat": 37.9838, "lng": 23.7275, "p": [{"t": "What I Got Up To in Athens", "u": "blog/athens.html"}, {"t": "Where to stay in Athens", "u": "where-to-stay-athens.html"}, {"t": "Know before you go", "u": "athens-know-before-you-go.html"}, {"t": "Island day trip", "u": "athens-island-day-trip.html"}]}, {"n": "Ylläs, Lapland", "lat": 67.606, "lng": 24.15, "p": [{"t": "Finnish Lapland in Winter", "u": "lapland.html"}, {"t": "Lapland: know before you go", "u": "lapland-know-before-you-go.html"}, {"t": "Ylläs ski guide", "u": "ski/yllas.html"}]}, {"n": "Gdańsk", "lat": 54.352, "lng": 18.6466, "p": [{"t": "Gdańsk Christmas Market", "u": "gdansk-christmas-market.html"}, {"t": "Know before you go", "u": "gdansk-know-before-you-go.html"}, {"t": "Where to eat", "u": "where-to-eat-gdansk.html"}, {"t": "Westerplatte", "u": "westerplatte.html"}]}, {"n": "Les Gets & Morzine", "lat": 46.159, "lng": 6.67, "p": [{"t": "Les Gets & Morzine ski guide", "u": "ski/les-gets.html"}]}, {"n": "Champéry", "lat": 46.178, "lng": 6.87, "p": [{"t": "Champéry & Avoriaz ski guide", "u": "ski/champery.html"}]}, {"n": "Chamonix", "lat": 45.9237, "lng": 6.8694, "p": [{"t": "Chamonix ski guide", "u": "ski/chamonix.html"}]}, {"n": "La Thuile", "lat": 45.716, "lng": 6.953, "p": [{"t": "La Thuile ski guide", "u": "ski/la-thuile.html"}]}, {"n": "Val Thorens", "lat": 45.298, "lng": 6.58, "p": [{"t": "Val Thorens ski guide", "u": "ski/val-thorens.html"}]}, {"n": "Les Deux Alpes", "lat": 45.0055, "lng": 6.124, "p": [{"t": "Les Deux Alpes ski guide", "u": "ski/les-deux-alpes.html"}]}];
   function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function init(){
-    var css = document.createElement('link'); css.rel='stylesheet'; css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
-    var s = document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    var css = document.createElement('link'); css.rel='stylesheet'; css.href='vendor/leaflet/leaflet.css'; document.head.appendChild(css);
+    var s = document.createElement('script'); s.src='vendor/leaflet/leaflet.js';
     s.onload = function(){
       var m = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 1, worldCopyJump: true });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
