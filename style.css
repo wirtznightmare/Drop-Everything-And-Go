@@ -334,7 +334,7 @@ footer {
   transition: background 0.3s, border-color 0.3s, transform 0.35s var(--ease-spring);
 }
 .ft-soc-btn:hover { background: rgba(200,145,42,0.12); border-color: var(--gold); transform: translateY(-2px); }
-.ft-col h5 { font-family: var(--ff-mono); font-size: 0.7rem; font-weight: 500;
+.ft-col .ft-h { font-family: var(--ff-mono); font-size: 0.7rem; line-height: inherit; font-weight: 500;
               letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; font-stretch: 87.5%; font-weight: 600; }
 .ft-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
 .ft-col a { font-size: 0.83rem; color: var(--smoke); transition: color 0.2s; }
@@ -1003,3 +1003,4 @@ footer {
   .ft-stamp img { width: 96px; height: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .ft-stamp, .ft-stamp:hover { transition: none; transform: none; } }
+
