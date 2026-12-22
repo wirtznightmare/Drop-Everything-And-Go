@@ -1,65 +1,71 @@
-/* Packing lists (packing/*.html): resort or season choice, amounts for the number of
-   nights, ticks and own items. Everything is kept in this browser's local storage. */
+/* Packing lists (packing/*.html): the resort, month and number of days decide what's on the
+   list and how many of each. Ticks and own items are kept in this browser's local storage. */
 (function () {
   var root = document.getElementById('pk');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'deag-pack-' + root.dataset.list;
-  var MAX_NIGHTS = 21;
-  var select = $('pk-select');
-  var radios = [].slice.call(root.querySelectorAll('input[name="pk-when"]'));
-  var choices = select ? [].map.call(select.options, function (o) { return o.value; }) : radios.map(function (r) { return r.value; });
+  var MAX_DAYS = 21;
+  var resort = $('pk-resort'), month = $('pk-month');
+  function has(select, v) { return !!select && [].some.call(select.options, function (o) { return o.value === String(v); }); }
+  function label(select) { return select.options[select.selectedIndex].text; }
 
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   var state = {
-    choice: choices.indexOf(saved.choice) > -1 ? saved.choice : choices[0],
-    nights: saved.nights >= 1 && saved.nights <= MAX_NIGHTS ? saved.nights : +root.dataset.nights,
+    resort: has(resort, saved.resort) ? saved.resort : resort ? resort.value : '',
+    month: has(month, saved.month) ? saved.month : month.value,
+    days: saved.days >= 1 && saved.days <= MAX_DAYS ? saved.days : +root.dataset.days,
     ticks: Array.isArray(saved.ticks) ? saved.ticks : [],
     own: Array.isArray(saved.own) ? saved.own : []
   };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
-  // A guide links straight to its own list, e.g. packing/ski.html#chamonix
+  // A ski guide links straight to its own list, e.g. packing/ski.html#chamonix
   function fromHash() {
     var h = location.hash.slice(1);
-    if (choices.indexOf(h) < 0) return false;
-    state.choice = h;
+    if (!has(resort, h)) return false;
+    state.resort = h;
     return true;
   }
 
   function boxes() {
-    return [].filter.call(root.querySelectorAll('.pk-group input[type="checkbox"]'), function (b) {
-      var hidden = b.closest('[data-v]:not(.on)');
-      return !hidden;
-    });
+    return [].filter.call(root.querySelectorAll('.pk-group input[type="checkbox"]'), function (b) { return !b.closest('.off'); });
   }
 
   function count() {
     var all = boxes(), done = all.filter(function (b) { return b.checked; }).length;
-    $('pk-count').textContent = !done ? 'Tick things off as you pack'
+    $('pk-count').textContent = !done ? all.length + ' things to pack'
       : done === all.length ? 'All packed. Off you go!'
       : done + ' of ' + all.length + ' packed';
     $('pk-fill').style.transform = 'scaleX(' + (all.length ? done / all.length : 0) + ')';
     $('pk-clear').hidden = !undo && !done;
   }
 
-  function showChoice() {
-    root.querySelectorAll('[data-v]').forEach(function (el) {
-      el.classList.toggle('on', el.dataset.v.split(' ').indexOf(state.choice) > -1);
-    });
-    if (select) select.value = state.choice;
-    radios.forEach(function (r) { r.checked = r.value === state.choice; });
+  function fits(el) {
+    var d = el.dataset, range = (d.d || '').split('-');
+    if (d.r && d.r.split(' ').indexOf(state.resort) < 0) return false;
+    if (d.m && d.m.split(' ').indexOf(state.month) < 0) return false;
+    return !d.d || (state.days >= +range[0] && (!range[1] || state.days <= +range[1]));
   }
 
-  function showNights() {
-    $('pk-n').textContent = state.nights;
-    $('pk-less').disabled = state.nights <= 1;
-    $('pk-more').disabled = state.nights >= MAX_NIGHTS;
-    root.querySelectorAll('.pk-q').forEach(function (q) {
-      var r = q.dataset.q.split(',').map(Number); // one per r[0] nights, plus r[1], at most r[2]
-      q.textContent = '\u00d7' + Math.max(1, Math.min(r[2], Math.ceil(state.nights / r[0]) + r[1]));
+  function showTrip() {
+    root.querySelectorAll('[data-r], [data-m], [data-d]').forEach(function (el) { el.classList.toggle('off', !fits(el)); });
+    root.querySelectorAll('.pk-group:not(.pk-own):not(.pk-leave):not([data-r])').forEach(function (g) {
+      g.classList.toggle('off', !g.querySelector('li:not(.off)'));
     });
+    root.querySelectorAll('.pk-q').forEach(function (q) {
+      var r = q.dataset.q.split(',').map(Number); // one for every r[0] days, at most r[1]
+      var n = Math.min(r[1], Math.ceil(state.days / r[0]));
+      q.textContent = n > 1 ? '\u00d7' + n : '';
+    });
+    if (resort) resort.value = state.resort;
+    month.value = state.month;
+    $('pk-n').textContent = state.days;
+    $('pk-less').disabled = state.days <= 1;
+    $('pk-more').disabled = state.days >= MAX_DAYS;
+    $('pk-for').textContent = (resort ? label(resort) + ', ' : '') + state.days + (state.days === 1 ? ' day' : ' days') + ' in ' + label(month);
+    count();
   }
 
   function showOwn() {
@@ -89,15 +95,13 @@
   var undo = null;
   function forget() { undo = null; $('pk-clear').textContent = 'Clear ticks'; }
 
-  function choose(v) {
-    state.choice = v;
-    history.replaceState(null, '', '#' + v);
-    showChoice(); count(); save();
-  }
-  if (select) select.addEventListener('change', function () { choose(select.value); });
-  radios.forEach(function (r) { r.addEventListener('change', function () { choose(r.value); }); });
-
-  function step(by) { state.nights = Math.max(1, Math.min(MAX_NIGHTS, state.nights + by)); showNights(); save(); }
+  if (resort) resort.addEventListener('change', function () {
+    state.resort = resort.value;
+    history.replaceState(null, '', '#' + state.resort);
+    showTrip(); save();
+  });
+  month.addEventListener('change', function () { state.month = month.value; showTrip(); save(); });
+  function step(by) { state.days = Math.max(1, Math.min(MAX_DAYS, state.days + by)); showTrip(); save(); }
   $('pk-less').addEventListener('click', function () { step(-1); });
   $('pk-more').addEventListener('click', function () { step(1); });
 
@@ -139,9 +143,9 @@
 
   $('pk-print').addEventListener('click', function () { window.print(); });
   addEventListener('hashchange', function () {
-    if (fromHash()) { showChoice(); count(); save(); }
+    if (fromHash()) { showTrip(); save(); }
   });
 
   fromHash();
-  showChoice(); showNights(); showTicks(); showOwn(); count();
+  showTicks(); showOwn(); showTrip();
 })();
