@@ -312,7 +312,7 @@
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
-<link rel="stylesheet" href="drop.css?v=1">
+<link rel="stylesheet" href="drop.css?v=2">
 <link rel="stylesheet" href="flight-paths.css?v=2">
 <script src="flight-paths.js?v=2" defer></script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
@@ -409,34 +409,37 @@
   </div>
 </section>
 
-<!-- ── DROP EVERYTHING: budget + days, then it spins and picks a trip (drop.css, drop.js) ── -->
+<!-- ── DROP EVERYTHING: answer what you like, press the button, photos drop and one trip lands on top (drop.css, drop.js) ── -->
 <section class="bp drop" id="drop" aria-labelledby="drop-h">
   <div class="bp-wrap">
-    <form>
+    <form class="drop-ask">
       <h2 id="drop-h">Can't decide where to go?</h2>
-      <p class="drop-intro">Tell me roughly what you can spend and how long you can get away for, then hit the button. It'll pick you one of my trips.</p>
-      <fieldset>
-        <legend>What's the budget?</legend>
-        <div class="drop-opts">
-          <label><input type="radio" name="budget" value="1"><span>Keep it cheap</span></label>
-          <label><input type="radio" name="budget" value="2" checked><span>In the middle</span></label>
-          <label><input type="radio" name="budget" value="3"><span>Saved up</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>How long have you got?</legend>
-        <div class="drop-opts">
-          <label><input type="radio" name="days" value="short"><span>2 or 3 days</span></label>
-          <label><input type="radio" name="days" value="mid" checked><span>4 or 5 days</span></label>
-          <label><input type="radio" name="days" value="week"><span>A week</span></label>
-        </div>
-      </fieldset>
-      <button type="submit" class="drop-btn">Drop everything</button>
+      <p class="drop-say">I've got <span><select name="days" aria-label="How long have you got?"><option value="">any number of days</option><option value="short">2 or 3 days</option><option value="mid">4 or 5 days</option><option value="week">a week</option></select></span> <span><select name="when" aria-label="What time of year?"><option value="">at any time of year</option><option value="winter">in winter</option><option value="spring">in spring</option><option value="summer">in summer</option><option value="autumn">in autumn</option></select>.</span> I'm after <span><select name="want" aria-label="What are you after?"><option value="">anything</option><option value="ski">skiing</option><option value="city">a city break</option><option value="lights">the Northern Lights</option><option value="sun">sun and islands</option></select>,</span> going with <span><select name="who" aria-label="Who's going?"><option value="">anyone</option><option value="couple">my other half</option><option value="friends">mates</option><option value="family">family</option></select>,</span> and the budget is <span><select name="budget" aria-label="What's the budget?"><option value="">not decided yet</option><option value="1">tight</option><option value="2">in the middle</option><option value="3">saved up</option></select>.</span></p>
+      <p class="drop-count" role="status"></p>
+      <button type="submit" class="drop-btn" aria-label="Drop everything">
+        <svg viewBox="0 0 240 206" aria-hidden="true">
+          <defs>
+            <linearGradient id="dbSide"><stop offset="0" stop-color="#7A480B"/><stop offset=".3" stop-color="#C67D14"/><stop offset=".62" stop-color="#B06D10"/><stop offset="1" stop-color="#693D08"/></linearGradient>
+            <linearGradient id="dbTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7BE5C"/><stop offset="1" stop-color="#E09420"/></linearGradient>
+            <linearGradient id="dbBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B5348"/><stop offset="1" stop-color="#2E2923"/></linearGradient>
+            <radialGradient id="dbShade"><stop offset=".55" stop-color="#1F1C18" stop-opacity=".38"/><stop offset="1" stop-color="#1F1C18" stop-opacity="0"/></radialGradient>
+            <clipPath id="dbWell"><path d="M0-40H240V118H212A92 55 0 0 1 28 118H0Z"/></clipPath>
+          </defs>
+          <ellipse cx="120" cy="144" rx="120" ry="62" fill="url(#dbShade)"/>
+          <path d="M8 118v14a112 66 0 0 0 224 0v-14z" fill="#1A1713"/>
+          <ellipse cx="120" cy="118" rx="112" ry="66" fill="url(#dbBase)"/>
+          <ellipse cx="120" cy="118" rx="92" ry="55" fill="#0F0D0B"/>
+          <g clip-path="url(#dbWell)"><g class="drop-cap">
+            <path d="M35 66V116a85 50 0 0 0 170 0V66z" fill="url(#dbSide)"/>
+            <ellipse cx="120" cy="66" rx="85" ry="50" fill="url(#dbTop)"/>
+            <ellipse cx="120" cy="66" rx="82.500" ry="47.800" fill="none" stroke="#FFE0A3" stroke-opacity=".75" stroke-width="1.500"/>
+            <g transform="translate(120 66) scale(1 .78)"><text y="-4">Drop</text><text y="25">everything</text></g>
+          </g></g>
+        </svg>
+      </button>
     </form>
-    <div>
-      <div class="drop-reel" aria-hidden="true"><div class="drop-strip"><div class="drop-tile"><img src="images/drop/lapland.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><b>Where to?</b></div></div></div>
-      <div class="drop-out" role="status"><p>Press the button and your trip shows up here.</p></div>
-    </div>
+    <div class="drop-table" aria-hidden="true"><div class="print" style="transform:translate(-42%,-24%) rotate(-13deg)"><img src="images/drop/athens.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><b>Athens</b></div><div class="print" style="transform:translate(44%,-27%) rotate(10deg)"><img src="images/drop/chamonix.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><b>Chamonix</b></div><div class="print" style="transform:translate(-38%,27%) rotate(8deg)"><img src="images/drop/gdansk.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><b>Gdańsk</b></div><div class="print" style="transform:translate(42%,28%) rotate(-9deg)"><img src="images/drop/salzburg.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><b>Salzburg</b></div><div class="print is-pick" style="transform:translate(0%,0%) rotate(-2deg)"><img src="images/drop/lapland.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><b>Where to?</b></div></div>
+    <div class="drop-out" role="status"><p>Leave the answers as they are if you're not fussed, then press the button.</p></div>
   </div>
 </section>
 
@@ -769,6 +772,6 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
   } else { init(); }
 })();
 </script>
-<script src="drop.js?v=1" defer></script>
+<script src="drop.js?v=2" defer></script>
 </body>
 </html>
