@@ -18,10 +18,3 @@
 @media (max-width: 600px), (min-width: 1600px) { .sc-mountains { margin-top: 0; } }
 @media (prefers-reduced-motion: reduce) { .sc-layer[data-speed] { will-change: auto; } .sc-snow { display: none; } }
 @media print { .sc-snow { display: none; } }
-
-/* Phone header on this page: there is no announcement bar above it, so it stays
-   at the top when scrolled, and the menu icon's lines keep their thickness. */
-@media (max-width: 1000px) {
-  #nav.scrolled { top: 0; }
-  .nav-ham span { flex-shrink: 0; }
-}
