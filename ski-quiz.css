@@ -1,0 +1,57 @@
+/* "Which resort suits you?" quiz on ski.html (ski-quiz.js builds the markup). */
+.sq { margin: 1.8rem 0 1rem; background: var(--stone); border-radius: 3px; overflow: hidden; scroll-margin-top: 90px; }
+.sq[hidden] { display: none; }
+
+.sq-slope svg { display: block; width: 100%; height: auto; }
+.sq-snow { fill: var(--paper); }
+.sq-line { fill: none; stroke: #C9C2B4; stroke-width: 1.5; }
+.sq-stick { stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; }
+.sq-gates g { opacity: .4; transition: opacity .4s ease-out; }
+.sq-gates g.is-done { opacity: 1; }
+.sq-skier path { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+.sq-skier circle { fill: var(--amber-hi); stroke: var(--text); stroke-width: 1.5; }
+.sq-skier .sq-body { stroke-width: 4; }
+.sq-skier .sq-skis { stroke-width: 2.5; }
+.sq-skier .sq-pole { stroke-width: 1.5; }
+
+.sq-card { background: var(--paper); border: 1px solid var(--stone); border-top: 0; padding: 1.2rem clamp(1.1rem, 4vw, 2rem) 1.8rem; min-height: 25rem; }
+@media (min-width: 560px) { .sq-card { min-height: 20rem; } }
+.sq-card > * { animation: sq-in .35s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes sq-in { from { opacity: 0; transform: translateY(8px); } }
+
+.theme-post .article-body .sq-step { margin: 0; font-size: .86rem; color: var(--text-2); }
+.sq-q { margin: .3rem 0 1.2rem; font-size: clamp(1.5rem, 3.4vw, 1.9rem); line-height: 1.15; color: var(--text); }
+.sq-q:focus, .sq-name:focus { outline: none; }
+.sq-answers { display: grid; gap: .6rem; }
+.sq-answer {
+  min-height: 3.25rem; padding: .8rem 1.1rem; text-align: left; cursor: pointer;
+  background: #fff; color: var(--text); border: 1px solid var(--rule); border-radius: 3px;
+  font-size: 1rem; line-height: 1.35; transition: background-color .15s, border-color .15s;
+}
+.sq-answer:active { background: var(--stone); }
+@media (hover: hover) { .sq-answer:hover { background: #F4F1EA; border-color: var(--text); } }
+.sq-back {
+  min-height: 2.75rem; margin-top: .6rem; padding: 0; cursor: pointer; background: none; border: 0;
+  color: var(--text-2); font-size: .92rem; text-decoration: underline; text-underline-offset: .18em;
+}
+.sq-back:hover { color: var(--text); }
+
+.sq-photo { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: var(--stone); }
+.sq-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sq-name { margin: 1.3rem 0 .3rem; font-size: clamp(1.8rem, 4.6vw, 2.4rem); line-height: 1.08; color: var(--text); }
+.sq-pre { display: block; margin-bottom: .3rem; font-family: var(--ff-text); font-size: 1rem; font-weight: 400; color: var(--text-2); }
+.theme-post .article-body .sq-where { margin: 0 0 1rem; color: var(--text-2); }
+.sq-why { margin: 0 0 1.2rem; padding-left: 1.2rem; color: #36312B; line-height: 1.65; }
+.sq-why li { margin-bottom: .5rem; }
+.sq-why li::marker { color: var(--amber-hi); }
+.sq-catch { margin: 0 0 1.4rem; padding: .9rem 1.1rem; background: var(--stone); border-radius: 3px; line-height: 1.6; }
+.sq-go { display: inline-block; padding: .9rem 1.4rem; background: var(--text); color: var(--paper); border-radius: 3px; font-weight: 600; line-height: 1.35; transition: background-color .15s; }
+.sq-go:hover { background: #3A352E; }
+.sq-also { margin: 1.4rem 0 0; line-height: 1.6; }
+.sq-foot { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+
+@media (min-width: 560px) { .sq-answers { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .sq-card > * { animation: none; }
+  .sq-gates g, .sq-answer, .sq-go { transition: none; }
+}
