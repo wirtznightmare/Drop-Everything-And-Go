@@ -1,0 +1,40 @@
+/* Passport stamps: one per country, in images/stamps/. How to add one: see stamps.js */
+.stamp { display: block; width: var(--stamp-w, 104px); height: auto; aspect-ratio: 1; max-width: none; pointer-events: none; user-select: none; rotate: var(--tilt, -8deg); }
+.stamp[src*="france"], .stamp[src*="poland"], .stamp[src*="switzerland"] { --tilt: 7deg; }
+.stamp[src*="greece"] { --tilt: -5deg; }
+
+/* On a cover photo: pressed over the bottom right corner */
+.stamp-spot { position: relative; z-index: 2; height: 0; }
+.stamp-spot .stamp { --stamp-w: clamp(98px, 17vw, 158px); position: absolute; right: clamp(-46px, calc((760px - 100vw) / 6), -4px); bottom: 6px; }
+.stamp-spot--wide .stamp { right: var(--gutter); bottom: -26px; }
+
+/* On the Places page: next to the country name */
+.pl-top--stamp { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem 1.6rem; }
+.pl-top--stamp .pl-all { align-self: end; }
+.pl-small > .stamp { float: right; margin: 0 0 .6rem 1rem; }
+.pl-small--stamp { display: block; }
+@media (max-width: 600px) {
+  .pl-top--stamp { grid-template-columns: 1fr auto; gap: .8rem 1rem; }
+  .pl-top--stamp .stamp { --stamp-w: 88px; order: 1; }
+  .pl-top--stamp .pl-all { order: 2; grid-column: 1 / -1; }
+  .pl-small > .stamp { --stamp-w: 88px; }
+}
+
+/* Hidden until stamps.js lands it. If the script never runs, it fades in by itself after 3s. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stamp { animation: stamp-show .3s 3s both; }
+  .stamp.stamp-wait { animation: none; opacity: 0; }
+  .stamp.stamp-land { animation: stamp-land .46s both; }
+  .stamp-jolt { animation: stamp-jolt .2s .2s; }
+}
+@keyframes stamp-show { from { opacity: 0; } }
+@keyframes stamp-land {
+  0%   { opacity: 0; transform: scale(2.1) rotate(9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  45%  { opacity: 1; transform: scale(.93); }
+  62%  { transform: scale(.93); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes stamp-jolt { 30% { transform: translateY(3px); } }
+
+/* The oversized first frames must not make a phone scroll sideways */
+#main:has(.stamp) { overflow-x: clip; }
