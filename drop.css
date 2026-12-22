@@ -47,10 +47,52 @@
 .drop-out dd { margin: 0; color: var(--text-2); }
 .drop-go { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 3px; background: var(--text); color: var(--paper); font-weight: 600; font-size: .92rem; }
 .drop-go:hover { background: #3A352E; }
+.drop-acts { display: flex; flex-wrap: wrap; gap: .7rem; }
+.drop-share { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: .7rem 1.2rem; border: 1.5px solid var(--text); border-radius: 3px; background: none; color: var(--text); font: 600 .92rem/1.2 var(--ff-ui); cursor: pointer; }
+.drop-share:hover { background: rgba(31, 28, 24, .07); }
+.drop-share[hidden] { display: none; }
+
+/* ── Sharing a trip ── */
+.ds { width: min(760px, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 6px; background: var(--paper); color: var(--text); box-shadow: 0 30px 90px rgba(31, 28, 24, .4); overflow: auto; overscroll-behavior: contain; }
+.ds::backdrop { background: rgba(31, 28, 24, .62); }
+.ds-in { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2.4rem; padding: 2.2rem 2.4rem; }
+.ds-pic { display: block; width: auto; height: min(500px, calc(100dvh - 7rem)); aspect-ratio: 9 / 16; border-radius: 4px; background: var(--stone); box-shadow: 0 10px 30px rgba(31, 28, 24, .28); }
+.ds h3 { padding-right: 1.5rem; font-size: 1.9rem; line-height: 1.08; }
+.ds p { color: var(--text-2); font-size: .97rem; line-height: 1.55; }
+.ds-hint { margin: .8rem 0 1.4rem; text-wrap: pretty; }
+.ds-btns { display: grid; gap: .6rem; }
+.ds-btns > * { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: .7rem 1.2rem; border: 1.5px solid var(--text); border-radius: 3px; background: none; color: var(--text); font: 600 .96rem/1.2 var(--ff-ui); text-align: center; cursor: pointer; }
+.ds-btns > *:hover { background: rgba(31, 28, 24, .07); }
+.ds-btns > .ds-send, .ds:not(.has-sheet) .ds-save { background: var(--text); color: var(--paper); }
+.ds-btns > .ds-send:hover, .ds:not(.has-sheet) .ds-save:hover { background: #3A352E; }
+.ds-send:disabled { opacity: .55; cursor: progress; }
+.ds:not(.has-sheet) .ds-send, .ds.has-sheet .ds-save, .ds.has-sheet .ds-wa { display: none; }
+.ds-said { min-height: 1.55em; margin-top: .8rem; overflow-wrap: anywhere; }
+.ds-x { position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; }
+.ds-x:hover { background: rgba(31, 28, 24, .07); }
+.ds :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ds[open] .ds-pic { animation: ds-land .42s cubic-bezier(.2, .8, .3, 1); }
+  @keyframes ds-land { from { transform: translateY(-26px) rotate(-5deg) scale(1.12); opacity: 0; } }
+}
 
 @media (max-width: 760px) {
   .drop .bp-wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .drop-ask { grid-row: auto; }
   .drop-say { font-size: 1.32rem; }
   .drop-btn { margin: 1rem auto 1.8rem; }
+}
+@media (max-width: 640px) {
+  .ds-in { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.1rem; padding: 1.4rem 1.2rem 1rem; }
+  .ds-pic { height: min(46dvh, 420px); }
+  .ds:not(.has-sheet) .ds-pic { height: min(38dvh, 420px); }
+  .ds-side { width: 100%; text-align: center; }
+  .ds h3 { padding: 0; font-size: 1.5rem; }
+  .ds-hint { margin: .5rem 0 1rem; }
+  .ds-said { margin-top: .5rem; }
+}
+/* Browsers inside other apps can't download, so on touch the hint says to hold the picture instead */
+@media (pointer: coarse) {
+  .ds:not(.has-sheet) .ds-save { display: none; }
+  .ds:not(.has-sheet) .ds-link { background: var(--text); color: var(--paper); }
 }

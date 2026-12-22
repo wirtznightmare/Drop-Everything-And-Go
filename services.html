@@ -59,6 +59,8 @@
 @media(max-width:520px){.what-grid{grid-template-columns:1fr!important;}}
 </style>
 <script src="consent.js" defer></script>
+<link rel="stylesheet" href="newsletter.css"/>
+<script src="newsletter.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
@@ -212,7 +214,7 @@
       <input type="hidden" name="_autoresponse" value="Thanks for signing up to Out of Office, the Drop Everything And Go newsletter. I'll email you when a new guide or trip report goes up. No spam, ever. Cheers, Blake"/>
       <input type="hidden" name="_next" value="https://dropeverythingandgo.com/services.html#subscribed"/>
       <input type="text" name="_gotcha" style="display:none"/>
-      <input type="email" name="email" placeholder="Your email address" required/>
+      <input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required/>
       <button type="submit">Subscribe</button>
     </form>
   </div>
