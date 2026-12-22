@@ -3,7 +3,8 @@
    then calls DEAG_FLIGHTS(map, dots). Without this file the dots just show.
 
    dots: [{ lat, lng, marker }], in the order the planes should leave.
-   Places close together share one flight, so the Alps isn't a knot of lines. */
+   Places close together share one flight, so the Alps isn't a knot of lines,
+   and show as one numbered dot until you zoom in. */
 window.DEAG_FLIGHTS = function (map, dots) {
   'use strict';
   var HOME = L.latLng(51.5, -0.12);
@@ -25,7 +26,8 @@ window.DEAG_FLIGHTS = function (map, dots) {
   routes.forEach(function (r, i) {
     // Curve drawn in map space, so it keeps its shape at every zoom
     var a = map.project(HOME, 6), b = map.project(r.end, 6);
-    var v = b.subtract(a), bend = i % 2 ? -0.14 : 0.18;
+    var v = b.subtract(a), bend = v.y > 0 ? -0.12 : 0.12;
+    if (v.y > 0 && HOME.distanceTo(r.end) > 1.8e6) bend = -0.3;   // long southern flights swing round the Alps
     var c = L.point((a.x + b.x) / 2 + v.y * bend, (a.y + b.y) / 2 - v.x * bend);
     r.at = function (t) {
       var u = 1 - t;
@@ -41,8 +43,26 @@ window.DEAG_FLIGHTS = function (map, dots) {
     for (var s = 0; s <= STEPS; s++) r.path.push(r.at(s / STEPS));
     r.start = i * GAP;
     r.time = Math.min(3200, 1300 + HOME.distanceTo(r.end) / 1000 * 0.6);
-    r.line = L.polyline([], { color: AMBER, weight: 2, opacity: 0.75, dashArray: '1 7', lineCap: 'round', smoothFactor: 0, interactive: false });
+    r.line = L.polyline([], { color: AMBER, weight: 2.5, opacity: 0.9, dashArray: '0.1 6.5', lineCap: 'round', smoothFactor: 0, interactive: false });
+    if (r.dots.length > 1) group(r);
   });
+
+  function group(r) {
+    var pts = r.dots.map(function (d) { return map.project([d.lat, d.lng], 0); }), gap = Infinity;
+    pts.forEach(function (p, i) { pts.slice(i + 1).forEach(function (q) { gap = Math.min(gap, p.distanceTo(q)); }); });
+    r.split = Math.ceil(Math.log(17 / gap) / Math.LN2 * 4) / 4;   // zoom where the closest two stop touching
+    var label = r.dots.length + ' places here, tap to zoom in';
+    r.badge = L.marker(r.end, { icon: L.divIcon({ className: 'fp-group', iconSize: [36, 36], html: '<span>' + r.dots.length + '</span>' }) });
+    r.badge.bindTooltip(label, { direction: 'top', offset: [0, -12] });
+    r.badge.on('add', function () { r.badge.getElement().setAttribute('aria-label', label); });
+    r.badge.on('click', function () {
+      // Extra room at the bottom keeps dots clear of the button
+      map.flyToBounds(r.dots.map(function (d) { return [d.lat, d.lng]; }), {
+        paddingTopLeft: [40, 40], paddingBottomRight: [40, 80], maxZoom: 9, duration: 0.9, animate: !still
+      });
+    });
+  }
+  function grouped(r) { return !!r.badge && map.getZoom() < r.split; }
 
   L.circleMarker(HOME, { radius: 4, color: INK, weight: 2, fillColor: '#FBFAF7', fillOpacity: 1, interactive: false }).addTo(map);
 
@@ -52,17 +72,27 @@ window.DEAG_FLIGHTS = function (map, dots) {
   var fit = { padding: [36, 36], maxZoom: 5 };
 
   /* ── Showing and hiding ── */
-  function showDot(d) { d.marker.setRadius(d.size); if (!map.hasLayer(d.marker)) d.marker.addTo(map); }
+  function show(r) {
+    var g = grouped(r);
+    if (r.badge) { if (g) r.badge.addTo(map); else r.badge.remove(); }
+    r.dots.forEach(function (d) {
+      d.marker.setRadius(d.size);
+      if (g) d.marker.remove(); else d.marker.addTo(map);
+    });
+  }
   function clearPlane(r) { if (r.plane) { r.plane.remove(); r.plane = null; } }
   function finish() {
     stop();
     routes.forEach(function (r) {
       clearPlane(r);
+      r.landed = r.done = true;
       r.line.setLatLngs(r.path).addTo(map).bringToBack();
-      r.dots.forEach(showDot);
+      show(r);
     });
   }
   dots.forEach(function (d) { d.size = d.marker.getRadius(); });
+
+  map.on('zoomend', function () { routes.forEach(function (r) { if (r.done) show(r); }); });
 
   if (still || !window.requestAnimationFrame || !('IntersectionObserver' in window)) {
     map.fitBounds(trips, { padding: fit.padding, maxZoom: fit.maxZoom, animate: false });
@@ -80,7 +110,8 @@ window.DEAG_FLIGHTS = function (map, dots) {
     map.closePopup();
     routes.forEach(function (r) {
       clearPlane(r);
-      r.landed = false;
+      r.landed = r.done = false;
+      if (r.badge) r.badge.remove();
       r.line.remove();
       r.dots.forEach(function (d) { d.marker.remove(); d.popped = false; });
     });
@@ -117,12 +148,16 @@ window.DEAG_FLIGHTS = function (map, dots) {
         r.plane.getElement().firstChild.style.transform = 'rotate(' + r.angle(e) + 'deg)';
         return;
       }
+      if (r.done) return;
       if (!r.landed) { r.landed = true; clearPlane(r); r.line.setLatLngs(r.path); }
+      if (grouped(r)) { r.done = true; show(r); return; }
+      var up = true;
       r.dots.forEach(function (d, i) {
         var p = (clock - r.start - r.time - i * 130) / 320;
-        if (p < 1) busy = true;
-        if (p >= 0 && !(d.popped && d.marker.getRadius() === d.size)) pop(d, Math.min(1, p));
+        if (p < 1) up = false;
+        if (p >= 0) pop(d, Math.min(1, p));
       });
+      if (up) r.done = true; else busy = true;
     });
     if (!busy) stop();
   }
