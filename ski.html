@@ -344,6 +344,8 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
+<link rel="stylesheet" href="ski-quiz.css">
+<script src="ski-quiz.js" defer></script>
 <link rel="stylesheet" href="ski-scene.css">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
@@ -447,6 +449,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <nav class="toc rv" aria-label="In this post">
         <div class="toc-title">In this guide</div>
         <ol>
+          <li><a href="#resort-quiz">Which resort suits you?</a></li>
           <li><a href="#portes-du-soleil">Portes du Soleil</a></li>
           <li><a href="#mont-blanc">Around Mont Blanc</a></li>
           <li><a href="#french-alps">The French Alps</a></li>
@@ -464,6 +467,13 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <p>Start with <a href="first-ski-trip-alps.html" style="text-decoration:underline;text-underline-offset:3px;">the things to know before your first ski trip to the Alps</a>: airports, which week to go, lessons, hire and what to pack.</p>
         </div>
       </div>
+
+      <div class="chapter-header rv" id="resort-quiz">
+        <h2 class="chapter-title">Which resort suits you?</h2>
+      </div>
+      <p class="p rv">Can't decide? Answer four quick questions and I'll match you to one of my eight guides.</p>
+      <div class="sq" id="ski-quiz" hidden></div>
+      <noscript><p class="p">The quiz needs JavaScript turned on, but all eight guides are just below.</p></noscript>
 
       <div class="chapter-header rv" id="portes-du-soleil">
         <h2 class="chapter-title">Portes du Soleil</h2>
