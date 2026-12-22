@@ -327,6 +327,8 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 }
 </script>
 <script src="consent.js" data-travelpayouts="1" defer></script>
+<link rel="stylesheet" href="newsletter.css"/>
+<script src="newsletter.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=4">
@@ -563,7 +565,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <p>My newsletter. New guides and trip reports when they go up. Nothing sponsored and no spam.</p>
         <form class="nl-interrupt-form" action="https://formspree.io/f/mjgelkpz" method="POST">
           <input type="hidden" name="_subject" value="New Out of Office subscriber (Gdańsk Christmas market)"/>
-          <input type="email" name="email" placeholder="Your email address" required/>
+          <input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required/>
           <button type="submit">Subscribe</button>
         </form>
       </div>

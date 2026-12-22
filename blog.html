@@ -46,6 +46,8 @@
 </style>
 <link rel="canonical" href="https://dropeverythingandgo.com/blog.html"/>
 <script src="consent.js" defer></script>
+<link rel="stylesheet" href="newsletter.css"/>
+<script src="newsletter.js" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
@@ -280,7 +282,7 @@
     <form action="https://formspree.io/f/mjgelkpz" method="POST">
       <input type="hidden" name="_subject" value="New Out of Office subscriber (blog page)"/>
       <label for="nl-email" class="sr-only">Email address</label>
-      <input id="nl-email" type="email" name="email" placeholder="Your email address" required/>
+      <input id="nl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required/>
       <button type="submit">Subscribe</button>
     </form>
   </div>
