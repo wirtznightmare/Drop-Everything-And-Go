@@ -80,5 +80,20 @@ window.DEAG_INDEX = [
     tags: "ski skiing austria obergurgl otztal innsbruck school trip alps winter" },
   { type: "Ski guide", title: "Ylläs", url: "ski/yllas.html", img: "images/ski/yllas/cover.webp", pos: "center 60%",
     place: "Finnish Lapland", exc: "One day on the fell and the best night skiing I've done.",
-    tags: "ski skiing finland lapland yllas akaslompolo night skiing kittila arctic winter" }
+    tags: "ski skiing finland lapland yllas akaslompolo night skiing kittila arctic winter" },
+  { type: "Packing list", title: "What to pack for a ski trip", url: "packing/ski.html", img: "images/ski/first-trip-cover.webp", pos: "center 78%",
+    place: "Packing list", exc: "Pick your resort and the list changes to match.",
+    tags: "packing list what to pack what to wear clothes ski skiing snowboard alps winter france italy austria switzerland les gets morzine champery avoriaz chamonix la thuile val thorens les deux alpes obergurgl yllas" },
+  { type: "Packing list", title: "What to pack for Lapland in winter", url: "packing/lapland.html", img: "images/lapland/fat-bike-river-crop.webp", pos: "center 72%",
+    place: "Packing list", exc: "For well below minus 20, a sauna and the Northern Lights.",
+    tags: "packing list what to pack what to wear clothes finland lapland yllas winter northern lights arctic" },
+  { type: "Packing list", title: "What to pack for Gdańsk in December", url: "packing/gdansk.html", img: "images/gdansk/canal-snow.webp", pos: "center 62%",
+    place: "Packing list", exc: "A cold weekend at the market, in hand luggage.",
+    tags: "packing list what to pack what to wear clothes poland gdansk gdańsk december christmas market winter" },
+  { type: "Packing list", title: "What to pack for Salzburg", url: "packing/salzburg.html", img: "blog/salzburg%20images/Gaisberg-crop.webp", pos: "center 60%",
+    place: "Packing list", exc: "Rain in the city, and maybe snow on the Gaisberg.",
+    tags: "packing list what to pack what to wear clothes austria salzburg hallstatt gaisberg" },
+  { type: "Packing list", title: "What to pack for Athens", url: "packing/athens.html", img: "images/athens/odeon-view-crop.webp", pos: "center 55%",
+    place: "Packing list", exc: "Shoes for the Acropolis, and a boat day.",
+    tags: "packing list what to pack what to wear clothes greece athens acropolis islands summer" }
 ];
