@@ -1,0 +1,20 @@
+/* Layered mountain scene at the top of ski.html.
+   The front snow is the page's paper colour, so the scene runs into the page. */
+.ski-scene { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(#A8C3D6 0%, #BDD1DD 45%, #F2DFC4 88%); }
+.ski-scene .sc-text { position: relative; z-index: 2; padding: 0 var(--gutter); }
+.ski-scene .breadcrumb { background: none; padding-left: 0; padding-right: 0; }
+.ski-scene .breadcrumb-inner, .ski-scene .breadcrumb-inner a, .ski-scene .breadcrumb-sep, .ski-scene .post-intro { color: #1F1C18; }
+.ski-scene .breadcrumb-inner a { text-decoration-color: currentColor; }
+.ski-scene .post-title { margin-top: clamp(1.4rem, 2.6vw, 2.2rem); }
+.ski-scene .post-intro { margin-bottom: 0; }
+
+.sc-mountains { position: relative; height: clamp(270px, 29.9vw, 570px); margin-top: -1.5rem; }
+.sc-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sc-layer[data-speed] { will-change: transform; }
+
+/* In front of the mountains, behind the words */
+.sc-snow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+
+@media (max-width: 600px), (min-width: 1600px) { .sc-mountains { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .sc-layer[data-speed] { will-change: auto; } .sc-snow { display: none; } }
+@media print { .sc-snow { display: none; } }
