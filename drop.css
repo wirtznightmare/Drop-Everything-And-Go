@@ -1,54 +1,56 @@
 /* "Drop everything" trip picker on the homepage. Behaviour and trip facts: drop.js */
-.drop { background: var(--stone); padding: clamp(2.8rem, 5.5vw, 4.6rem) 0; }
-.drop .bp-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 5.5rem); align-items: center; max-width: 1120px; }
-.drop h2 { max-width: 16ch; }
-.drop-intro { margin-top: .7rem; max-width: 44ch; line-height: 1.65; color: var(--text-2); }
+.drop { position: relative; overflow: hidden; overflow: clip; background: var(--stone); padding: clamp(3rem, 6vw, 5rem) 0; }
+.drop .bp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 clamp(2.5rem, 6vw, 5.5rem); max-width: 1160px; }
+.drop-ask { grid-row: 1 / 3; align-self: center; }
 
-.drop fieldset { border: 0; padding: 0; margin: 1.5rem 0 0; min-width: 0; }
-.drop legend { padding: 0; margin-bottom: .6rem; font-weight: 700; font-size: .95rem; color: var(--text); }
-.drop-opts { display: flex; flex-wrap: wrap; gap: .5rem; }
-.drop-opts label { position: relative; cursor: pointer; }
-.drop-opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.drop-opts span { display: flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border: 1px solid #C9C2B4; border-radius: 3px; background: var(--paper); color: var(--text); font-size: .92rem; line-height: 1.2; transition: background .15s, color .15s, border-color .15s; }
-.drop-opts label:hover span { border-color: var(--text); }
-.drop-opts input:checked + span { background: var(--text); border-color: var(--text); color: var(--paper); }
-.drop-opts input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 3px; }
-
-/* The button: it sits proud of the page and goes down when you press it */
-.drop-btn {
-  display: grid; place-items: center; width: 156px; height: 156px; margin: 2rem 0 10px; padding: 0 1rem;
-  border: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation;
-  background: var(--amber-hi); color: var(--text);
-  font: 700 1.42rem/1.05 var(--ff-display); text-align: center;
-  box-shadow: 0 10px 0 #A9680F;
-  transition: transform .12s ease-out, box-shadow .12s ease-out, background .2s;
+/* ── The questions: one sentence with the answers left open ── */
+.drop-say { margin-top: 1.2rem; max-width: 26em; font: 500 clamp(1.3rem, 2.1vw, 1.6rem)/1.95 var(--ff-display); color: var(--text); }
+.drop-say span { white-space: nowrap; }
+.drop-say select {
+  -webkit-appearance: none; appearance: none; max-width: 100%; min-height: 44px; margin: 0; padding: 0 1.05em 0 .05em;
+  border: 0; border-bottom: 2px solid var(--amber); border-radius: 0; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238A520F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.500 1.500 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") no-repeat right .2em center / .55em auto;
+  color: var(--amber); font: 700 1em/1.2 var(--ff-display);
 }
-.drop-btn:hover { background: #EAA136; }
-.drop-btn:active, .drop.is-spinning .drop-btn { transform: translateY(8px); box-shadow: 0 2px 0 #A9680F; }
-.drop-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 5px; border-radius: 50%; }
+.drop-say select:hover { background-color: rgba(138, 82, 15, .08); }
+.drop-say select:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.drop-say option { color: var(--text); background: #fff; }
+.drop-count { min-height: 1.6em; margin-top: 1rem; font-size: .95rem; line-height: 1.6; color: var(--text-2); }
 
-/* The reel */
-.drop-reel { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 3px; background: var(--text); }
-.drop-strip { position: absolute; inset: 0; will-change: transform; }
-.drop-tile { position: relative; height: 100%; overflow: hidden; background: #3A352E; }
-.drop-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.drop-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,18,15,.72), rgba(20,18,15,0) 48%); }
-.drop-tile b { position: absolute; z-index: 1; left: 1.3rem; right: 1.3rem; bottom: 1.1rem; font: 700 clamp(1.9rem, 4vw, 2.7rem)/1.02 var(--ff-display); color: #FBFAF7; }
+/* ── The button: a cap that sinks into its base and stays down until your trip lands ── */
+.drop-btn { display: block; width: 236px; margin: 1.3rem 0 0 -.6rem; padding: 0; border: 0; border-radius: 45%; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.drop-btn svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.drop-btn text { font: 700 27px var(--ff-display); fill: #1F1C18; text-anchor: middle; }
+.drop-cap { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.drop-btn:hover .drop-cap { transform: translateY(-5px); }
+.drop-btn:active .drop-cap, .drop.is-busy .drop-cap { transform: translateY(27px); transition: transform .09s ease-out; }
+.drop-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
 
-.drop-out { min-height: 12.6rem; padding-top: 1.1rem; }
+/* ── The table the photos land on ── */
+.drop-table { position: relative; width: 100%; max-width: 500px; margin: 0 auto; aspect-ratio: 1 / 1.04; }
+.print {
+  position: absolute; left: 50%; top: 50%; width: 52%; margin: -31% 0 0 -26%; padding: 2.4% 2.4% 0;
+  background: #FFFEFB; border-radius: 2px; box-shadow: 0 5px 14px rgba(31, 28, 24, .26);
+}
+.print img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--stone-2); }
+.print b { display: block; padding: .5em 0 .6em; font: 700 clamp(.95rem, 1.5vw, 1.15rem)/1.15 var(--ff-display); color: #1F1C18; text-align: center; white-space: nowrap; }
+.print.is-pick { width: 74%; margin: -43% 0 0 -37%; padding: 3% 3% 0; box-shadow: 0 14px 34px rgba(31, 28, 24, .34); }
+.print.is-pick b { font-size: clamp(1.7rem, 3.4vw, 2.2rem); }
+
+/* ── The result ── */
+.drop-out { min-height: 14.5rem; width: 100%; max-width: 500px; margin: 0 auto; padding-top: 1.2rem; transition: opacity .3s; }
+.drop.is-busy .drop-out { opacity: 0; }
 .drop-out p { color: var(--text-2); line-height: 1.6; }
-.drop-out dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: .8rem 0 1.1rem; font-size: .94rem; line-height: 1.5; }
+.drop-out .drop-near { margin-bottom: .5rem; font-weight: 600; color: var(--text); }
+.drop-out dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: .8rem 0 1.2rem; font-size: .94rem; line-height: 1.5; }
 .drop-out dt { font-weight: 700; color: var(--text); }
 .drop-out dd { margin: 0; color: var(--text-2); }
-.drop-out .drop-note { margin-top: .9rem; font-size: .88rem; }
-.drop-out .drop-go { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 3px; background: var(--text); color: var(--paper); font-weight: 600; font-size: .92rem; }
-.drop-out .drop-go:hover { background: #3A352E; }
-.drop.is-spinning .drop-out { visibility: hidden; }
+.drop-go { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; border-radius: 3px; background: var(--text); color: var(--paper); font-weight: 600; font-size: .92rem; }
+.drop-go:hover { background: #3A352E; }
 
 @media (max-width: 760px) {
-  .drop .bp-wrap { grid-template-columns: minmax(0, 1fr); }
-  .drop-btn { margin-left: auto; margin-right: auto; }
-  .drop-reel { aspect-ratio: 5 / 4; }
-  .drop-opts { gap: .4rem; }
-  .drop-opts span { padding: .5rem .75rem; }
+  .drop .bp-wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .drop-ask { grid-row: auto; }
+  .drop-say { font-size: 1.32rem; }
+  .drop-btn { margin: 1rem auto 1.8rem; }
 }
