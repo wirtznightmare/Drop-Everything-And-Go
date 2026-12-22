@@ -135,3 +135,7 @@ var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 // Also immediately reveal anything already in viewport
 window.addEventListener('load',function(){document.querySelectorAll('.rv').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('vis');});});
+})();
+</script>
+</body>
+</html>

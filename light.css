@@ -37,7 +37,10 @@ html:has(body.theme-light) { scrollbar-color: #C9C2B4 var(--paper, #FBFAF7); bac
   border: 1px solid var(--text); border-radius: 100px !important;
 }
 .theme-light .nav-cta:hover { background: var(--text) !important; color: var(--paper) !important; transform: none !important; }
-.theme-light .nav-ham span { background: var(--text); }
+.theme-light .nav-ham span { background: var(--text); flex-shrink: 0; }
+/* The header sits lower only while there is an announcement bar above it.
+   The bar scrolls away, so the header moves to the top once scrolled. */
+body.theme-light:not(:has(.ann-bar)) #nav, body.theme-light #nav.scrolled { top: 0; }
 .theme-light .nav-mob { background: var(--paper); }
 .theme-light .nav-mob a { color: var(--text); }
 .theme-light .nav-mob a:hover { color: var(--amber); }
