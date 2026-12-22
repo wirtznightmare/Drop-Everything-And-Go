@@ -5,50 +5,40 @@
    cost: 1 cheap, 2 middle, 3 expensive. A bigger budget still includes the cheaper trips.
    days: [shortest, longest], or null if the post doesn't say.
    when: seasons the posts say it works in. want: what it suits. who: who I went with, or who the post says it suits.
-   card: the line on the picture people share. A trip only gets a "Share this trip" button once it has one, and it also needs
-   images/share/<img>.jpg, images/share/<img>-link.jpg and trip/<img>.html, which all come from the share-cards script. */
+   To share a trip it also needs images/share/<img>.jpg, images/share/<img>-link.jpg and trip/<img>.html, which all come
+   from the share-cards script. */
 (function () {
   var TRIPS = [
     { n: 'Gdańsk', img: 'gdansk', url: 'gdansk-christmas-market.html', cost: 1, days: [2, 3], when: 'winter', want: 'city', who: 'couple friends',
       exc: 'Two snowy nights, a lot of food and my first time in Poland.',
-      trip: '2 nights in December, with my girlfriend', spend: 'Under €470 for my whole trip, everything included',
-      card: '2 nights in December, under €470 all in' },
+      trip: '2 nights in December, with my girlfriend', spend: 'Under €470 for my whole trip, everything included' },
     { n: 'Salzburg', img: 'salzburg', url: 'salzburg.html', cost: 1, days: [5, 5], when: 'winter spring summer autumn', want: 'city', who: 'couple',
       exc: 'Five days in March, the Gaisberg walk and what it all cost.',
-      trip: '5 days in late March, with my girlfriend', spend: 'Under €600 for my whole trip, everything included',
-      card: '5 days in March, under €600 all in' },
+      trip: '5 days in late March, with my girlfriend', spend: 'Under €600 for my whole trip, everything included' },
     { n: 'Ylläs, Lapland', img: 'lapland', url: 'lapland.html', skiUrl: 'ski/yllas.html', cost: 1, days: [7, 7], when: 'winter spring', want: 'ski lights', who: 'friends',
       exc: 'Northern Lights, snowmobiles and a sauna in Ylläs.',
-      trip: '7 nights in January, with friends', spend: 'Around €800 for my whole trip, everything included',
-      card: '7 nights in January, around €800 all in' },
+      trip: '7 nights in January, with friends', spend: 'Around €800 for my whole trip, everything included' },
     { n: 'La Thuile', img: 'la-thuile', url: 'ski/la-thuile.html', cost: 1, days: [5, 5], when: 'winter', want: 'ski', who: 'family friends',
       exc: 'A quiet Italian resort with Courmayeur down the road.',
-      trip: '5 days of skiing, with family and family friends', spend: 'Cheaper than my French ski trips. What you spend depends a lot on eating and drinking on the slopes',
-      card: '5 days of skiing, cheaper than France' },
+      trip: '5 days of skiing, with family and family friends', spend: 'Cheaper than my French ski trips. What you spend depends a lot on eating and drinking on the slopes' },
     { n: 'Athens', img: 'athens', url: 'blog/athens.html', cost: 2, days: [5, 6], when: 'spring autumn', want: 'city sun', who: 'family',
       exc: 'The Acropolis, a beach day and a pirate ship to the islands.',
-      trip: '6 nights in April, with family', spend: 'Around €750 for my whole trip, everything included. That was in the Easter holidays, so flights cost more',
-      card: '6 nights in April, around €750 all in' },
+      trip: '6 nights in April, with family', spend: 'Around €750 for my whole trip, everything included. That was in the Easter holidays, so flights cost more' },
     { n: 'Les Gets', img: 'les-gets', url: 'ski/les-gets.html', cost: 3, days: [3, 5], when: 'winter', want: 'ski', who: 'family',
       exc: 'Seven trips in, with Morzine one lift away.',
-      trip: '3 to 5 days of skiing each time, mostly with family', spend: 'Pretty expensive, like all my French ski trips. Three days is enough if you’re short on money',
-      card: '3 to 5 days of skiing, with Morzine one lift away' },
+      trip: '3 to 5 days of skiing each time, mostly with family', spend: 'Pretty expensive, like all my French ski trips. Three days is enough if you’re short on money' },
     { n: 'Chamonix', img: 'chamonix', url: 'ski/chamonix.html', cost: 3, days: [5, 5], when: 'winter', want: 'ski', who: 'family',
       exc: 'Free buses, the Aiguille du Midi and a day in Italy.',
-      trip: '5 days of skiing, with family', spend: 'Pretty expensive, like all my French ski trips. The buses between the ski areas are free',
-      card: '5 days of skiing, with one of them in Italy' },
+      trip: '5 days of skiing, with family', spend: 'Pretty expensive, like all my French ski trips. The buses between the ski areas are free' },
     { n: 'Les Deux Alpes', img: 'les-deux-alpes', url: 'ski/les-deux-alpes.html', cost: 3, days: [5, 5], when: 'winter spring', want: 'ski', who: 'family',
       exc: 'A family week with glacier skiing at the top.',
-      trip: '5 days of skiing, with family', spend: 'Pretty expensive, like all my French ski trips. It depends how much you eat and drink on the slopes',
-      card: '5 days of skiing, with a glacier at the top' },
+      trip: '5 days of skiing, with family', spend: 'Pretty expensive, like all my French ski trips. It depends how much you eat and drink on the slopes' },
     { n: 'Val Thorens', img: 'val-thorens', url: 'ski/val-thorens.html', cost: 3, days: [7, 7], when: 'winter spring', want: 'ski', who: 'friends',
       exc: 'A week skiing the whole Three Valleys.',
-      trip: '7 days of skiing in late January, on a uni trip', spend: 'Pretty expensive, like all my French ski trips. It depends how much you eat and drink on the slopes',
-      card: '7 days of skiing across the Three Valleys' },
+      trip: '7 days of skiing in late January, on a uni trip', spend: 'Pretty expensive, like all my French ski trips. It depends how much you eat and drink on the slopes' },
     { n: 'Champéry', img: 'champery', url: 'ski/champery.html', cost: 3, days: [5, 5], when: 'winter', want: 'ski', who: '',
       exc: 'The Swiss side, and over the Swiss Wall into France.',
-      trip: '5 days, 4 of them skiing', spend: 'Switzerland is very expensive, especially food and drinks. Lunch on the French side helps',
-      card: '4 days of skiing, over the Swiss Wall and into France' }
+      trip: '5 days, 4 of them skiing', spend: 'Switzerland is very expensive, especially food and drinks. Lunch on the French side helps' }
   ];
   var LENGTHS = { short: [2, 3], mid: [4, 5], week: [5, 7] };
 
@@ -156,7 +146,7 @@
 
   function show(pick, q, only) {
     var t = pick.t;
-    out.innerHTML = '<h3 class="sr-only"></h3><p class="drop-near" hidden></p><p class="drop-exc"></p><dl><dt>My trip</dt><dd></dd><dt>Cost</dt><dd></dd></dl><div class="drop-acts"><a class="drop-go"></a><button type="button" class="drop-share" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M5 12v7.500A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V12"/></svg>Share this trip</button></div>';
+    out.innerHTML = '<h3 class="sr-only"></h3><p class="drop-near" hidden></p><p class="drop-exc"></p><dl><dt>My trip</dt><dd></dd><dt>Cost</dt><dd></dd></dl><div class="drop-acts"><a class="drop-go"></a><button type="button" class="drop-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M5 12v7.500A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V12"/></svg>Share this trip</button></div>';
     out.querySelector('h3').textContent = t.n;
     out.querySelector('.drop-exc').textContent = t.exc;
     var dd = out.querySelectorAll('dd'), a = out.querySelector('.drop-go'), near = out.querySelector('.drop-near');
@@ -164,7 +154,6 @@
     a.href = q.want === 'ski' && t.skiUrl || t.url;
     a.textContent = 'Read about ' + t.n;
     var share = out.querySelector('.drop-share');
-    share.hidden = !t.card;
     share.addEventListener('click', function () { openShare(t); });
     if (pick.sent) {
       near.hidden = false;
@@ -266,11 +255,11 @@
 
   function openShare(t) {
     if (!box) buildShare();
-    var pic = 'images/share/' + t.img + '.jpg', touch = matchMedia('(pointer: coarse)').matches,
+    var pic = 'images/share/' + t.img + '.jpg?v=2', touch = matchMedia('(pointer: coarse)').matches,
         img = box.querySelector('.ds-pic'), save = box.querySelector('.ds-save'), send = box.querySelector('.ds-send');
     shareTrip = t; shareFile = null;
     img.src = pic;
-    img.alt = 'Picture to share: Drop everything, we’re going to ' + t.n + '. Blake’s trip: ' + t.card + '.';
+    img.alt = 'Picture to share: Drop everything, we’re going to ' + t.n + '.';
     box.querySelector('h3').textContent = 'Tell your mates you’re off to ' + t.n;
     box.querySelector('.ds-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText(t) + ' ' + shareLink(t));
     save.href = pic; save.download = 'drop-everything-' + t.img + '.jpg';
