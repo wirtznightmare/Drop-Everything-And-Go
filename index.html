@@ -313,6 +313,8 @@
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
 <link rel="stylesheet" href="drop.css?v=1">
+<link rel="stylesheet" href="flight-paths.css?v=1">
+<script src="flight-paths.js?v=1" defer></script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#0B0D10;color:#fff;padding:.7rem 1rem;font-weight:600}.skip-link:focus{left:1rem;top:1rem}</style>
@@ -746,17 +748,18 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
     s.onload = function(){
       var m = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 1, worldCopyJump: true });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
-      var pts = [];
+      var dots = [];
       places.forEach(function(p){
         var mk = L.circleMarker([p.lat, p.lng], { radius: 8, color: '#1F1C18', weight: 2, fillColor: '#E09420', fillOpacity: 1 }).addTo(m);
         mk.bindPopup('<strong class="mp-name">'+esc(p.n)+'</strong>'+p.p.map(function(x){ return '<a class="mp-link" href="'+esc(x.u)+'">'+esc(x.t)+' &rarr;</a>'; }).join(''));
         mk.bindTooltip(esc(p.n), { direction: 'top', offset: [0, -8] });
-        pts.push([p.lat, p.lng]);
+        dots.push({ lat: p.lat, lng: p.lng, marker: mk });
       });
       // Start on the whole world (Europe to South America), then zoom in from there
       m.fitBounds([[-50, -115], [70, 45]]);
       m.on('focus', function(){ m.scrollWheelZoom.enable(); });
       m.on('blur', function(){ m.scrollWheelZoom.disable(); });
+      if (window.DEAG_FLIGHTS) window.DEAG_FLIGHTS(m, dots);
     };
     document.body.appendChild(s);
   }

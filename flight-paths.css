@@ -1,0 +1,5 @@
+/* Homepage map flights (flight-paths.js) */
+.fp-plane { pointer-events: none; }
+.fp-plane svg { display: block; will-change: transform; }
+.fp-again { font: 600 .88rem/1 var(--ff-text); color: var(--text); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; min-height: 44px; padding: 0 1rem; cursor: pointer; }
+.fp-again:hover { border-color: var(--text); }
