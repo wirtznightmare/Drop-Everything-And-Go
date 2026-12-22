@@ -1,11 +1,11 @@
 /* Passport stamps: one per country, in images/stamps/. How to add one: see stamps.js */
-.stamp { display: block; width: var(--stamp-w, 104px); height: auto; aspect-ratio: 1; max-width: none; pointer-events: none; user-select: none; rotate: var(--tilt, -8deg); }
+.stamp { display: block; width: var(--stamp-w, 124px); height: auto; aspect-ratio: 1; max-width: none; pointer-events: none; user-select: none; rotate: var(--tilt, -8deg); }
 .stamp[src*="france"], .stamp[src*="poland"], .stamp[src*="switzerland"] { --tilt: 7deg; }
 .stamp[src*="greece"] { --tilt: -5deg; }
 
 /* On a cover photo: pressed over the bottom right corner */
 .stamp-spot { position: relative; z-index: 2; height: 0; }
-.stamp-spot .stamp { --stamp-w: clamp(98px, 17vw, 158px); position: absolute; right: clamp(-46px, calc((760px - 100vw) / 6), -4px); bottom: 6px; }
+.stamp-spot .stamp { --stamp-w: clamp(116px, 19vw, 184px); position: absolute; right: clamp(-46px, calc((760px - 100vw) / 6), -4px); bottom: 6px; }
 .stamp-spot--wide .stamp { right: var(--gutter); bottom: -26px; }
 
 /* On the Places page: next to the country name */
@@ -15,9 +15,9 @@
 .pl-small--stamp { display: block; }
 @media (max-width: 600px) {
   .pl-top--stamp { grid-template-columns: 1fr auto; gap: .8rem 1rem; }
-  .pl-top--stamp .stamp { --stamp-w: 88px; order: 1; }
+  .pl-top--stamp .stamp { --stamp-w: 100px; order: 1; }
   .pl-top--stamp .pl-all { order: 2; grid-column: 1 / -1; }
-  .pl-small > .stamp { --stamp-w: 88px; }
+  .pl-small > .stamp { --stamp-w: 100px; }
 }
 
 /* Hidden until stamps.js lands it. If the script never runs, it fades in by itself after 3s. */
