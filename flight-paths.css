@@ -3,3 +3,15 @@
 .fp-plane svg { display: block; will-change: transform; }
 .fp-again { font: 600 .88rem/1 var(--ff-text); color: var(--text); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; min-height: 44px; padding: 0 1rem; cursor: pointer; }
 .fp-again:hover { border-color: var(--text); }
+
+/* Numbered dot for places too close together to tell apart */
+.fp-group { display: grid; place-items: center; }
+.fp-group span { display: grid; place-items: center; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #E09420; border: 1.5px solid #1F1C18; color: #1F1C18; font: 700 13px/1 var(--ff-text); animation: fp-pop .32s ease-out; }
+.fp-group:hover span { background: #F0A93C; }
+@keyframes fp-pop { from { transform: scale(0); } 70% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .fp-group span { animation: none; } }
+
+/* Quieter background, so the flights stand out. */
+.map-box .leaflet-tile-pane { filter: saturate(.4) sepia(.12) contrast(.72) brightness(1.12); }
+/* One pixel of overlap hides the hairline gaps between tiles */
+.map-box .leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal !important; }
