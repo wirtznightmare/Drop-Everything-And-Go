@@ -328,6 +328,11 @@
     link.href = 'ski/' + res.next + '.html';
     also.appendChild(link);
     also.appendChild(document.createTextNode('. ' + next.line));
+    var both = el('a', '', 'Compare the two side by side');
+    both.href = '?compare=' + res.id + ',' + res.next + '#compare';
+    also.appendChild(document.createTextNode(' '));
+    also.appendChild(both);
+    also.appendChild(document.createTextNode('.'));
 
     var foot = el('div', 'sq-foot');
     foot.appendChild(button('sq-back', 'Start again', function () { picks = []; question(true); }));
