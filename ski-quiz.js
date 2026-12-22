@@ -39,7 +39,7 @@
         steep: "You get the Swiss Wall, and Avoriaz has some of the most creative snow parks I've skied."
       },
       but: {
-        apres: "I can't tell you much about the après here, so look into that before you book. Switzerland is also very expensive."
+        apres: "I can't vouch for the après myself, but from what I've read it's a quiet village with a few bars. Switzerland is also very expensive."
       }
     },
     'chamonix': {
