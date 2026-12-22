@@ -318,6 +318,8 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
+<link rel="stylesheet" href="trip-cost.css">
+<script src="trip-cost.js" defer></script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"/>
@@ -427,6 +429,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <li><a href="#skiing">The skiing</a></li>
           <li><a href="#where-we-stayed">Where we stayed</a></li>
           <li><a href="#santa">Santa's McDonald's</a></li>
+          <li><a href="#trip-cost">What would it cost you?</a></li>
           <li><a href="#practical">The practical bits</a></li>
         </ol>
       </nav>
@@ -538,6 +541,70 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
         <img width="1200" height="1200" src="images/lapland/santas-mcdonalds-crop.webp" alt="The Santa's Official McDonald's in Rovaniemi next to a snow-covered tree under a blue sky" loading="lazy"/>
       </div>
       <p class="img-caption">Santa's Official McDonald's, in Rovaniemi.</p>
+
+      <!-- TRIP COST CALCULATOR: prices are in the data-price attributes, see trip-cost.js -->
+      <div class="chapter-header rv" id="trip-cost">
+        <h2 class="chapter-title">What would it cost you?</h2>
+      </div>
+
+      <p class="p rv">Change the numbers to match your trip and it'll add up the prices from this post. It starts on one go at each of the main things we did.</p>
+
+      <div class="tc" data-trip-cost role="group" aria-label="Trip cost calculator" hidden>
+        <div class="tc-controls">
+          <div class="tc-row">
+            <label class="tc-label" for="tc-people">People</label>
+            <div class="tc-stepper">
+              <button type="button" data-step="-1" aria-label="Fewer: people">−</button>
+              <input type="number" inputmode="numeric" id="tc-people" data-tc-in="people" value="2" min="1" max="12" step="1"/>
+              <button type="button" data-step="1" aria-label="More: people">+</button>
+            </div>
+          </div>
+          <div class="tc-row">
+            <label class="tc-label" for="tc-ski">Days skiing<small>Lift pass, ski hire and a helmet</small></label>
+            <div class="tc-stepper">
+              <button type="button" data-step="-1" aria-label="Fewer: days skiing">−</button>
+              <input type="number" inputmode="numeric" id="tc-ski" data-tc-in="ski" value="1" min="0" max="7" step="1"/>
+              <button type="button" data-step="1" aria-label="More: days skiing">+</button>
+            </div>
+          </div>
+          <div class="tc-row">
+            <label class="tc-label" for="tc-bike">Days on a fat bike<small>Normal one, not electric</small></label>
+            <div class="tc-stepper">
+              <button type="button" data-step="-1" aria-label="Fewer: days on a fat bike">−</button>
+              <input type="number" inputmode="numeric" id="tc-bike" data-tc-in="bike" value="1" min="0" max="7" step="1"/>
+              <button type="button" data-step="1" aria-label="More: days on a fat bike">+</button>
+            </div>
+          </div>
+          <div class="tc-row">
+            <label class="tc-label" for="tc-lights">Northern Lights snowmobile trips<small>Two and a half to three hours</small></label>
+            <div class="tc-stepper">
+              <button type="button" data-step="-1" aria-label="Fewer: northern lights snowmobile trips">−</button>
+              <input type="number" inputmode="numeric" id="tc-lights" data-tc-in="lights" value="1" min="0" max="3" step="1"/>
+              <button type="button" data-step="1" aria-label="More: northern lights snowmobile trips">+</button>
+            </div>
+          </div>
+          <div class="tc-row">
+            <label class="tc-label" for="tc-taster">Two-hour snowmobile safaris<small>The taster one</small></label>
+            <div class="tc-stepper">
+              <button type="button" data-step="-1" aria-label="Fewer: two-hour snowmobile safaris">−</button>
+              <input type="number" inputmode="numeric" id="tc-taster" data-tc-in="taster" value="0" min="0" max="3" step="1"/>
+              <button type="button" data-step="1" aria-label="More: two-hour snowmobile safaris">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="tc-result">
+          <table class="tc-lines">
+            <tr data-price="60" data-times="people ski"><td>Lift passes, €60 a day</td><td></td></tr>
+            <tr data-price="38" data-times="people ski"><td>Skis, boots and poles, €38 a day</td><td></td></tr>
+            <tr data-price="7" data-times="people ski"><td>Helmets, €7 a day</td><td></td></tr>
+            <tr data-price="49" data-times="people bike"><td>Fat bikes, €49 a day</td><td></td></tr>
+            <tr data-price="140" data-times="people lights"><td>Northern Lights snowmobile trips, from €140</td><td></td></tr>
+            <tr data-price="105" data-times="people taster"><td>Snowmobile safaris, from €105</td><td></td></tr>
+          </table>
+          <p class="tc-sum" aria-live="polite" aria-atomic="true"><strong>From about <span class="tc-total" data-tc-total></span></strong> <span data-tc-each></span></p>
+        </div>
+      </div>
+      <p class="tc-note">Adult prices I found in December 2026, not what we paid. This is just the activities, so add your flights, transfers, somewhere to stay and food on top. Skiing uses the one-day price for every day, so see if a longer pass works out cheaper.</p>
 
       <!-- PRACTICAL -->
       <hr class="article-divider"/>
