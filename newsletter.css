@@ -1,0 +1,19 @@
+/* Out of Office sign-up: the small print, the busy state and the "you're in" message.
+   Behaviour: newsletter.js. The boxes themselves are styled in light.css and on each page. */
+.nl-note { margin: .8rem 0 0 !important; font-size: .82rem !important; line-height: 1.6 !important; color: var(--text-2) !important; }
+.nl-interrupt .nl-note, .nl-s .nl-note { max-width: 400px; margin: .9rem auto 0 !important; }
+.nl-note a, .nl-done a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+.nl-err { margin: .7rem 0 0 !important; font-size: .9rem !important; line-height: 1.5 !important; font-weight: 600; color: #A3261B !important; }
+.nl-box form input[aria-invalid="true"] { border-color: #A3261B; }
+.nl-box form button[aria-disabled="true"] { opacity: .65; cursor: progress; }
+.nl-box [hidden] { display: none !important; }
+
+.nl-done { max-width: 460px; }
+.nl-interrupt .nl-done, .nl-s .nl-done { margin: 0 auto; }
+.nl-done:focus { outline: none; }
+.nl-done strong { display: block; font: 700 1.35rem/1.25 var(--ff-display); color: var(--text); overflow-wrap: anywhere; }
+.nl-done p { max-width: none !important; margin: .5rem 0 0 !important; font-size: 1rem !important; line-height: 1.65 !important; color: var(--text-2) !important; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .nl-done { animation: nl-in .35s cubic-bezier(.2, .8, .3, 1); }
+  @keyframes nl-in { from { opacity: 0; transform: translateY(6px); } }
+}
