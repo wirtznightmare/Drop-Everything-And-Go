@@ -9,7 +9,7 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!img || still.matches || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
 
-  var FPS = 30, MAX_DPR = 2;
+  var FPS = 30, MAX_DPR = 2, SPEED = 2.8;
   var VERT = 'attribute vec2 p; varying vec2 uv;' +
     'void main(){ uv = vec2(p.x + 1., 1. - p.y) * .5; gl_Position = vec4(p, 0., 1.); }';
   var FRAG = 'precision highp float;' +
@@ -29,7 +29,7 @@
     /* brightness runs along the green parts only, so the dark sky never pulses */
     '  float green = smoothstep(.02, .22, now.g - max(now.r, now.b));' +
     '  float run = noise(vec2(uv.x * 5. - t * .45, uv.y * .8 + t * .1)) + .5 * noise(vec2(uv.x * 16. + t * .6, t * .2));' +
-    '  now *= 1. + green * run * .75 * amt;' +
+    '  now *= 1. + green * run * 1.1 * amt;' +
     /* keep the photo's stars and grain, but not the curtains' old edges, which would leave a ghost */
     '  vec3 raw = texture2D(photo, uv).rgb - was, fine = max(raw, -.03);' +
     '  fine.g = min(fine.g, max(fine.r, fine.b) + .03);' +
@@ -83,8 +83,8 @@
     if (ready) { upload(0, photoAtSize()); draw(); }
   }
   function draw() {
-    gl.uniform1f(uT, clock);
-    gl.uniform1f(uAmt, Math.min(clock / 3, 1)); /* ease in from the photo as shot */
+    gl.uniform1f(uT, clock * SPEED);
+    gl.uniform1f(uAmt, Math.min(clock / 1.5, 1)); /* ease in from the photo as shot */
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function frame(now) {
@@ -110,11 +110,10 @@
   }
   btn.addEventListener('click', function () { paused = !paused; label(); update(); });
 
-  var sizes, note;
+  var sizes;
   function stop() {
     dead = true; update();
     canvas.remove(); btn.remove();
-    if (note) note.remove();
     if (sizes) sizes.disconnect();
   }
   canvas.addEventListener('webglcontextlost', stop);
@@ -156,12 +155,6 @@
       draw();
       label();
       box.appendChild(canvas); box.appendChild(btn);
-      var caption = box.nextElementSibling;
-      if (caption && box.dataset.note) {
-        note = document.createElement('span');
-        note.textContent = ' ' + box.dataset.note;
-        caption.appendChild(note);
-      }
       sizes = new ResizeObserver(place);
       sizes.observe(img); sizes.observe(box);
       update();
