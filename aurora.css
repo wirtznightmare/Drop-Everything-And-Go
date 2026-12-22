@@ -10,3 +10,5 @@
 .aurora-btn:hover { background: rgba(31,28,24,.85); }
 .aurora-btn:focus-visible { outline: 3px solid #E09420; outline-offset: 2px; }
 .aurora-btn svg { width: 18px; height: 18px; fill: currentColor; }
+/* the caption only mentions movement when the photo is moving */
+.aurora:not(:has(.aurora-canvas)) + .img-caption .aurora-note { display: none; }
