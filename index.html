@@ -312,10 +312,13 @@
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
+<link rel="stylesheet" href="drop.css?v=1">
+<link rel="stylesheet" href="flight-paths.css?v=1">
+<script src="flight-paths.js?v=1" defer></script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <style>.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#0B0D10;color:#fff;padding:.7rem 1rem;font-weight:600}.skip-link:focus{left:1rem;top:1rem}</style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.drop,.drop-link{display:none!important}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Drop Everything And Go","alternateName":"DEAG","url":"https://dropeverythingandgo.com/"}</script>
 </head>
 <body class="theme-light theme-flip">
@@ -378,6 +381,7 @@
     <div class="ih-btns">
       <a href="blog.html" class="btn btn-coral btn-arr">Read the Blog</a>
       <a href="places.html" class="btn btn-wire">See all places</a>
+      <a href="#drop" class="btn btn-wire drop-link">Pick a trip for me</a>
     </div>
     <div class="ih-stats">
       <div>
@@ -402,6 +406,37 @@
   <div class="ih-right">
     <img width="1100" height="1466" src="images/blake-peru-trek.webp" alt="Blake on the Salkantay Trek, Peru"/>
     <div class="ih-location">Salkantay Trek, Peru</div>
+  </div>
+</section>
+
+<!-- ── DROP EVERYTHING: budget + days, then it spins and picks a trip (drop.css, drop.js) ── -->
+<section class="bp drop" id="drop" aria-labelledby="drop-h">
+  <div class="bp-wrap">
+    <form>
+      <h2 id="drop-h">Can't decide where to go?</h2>
+      <p class="drop-intro">Tell me roughly what you can spend and how long you can get away for, then hit the button. It'll pick you one of my trips.</p>
+      <fieldset>
+        <legend>What's the budget?</legend>
+        <div class="drop-opts">
+          <label><input type="radio" name="budget" value="1"><span>Keep it cheap</span></label>
+          <label><input type="radio" name="budget" value="2" checked><span>In the middle</span></label>
+          <label><input type="radio" name="budget" value="3"><span>Saved up</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>How long have you got?</legend>
+        <div class="drop-opts">
+          <label><input type="radio" name="days" value="short"><span>2 or 3 days</span></label>
+          <label><input type="radio" name="days" value="mid" checked><span>4 or 5 days</span></label>
+          <label><input type="radio" name="days" value="week"><span>A week</span></label>
+        </div>
+      </fieldset>
+      <button type="submit" class="drop-btn">Drop everything</button>
+    </form>
+    <div>
+      <div class="drop-reel" aria-hidden="true"><div class="drop-strip"><div class="drop-tile"><img src="images/drop/lapland.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><b>Where to?</b></div></div></div>
+      <div class="drop-out" role="status"><p>Press the button and your trip shows up here.</p></div>
+    </div>
   </div>
 </section>
 
@@ -713,17 +748,18 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
     s.onload = function(){
       var m = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 1, worldCopyJump: true });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(m);
-      var pts = [];
+      var dots = [];
       places.forEach(function(p){
         var mk = L.circleMarker([p.lat, p.lng], { radius: 8, color: '#1F1C18', weight: 2, fillColor: '#E09420', fillOpacity: 1 }).addTo(m);
         mk.bindPopup('<strong class="mp-name">'+esc(p.n)+'</strong>'+p.p.map(function(x){ return '<a class="mp-link" href="'+esc(x.u)+'">'+esc(x.t)+' &rarr;</a>'; }).join(''));
         mk.bindTooltip(esc(p.n), { direction: 'top', offset: [0, -8] });
-        pts.push([p.lat, p.lng]);
+        dots.push({ lat: p.lat, lng: p.lng, marker: mk });
       });
       // Start on the whole world (Europe to South America), then zoom in from there
       m.fitBounds([[-50, -115], [70, 45]]);
       m.on('focus', function(){ m.scrollWheelZoom.enable(); });
       m.on('blur', function(){ m.scrollWheelZoom.disable(); });
+      if (window.DEAG_FLIGHTS) window.DEAG_FLIGHTS(m, dots);
     };
     document.body.appendChild(s);
   }
@@ -733,5 +769,6 @@ window.addEventListener('load',function(){document.querySelectorAll('.rv').forEa
   } else { init(); }
 })();
 </script>
+<script src="drop.js?v=1" defer></script>
 </body>
 </html>

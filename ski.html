@@ -344,6 +344,9 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
+<link rel="stylesheet" href="ski-quiz.css">
+<script src="ski-quiz.js" defer></script>
+<link rel="stylesheet" href="ski-scene.css">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"/>
@@ -387,9 +390,10 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 </ul>
 <main id="main">
 
-<!-- HERO -->
-
-
+<!-- HERO: layered mountains and snow (ski-scene.css, ski-scene.js) -->
+<header class="ski-scene" id="ski-scene">
+  <canvas class="sc-snow" aria-hidden="true"></canvas>
+  <div class="sc-text">
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <div class="breadcrumb-inner">
     <a href="index.html">Home</a>
@@ -397,20 +401,24 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
     <span>Ski</span>
   </div>
 </nav>
-
-
-
-
+    <h1 class="post-title rv">Ski guides: <em>from my own trips</em></h1>
+    <p class="post-intro rv rv1">I've skied every resort on this page myself, whether that was with family, with friends, on a uni trip or on a school trip.</p>
+  </div>
+  <div class="sc-mountains" aria-hidden="true">
+      <svg class="sc-layer" data-speed=".42" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" focusable="false"><circle cx="820" cy="170" r="67" fill="#E09420"/></svg>
+      <svg class="sc-layer" data-speed=".32" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" focusable="false"><path fill="#A9BDCB" d="M-170 430 -37 281 14 239 60 190 108 231 168 292 300 430Z"/><path fill="#9CB2C2" d="M60 190 108 231 168 292 300 430 65 430 84 353 51 291 72 238Z"/><path fill="#E4ECF0" d="M60 190 108 231 91 239 82 267 70 228 48 273 37 240 21 266 14 239Z"/><path fill="#A9BDCB" d="M110 430 238 260 286 210 330 150 376 203 434 258 560 430Z"/><path fill="#9CB2C2" d="M330 150 376 203 434 258 560 430 335 430 353 340 321 268 342 206Z"/><path fill="#E4ECF0" d="M330 150 376 203 360 212 351 245 339 199 319 252 308 214 293 242 286 210Z"/><path fill="#A9BDCB" d="M890 430 1029 245 1082 203 1130 140 1174 190 1229 252 1350 430Z"/><path fill="#9CB2C2" d="M1130 140 1174 190 1229 252 1350 430 1134 430 1152 337 1120 262 1141 198Z"/><path fill="#E4ECF0" d="M1130 140 1174 190 1159 199 1150 234 1139 186 1118 240 1106 201 1089 236 1082 203Z"/><path fill="#A9BDCB" d="M1170 430 1298 279 1346 242 1390 185 1436 229 1494 280 1620 430Z"/><path fill="#9CB2C2" d="M1390 185 1436 229 1494 280 1620 430 1395 430 1413 352 1381 288 1402 234Z"/><path fill="#E4ECF0" d="M1390 185 1436 229 1420 236 1411 266 1399 225 1379 271 1368 238 1353 270 1346 242Z"/><path fill="#A9BDCB" d="M350 430 472 294 518 259 560 205 604 247 659 300 780 430Z"/><path fill="#9CB2C2" d="M560 205 604 247 659 300 780 430 564 430 582 358 552 300 571 250Z"/><path fill="#E4ECF0" d="M560 205 604 247 589 254 580 281 569 243 550 286 539 255 524 284 518 259Z"/><path fill="#A9BDCB" d="M670 430 798 293 846 242 890 195 936 238 994 298 1120 430Z"/><path fill="#9CB2C2" d="M890 195 936 238 994 298 1120 430 895 430 913 355 881 294 902 242Z"/><path fill="#E4ECF0" d="M890 195 936 238 920 245 911 273 899 234 879 278 868 246 853 269 846 242Z"/><path fill="#A9BDCB" d="M65 430 152 301 185 267 215 225 245 267 282 307 365 430Z"/><path fill="#9CB2C2" d="M215 225 245 267 282 307 365 430 218 430 230 364 209 311 222 266Z"/><path fill="#E4ECF0" d="M215 225 245 267 234 273 228 297 221 263 208 302 200 274 190 290 185 267Z"/><path fill="#A9BDCB" d="M1105 430 1192 295 1225 263 1255 215 1289 255 1332 306 1425 430Z"/><path fill="#9CB2C2" d="M1255 215 1289 255 1332 306 1425 430 1258 430 1272 361 1249 305 1264 258Z"/><path fill="#E4ECF0" d="M1255 215 1289 255 1277 261 1270 287 1262 252 1248 292 1240 263 1230 287 1225 263Z"/></svg>
+      <svg class="sc-layer" data-speed=".23" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" focusable="false"><path fill="#7F98A9" d="M-230 430 -102 309 -54 271 -10 230 36 266 94 307 220 430Z"/><path fill="#6F899B" d="M-10 230 36 266 94 307 220 430 -5 430 13 366 -19 314 2 270Z"/><path fill="#F1F5F6" d="M-10 230 36 266 20 272 11 296 -1 263 -21 300 -32 273 -47 293 -54 271Z"/><path fill="#7F98A9" d="M215 430 331 313 375 277 415 235 453 273 500 313 605 430Z"/><path fill="#6F899B" d="M415 235 453 273 500 313 605 430 419 430 434 368 407 317 424 274Z"/><path fill="#F1F5F6" d="M415 235 453 273 440 279 432 302 423 270 405 306 395 280 381 299 375 277Z"/><path fill="#7F98A9" d="M800 430 922 304 968 268 1010 225 1050 266 1100 314 1210 430Z"/><path fill="#6F899B" d="M1010 225 1050 266 1100 314 1210 430 1014 430 1030 364 1002 311 1020 266Z"/><path fill="#F1F5F6" d="M1010 225 1050 266 1036 272 1028 296 1018 263 1000 301 989 273 974 292 968 268Z"/><path fill="#7F98A9" d="M1230 430 1358 311 1406 282 1450 240 1490 279 1540 319 1650 430Z"/><path fill="#6F899B" d="M1450 240 1490 279 1540 319 1650 430 1454 430 1470 369 1441 320 1460 278Z"/><path fill="#F1F5F6" d="M1450 240 1490 279 1476 285 1468 307 1458 276 1439 312 1428 286 1413 304 1406 282Z"/><path fill="#7F98A9" d="M0 430 110 326 152 292 190 255 230 286 280 334 390 430Z"/><path fill="#6F899B" d="M190 255 230 286 280 334 390 430 194 430 210 374 182 328 200 290Z"/><path fill="#F1F5F6" d="M190 255 230 286 216 291 208 312 198 283 180 316 171 292 158 312 152 292Z"/><path fill="#7F98A9" d="M1035 430 1151 319 1195 291 1235 250 1273 284 1320 320 1425 430Z"/><path fill="#6F899B" d="M1235 250 1273 284 1320 320 1425 430 1239 430 1254 372 1227 326 1244 286Z"/><path fill="#F1F5F6" d="M1235 250 1273 284 1260 290 1252 311 1243 281 1225 315 1215 291 1201 312 1195 291Z"/></svg>
+      <svg class="sc-layer" data-speed=".14" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" focusable="false"><g transform="translate(-105 8) scale(4.5)" stroke="#1F1C18" stroke-linejoin="round"><path d="M132.7 92 155.9 44 178.3 92Z" fill="#7E4A0E" stroke-width="1.6"/><path d="M155.9 44 163.4 60 158.6 63.4 155.4 58.4 151.9 62.6 148.2 60Z" fill="#FBFAF7" stroke-width="1.2"/><path d="M142.7 92 178.3 16 220.7 92Z" fill="#B87418" stroke-width="1.6"/><path d="M178.3 16 193.5 43.4 185.9 50.4 178.3 42.4 171.9 50.4 165.5 43.4Z" fill="#FBFAF7" stroke-width="1.2"/></g></svg>
+      <svg class="sc-layer" data-speed=".06" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" focusable="false"><path fill="#DCE6EB" d="M0 352C190 356 330 384 540 386 740 388 900 392 1080 380 1240 368 1330 346 1440 342V430H0Z"/><path fill="#2F424E" d="M40 292 49 319 45 319 54 339 47 339 57 360 23 360 33 339 26 339 35 319 31 319ZM82 276 94 311 88 311 100 337 91 337 104 364 60 364 73 337 64 337 76 311 70 311ZM128 308 136 332 132 332 140 350 134 350 143 369 113 369 122 350 116 350 124 332 120 332ZM168 296 179 326 173 326 183 350 176 350 187 373 149 373 160 350 153 350 163 326 157 326ZM214 326 221 347 218 347 225 363 219 363 227 379 201 379 209 363 203 363 210 347 207 347ZM268 340 274 357 271 357 277 371 272 371 279 384 257 384 264 371 259 371 265 357 262 357ZM424 352 429 366 427 366 431 378 428 378 433 389 415 389 420 378 417 378 421 366 419 366ZM456 338 463 357 459 357 466 373 461 373 468 388 444 388 451 373 446 373 453 357 449 357ZM972 345 978 362 975 362 980 374 976 374 983 387 961 387 968 374 964 374 969 362 966 362ZM1008 330 1016 352 1012 352 1019 368 1014 368 1022 385 994 385 1002 368 997 368 1004 352 1000 352ZM1168 328 1175 348 1172 348 1178 364 1173 364 1181 380 1155 380 1163 364 1158 364 1164 348 1161 348ZM1212 298 1222 328 1217 328 1227 350 1220 350 1231 373 1193 373 1204 350 1197 350 1207 328 1202 328ZM1256 306 1265 330 1260 330 1269 350 1262 350 1272 369 1240 369 1250 350 1243 350 1252 330 1247 330ZM1302 270 1315 306 1308 306 1320 334 1311 334 1325 362 1279 362 1293 334 1284 334 1296 306 1289 306ZM1350 286 1360 314 1355 314 1364 336 1357 336 1368 358 1332 358 1343 336 1336 336 1345 314 1340 314ZM1398 268 1410 301 1404 301 1415 327 1406 327 1419 353 1377 353 1390 327 1381 327 1392 301 1386 301ZM1436 292 1444 315 1440 315 1448 333 1442 333 1451 351 1421 351 1430 333 1424 333 1432 315 1428 315Z"/><path fill="#F4F7F8" d="M40 292 46 308 40 304 34 308ZM82 276 89 296 82 291 75 296ZM128 308 133 322 128 319 123 322ZM168 296 174 314 168 309 162 314ZM214 326 218 338 214 335 210 338ZM268 340 272 350 268 348 264 350ZM424 352 427 360 424 358 421 360ZM456 338 460 349 456 347 452 349ZM972 345 975 355 972 352 969 355ZM1008 330 1013 343 1008 340 1003 343ZM1168 328 1172 340 1168 337 1164 340ZM1212 298 1218 315 1212 311 1206 315ZM1256 306 1261 320 1256 317 1251 320ZM1302 270 1310 291 1302 286 1294 291ZM1350 286 1356 302 1350 298 1344 302ZM1398 268 1405 287 1398 283 1391 287ZM1436 292 1441 305 1436 302 1431 305Z"/></svg>
+      <svg class="sc-layer" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" focusable="false"><path fill="#FBFAF7" d="M0 392C200 378 380 402 640 402 900 402 1130 372 1440 388V431H0Z"/></svg>
+  </div>
+</header>
 
 <!-- ARTICLE -->
 <div class="article-wrap">
   <div class="article-layout">
 
     <article class="article-body">
-
-      <h1 class="post-title rv">Ski guides: <em>from my own trips</em></h1>
-
-      <p class="post-intro rv rv1">I've skied every resort on this page myself, whether that was with family, with friends, on a uni trip or on a school trip.</p>
 
       <div class="post-meta-bar">
   <div class="post-meta-inner">
@@ -441,6 +449,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
       <nav class="toc rv" aria-label="In this post">
         <div class="toc-title">In this guide</div>
         <ol>
+          <li><a href="#resort-quiz">Which resort suits you?</a></li>
           <li><a href="#portes-du-soleil">Portes du Soleil</a></li>
           <li><a href="#mont-blanc">Around Mont Blanc</a></li>
           <li><a href="#french-alps">The French Alps</a></li>
@@ -458,6 +467,13 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <p>Start with <a href="first-ski-trip-alps.html" style="text-decoration:underline;text-underline-offset:3px;">the things to know before your first ski trip to the Alps</a>: airports, which week to go, lessons, hire and what to pack.</p>
         </div>
       </div>
+
+      <div class="chapter-header rv" id="resort-quiz">
+        <h2 class="chapter-title">Which resort suits you?</h2>
+      </div>
+      <p class="p rv">Can't decide? Answer four quick questions and I'll match you to one of my eight guides.</p>
+      <div class="sq" id="ski-quiz" hidden></div>
+      <noscript><p class="p">The quiz needs JavaScript turned on, but all eight guides are just below.</p></noscript>
 
       <div class="chapter-header rv" id="portes-du-soleil">
         <h2 class="chapter-title">Portes du Soleil</h2>
@@ -759,5 +775,6 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 })();
 </script>
 
+<script src="ski-scene.js" defer></script>
 </body>
 </html>
