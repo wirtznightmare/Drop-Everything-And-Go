@@ -1,7 +1,7 @@
 /* Packing lists: packing-lists.html and packing/*.html. Linked after light.css. */
 
-/* A choice that doesn't match the trip is hidden. Without JavaScript everything shows. */
-.js .pk [data-v]:not(.on) { display: none; }
+/* Anything that doesn't fit the trip is hidden. Without JavaScript everything shows. */
+.pk .off { display: none !important; }
 .pk-print-foot { display: none; }
 /* The cookie bar is taller than its hiding distance on phones, so hide it outright */
 .ck:not(.vis) { visibility: hidden; }
@@ -19,15 +19,9 @@
 /* Resort or season, and how long for */
 .pk-setup { display: flex; flex-wrap: wrap; gap: 1.2rem 2.5rem; align-items: flex-end; margin-top: 1.8rem; }
 .pk-field { border: 0; margin: 0; padding: 0; min-width: 0; }
-.pk-field > span, .pk-field legend { display: block; padding: 0; margin-bottom: .5rem; font-weight: 600; font-size: .95rem; }
-.pk-field select { width: min(320px, 100%); height: 48px; padding: 0 2.6rem 0 1rem; font: 400 1rem var(--ff-text); color: var(--text); border: 1px solid #8C8476; border-radius: 3px; appearance: none;
+.pk-field > span { display: block; padding: 0; margin-bottom: .5rem; font-weight: 600; font-size: .95rem; }
+.pk-field select { min-width: 11rem; height: 48px; padding: 0 2.6rem 0 1rem; font: 400 1rem var(--ff-text); color: var(--text); border: 1px solid #8C8476; border-radius: 3px; appearance: none;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F1C18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center / 20px; }
-.pk-when > div { display: flex; flex-wrap: wrap; gap: .5rem; }
-.pk-when label { position: relative; cursor: pointer; }
-.pk-when input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
-.pk-when label span { display: flex; align-items: center; min-height: 48px; padding: 0 1.1rem; border: 1px solid #8C8476; border-radius: 3px; background: #fff; }
-.pk-when input:checked + span { background: var(--text); border-color: var(--text); color: var(--paper); }
-.pk-when input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
 .pk-nights > div { display: inline-flex; align-items: center; height: 48px; border: 1px solid #8C8476; border-radius: 3px; background: #fff; }
 .pk-nights button { width: 46px; height: 100%; border: 0; background: none; color: var(--text); font-size: 1.35rem; line-height: 1; cursor: pointer; }
 .pk-nights button:hover:not(:disabled) { background: var(--stone); }
@@ -36,10 +30,10 @@
 
 /* What the weather's like */
 .pk-wx { margin-top: 1.4rem; padding: clamp(1.2rem, 2.6vw, 1.7rem); background: var(--stone); border-radius: 3px; }
-.pk-wx dl { display: flex; flex-wrap: wrap; gap: .9rem 2.4rem; margin: .9rem 0; }
+.pk-wx dl { display: flex; flex-wrap: wrap; gap: .9rem 2.4rem; margin: .9rem 0 0; }
 .pk-wx dt { font-size: .85rem; color: var(--text-2); }
 .pk-wx dd { margin: .1rem 0 0; font-weight: 600; }
-.pk-wx p { max-width: 68ch; line-height: 1.7; color: #36312B; }
+.pk-wx p { max-width: 68ch; margin-top: .6rem; line-height: 1.7; color: #36312B; }
 .pk a { color: var(--amber); text-decoration: underline; }
 
 /* Progress bar that stays in view while you tick */
@@ -102,8 +96,8 @@ html:not(.js) .pk-bar, html:not(.js) .pk-nights, html:not(.js) .pk-field, html:n
 @media (max-width: 760px) {
   .pk-groups { columns: 1; }
   .pk-photo img { aspect-ratio: 3 / 2; }
-  .pk-field select { width: 100%; }
-  label.pk-field { width: 100%; }
+  .pk-setup { gap: 1.1rem 1rem; }
+  .pk-where, .pk-where select { width: 100%; }
 }
 @media (max-width: 520px) { .pk-hub-grid { grid-template-columns: 1fr; } .pk-hub-grid .pc:first-child { grid-column: auto; } }
 
@@ -117,7 +111,7 @@ html:not(.js) .pk-bar, html:not(.js) .pk-nights, html:not(.js) .pk-field, html:n
   .pk-head h1 { font-size: 19pt; line-height: 1.1; }
   .pk-wx { margin: 1mm 0 0; padding: 0; background: none; }
   .pk-wx h2 { font-size: 11pt; }
-  .pk-wx p { max-width: none; margin-top: .5mm; font-size: 9pt; line-height: 1.4; }
+  .pk-wx p { max-width: none; margin-top: 0; font-size: 9pt; line-height: 1.4; }
   .pk-groups { columns: 3; column-gap: 7mm; margin-top: 3mm; }
   .pk-group { padding-bottom: 2.6mm; }
   .pk-group h2 { font-size: 11.5pt; padding-bottom: .7mm; border-bottom-width: .5pt; }
