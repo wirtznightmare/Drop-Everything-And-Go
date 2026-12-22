@@ -318,6 +318,8 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=3">
+<link rel="stylesheet" href="trip-cost.css">
+<script src="trip-cost.js" defer></script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"/>
@@ -426,6 +428,7 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <li><a href="#salzburg-card">The Day with the Salzburg Card</a></li>
           <li><a href="#fortress">The Fortress, Mozart &amp; a Detour</a></li>
           <li><a href="#the-mountain">The Mountain</a></li>
+          <li><a href="#trip-cost">What would it cost you?</a></li>
           <li><a href="#getting-there">Getting There &amp; Getting Around</a></li>
           <li><a href="#final-thoughts">Final Thoughts</a></li>
         </ol>
@@ -614,6 +617,67 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
           <p>The bus goes from the summit straight back to the Hauptbahnhof, so you don't need a car. I'd save Gaisberg for your last day like we did, and head to the airport from there.</p>
         </div>
       </div>
+
+      <!-- TRIP COST CALCULATOR: prices are in the data-price attributes, see trip-cost.js -->
+      <div class="chapter-header rv" id="trip-cost">
+        <h2 class="chapter-title">What would it cost you?</h2>
+      </div>
+
+      <p class="p rv">Pop in how many of you are going and for how long, and it'll work it out from the prices I've put in my Salzburg posts.</p>
+
+      <div class="tc" data-trip-cost data-sleeps="2" role="group" aria-label="Trip cost calculator" hidden>
+        <div class="tc-controls">
+          <div class="tc-row">
+            <label class="tc-label" for="tc-people">People</label>
+            <div class="tc-stepper">
+              <button type="button" data-step="-1" aria-label="Fewer: people">−</button>
+              <input type="number" inputmode="numeric" id="tc-people" data-tc-in="people" value="2" min="1" max="8" step="1"/>
+              <button type="button" data-step="1" aria-label="More: people">+</button>
+            </div>
+          </div>
+          <div class="tc-row">
+            <label class="tc-label" for="tc-nights">Nights</label>
+            <div class="tc-stepper">
+              <button type="button" data-step="-1" aria-label="Fewer: nights">−</button>
+              <input type="number" inputmode="numeric" id="tc-nights" data-tc-in="nights" value="4" min="1" max="14" step="1"/>
+              <button type="button" data-step="1" aria-label="More: nights">+</button>
+            </div>
+          </div>
+          <div class="tc-row tc-row--select">
+            <label class="tc-label" for="tc-card">Salzburg Card<small>One each. We got the 24-hour one.</small></label>
+            <select id="tc-card" data-tc-in="card">
+              <option value="0">No card</option>
+              <optgroup label="November to March">
+                <option value="35" selected>24 hours, €35</option>
+                <option value="41">48 hours, €41</option>
+                <option value="44">72 hours, €44</option>
+              </optgroup>
+              <optgroup label="April to October">
+                <option value="38">24 hours, €38</option>
+                <option value="45">48 hours, €45</option>
+                <option value="49">72 hours, €49</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="tc-row tc-row--select">
+            <label class="tc-label" for="tc-hallstatt">Extras in Hallstatt<small>Both were shut when we went, but they're open again</small></label>
+            <select id="tc-hallstatt" data-tc-in="hallstatt">
+              <option value="0">Neither</option>
+              <option value="29">Funicular and Skywalk, €29</option>
+              <option value="49">Salt mine and funicular, €49</option>
+            </select>
+          </div>
+        </div>
+        <div class="tc-result">
+          <table class="tc-lines">
+            <tr data-price="115" data-times="rooms nights"><td>One-bed Airbnb, €115 a night</td><td></td></tr>
+            <tr data-times="card people"><td>Salzburg Cards</td><td></td></tr>
+            <tr data-times="hallstatt people"><td>Hallstatt tickets</td><td></td></tr>
+          </table>
+          <p class="tc-sum" aria-live="polite" aria-atomic="true"><strong>About <span class="tc-total" data-tc-total></span></strong> <span data-tc-each></span></p>
+        </div>
+      </div>
+      <p class="tc-note">The Airbnb is what we paid in late March (just under €115 a night), and it counts one place for every two people. Summer and the Christmas markets cost more. Cards and tickets are adult prices. Flights, food, buses and the train to Hallstatt aren't in here, so add those on top.</p>
 
       <hr class="article-divider"/>
 
