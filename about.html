@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
-<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io https://app.kit.com; upgrade-insecure-requests"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="About Blake, the person behind Drop Everything And Go. A university student's honest travel blog built from real trips, real costs and zero sponsored content."/>
 <title>About Blake | DEAG</title>
@@ -405,13 +405,8 @@ a    { text-decoration: none; color: inherit; }
   <div class="nl-inner">
     <h2 class="h-display on-light rv" style="color:var(--ink)">Out of Office</h2>
     <p class="rv">My newsletter. New trip reports and guides when they go up. No spam and nothing sponsored.</p>
-    <form class="nl-form rv" action="https://formspree.io/f/mjgelkpz" method="POST">
-      <input type="hidden" name="_subject" value="New Out of Office subscriber"/>
-      <input type="hidden" name="_replyto" value="dropeverythingandgo2026@gmail.com"/>
-      <input type="hidden" name="_autoresponse" value="Thanks for signing up to Out of Office, the Drop Everything And Go newsletter. I'll email you when a new guide or trip report goes up. No spam, ever. Cheers, Blake"/>
-      <input type="hidden" name="_next" value="https://dropeverythingandgo.com/index.html#subscribed"/>
-      <input type="text" name="_gotcha" style="display:none"/>
-      <input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required/>
+    <form class="nl-form rv" action="https://app.kit.com/forms/10368931/subscriptions" method="POST">
+      <input type="email" name="email_address" placeholder="Your email address" autocomplete="email" aria-label="Email address" required/>
       <button type="submit">Subscribe</button>
     </form>
   </div>

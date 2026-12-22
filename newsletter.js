@@ -10,7 +10,7 @@
    The visitor stays on the page and sees the result where the form was. If anything
    unexpected comes back, the form is sent the ordinary way instead, so no sign-up is lost. */
 (function () {
-  var KIT_FORM = '';
+  var KIT_FORM = '10368931';
   var PACKING = 'packing-lists.html';
 
   var me = document.currentScript;

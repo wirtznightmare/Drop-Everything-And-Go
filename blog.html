@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
-<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io https://app.kit.com; upgrade-insecure-requests"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="description" content="Every trip write-up, city guide and ski guide on Drop Everything And Go, from places I've actually been. Search by country, city or ski resort."/>
 <title>Travel Blog | Honest Stories, Routes & Tips | DEAG</title>
@@ -279,10 +279,9 @@
       <h2 id="nl-h">Out of Office</h2>
       <p>My newsletter. I'll email you when a new guide goes up. No spam.</p>
     </div>
-    <form action="https://formspree.io/f/mjgelkpz" method="POST">
-      <input type="hidden" name="_subject" value="New Out of Office subscriber (blog page)"/>
+    <form action="https://app.kit.com/forms/10368931/subscriptions" method="POST">
       <label for="nl-email" class="sr-only">Email address</label>
-      <input id="nl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required/>
+      <input id="nl-email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required/>
       <button type="submit">Subscribe</button>
     </form>
   </div>
