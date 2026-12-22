@@ -18,9 +18,9 @@
     { n: 'La Thuile', img: 'la-thuile', url: 'ski/la-thuile.html', cost: 1, days: [5, 5], when: 'winter', want: 'ski', who: 'family friends',
       exc: 'A quiet Italian resort with Courmayeur down the road.',
       trip: '5 days of skiing, with family and family friends', spend: 'On the cheaper side for skiing. No total in the guide yet' },
-    { n: 'Athens', img: 'athens', url: 'blog/athens.html', cost: 2, days: [5, 5], when: 'spring autumn', want: 'city sun', who: 'family',
+    { n: 'Athens', img: 'athens', url: 'blog/athens.html', cost: 2, days: [5, 6], when: 'spring autumn', want: 'city sun', who: 'family',
       exc: 'The Acropolis, a beach day and a pirate ship to the islands.',
-      trip: '5 days in April, with family', spend: 'Kolonaki, where we stayed, is expensive. Buses and the metro are far cheaper than taxis' },
+      trip: '6 nights in April, with family', spend: 'Around €750 for my whole trip, everything included. That was in the Easter holidays, so flights cost more' },
     { n: 'Les Gets', img: 'les-gets', url: 'ski/les-gets.html', cost: 3, days: [3, 5], when: 'winter', want: 'ski', who: 'family',
       exc: 'Seven trips in, with Morzine one lift away.',
       trip: '3 to 5 days of skiing each time, mostly with family', spend: 'Expensive, like all my French Alps trips. Three days is enough if you’re short on money' },
@@ -33,9 +33,9 @@
     { n: 'Val Thorens', img: 'val-thorens', url: 'ski/val-thorens.html', cost: 3, days: [7, 7], when: 'winter spring', want: 'ski', who: 'friends',
       exc: 'A week skiing the whole Three Valleys.',
       trip: '7 days of skiing in late January, on a uni trip', spend: 'Expensive, like all my French Alps trips. No total in the guide yet' },
-    { n: 'Champéry', img: 'champery', url: 'ski/champery.html', cost: 3, days: null, when: 'winter', want: 'ski', who: '',
+    { n: 'Champéry', img: 'champery', url: 'ski/champery.html', cost: 3, days: [5, 5], when: 'winter', want: 'ski', who: '',
       exc: 'The Swiss side, and over the Swiss Wall into France.',
-      trip: 'A ski trip. The guide doesn’t say how long yet', spend: 'Switzerland is very expensive. Lunch on the French side helps' }
+      trip: '5 days, 4 of them skiing', spend: 'No total in the guide yet. Switzerland is very expensive. Lunch on the French side helps' }
   ];
   var LENGTHS = { short: [2, 3], mid: [4, 5], week: [5, 7] };
 
