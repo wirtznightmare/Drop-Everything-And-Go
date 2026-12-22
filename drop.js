@@ -1,129 +1,222 @@
 /* "Drop everything" trip picker (homepage).
-   Every fact here comes from the post or guide it links to. When a post gets a
-   total cost or a trip length, update its line here too.
-   cost: 1 = cheap, 2 = middle, 3 = dear. A bigger budget also includes the cheaper trips.
-   days: [shortest, longest] the post says it took, or null if the post doesn't say. */
+   Facts come from the post or guide each trip links to, plus Blake's own budget groups (22 Dec 2026).
+   When a post gets a total cost or a trip length, update its line here too.
+   cost: 1 cheap, 2 middle, 3 expensive. A bigger budget still includes the cheaper trips.
+   days: [shortest, longest], or null if the post doesn't say.
+   when: seasons the posts say it works in. want: what it suits. who: who I went with, or who the post says it suits. */
 (function () {
   var TRIPS = [
-    { n: 'Gdańsk', img: 'gdansk', url: 'gdansk-christmas-market.html', cost: 1, days: [2, 3],
+    { n: 'Gdańsk', img: 'gdansk', url: 'gdansk-christmas-market.html', cost: 1, days: [2, 3], when: 'winter', want: 'city', who: 'couple friends',
       exc: 'Two snowy nights, a lot of food and my first time in Poland.',
-      time: '2 nights in December', spend: 'Under €470 for my whole trip, everything included' },
-    { n: 'Salzburg', img: 'salzburg', url: 'salzburg.html', cost: 1, days: [5, 5],
+      trip: '2 nights in December, with my girlfriend', spend: 'Under €470 for my whole trip, everything included' },
+    { n: 'Salzburg', img: 'salzburg', url: 'salzburg.html', cost: 1, days: [5, 5], when: 'winter spring summer autumn', want: 'city', who: 'couple',
       exc: 'Five days in March, the Gaisberg walk and what it all cost.',
-      time: '5 days in late March', spend: 'Just under €115 a night for our Airbnb by the river' },
-    { n: 'Athens', img: 'athens', url: 'blog/athens.html', cost: 2, days: [5, 5],
-      exc: 'The Acropolis, a beach day and a pirate ship to the islands.',
-      time: '5 days in April', spend: 'Kolonaki, where we stayed, is expensive. Buses and the metro are far cheaper than taxis' },
-    { n: 'Les Gets', img: 'les-gets', url: 'ski/les-gets.html', cost: 2, days: [3, 5],
-      exc: 'Seven trips in, with Morzine one lift away.',
-      time: '3 to 5 days of skiing', spend: 'No total in the guide yet. Three days is enough if you’re short on money' },
-    { n: 'Chamonix', img: 'chamonix', url: 'ski/chamonix.html', cost: 2, days: [5, 5],
-      exc: 'Free buses, the Aiguille du Midi and a day in Italy.',
-      time: '5 days of skiing', spend: 'No total in the guide yet. The buses between the ski areas are free' },
-    { n: 'La Thuile', img: 'la-thuile', url: 'ski/la-thuile.html', cost: 2, days: [5, 5],
-      exc: 'A quiet Italian resort with Courmayeur down the road.',
-      time: '5 days of skiing', spend: 'No total in the guide yet. Quieter resorts like this are often cheaper' },
-    { n: 'Les Deux Alpes', img: 'les-deux-alpes', url: 'ski/les-deux-alpes.html', cost: 2, days: [5, 5],
-      exc: 'A family week with glacier skiing at the top.',
-      time: '5 days of skiing', spend: 'No total in the guide yet' },
-    { n: 'Val Thorens', img: 'val-thorens', url: 'ski/val-thorens.html', cost: 2, days: [7, 7],
-      exc: 'A week skiing the whole Three Valleys.',
-      time: '7 days of skiing in late January', spend: 'No total in the guide yet' },
-    { n: 'Champéry', img: 'champery', url: 'ski/champery.html', cost: 3, days: null,
-      exc: 'The Swiss side, and over the Swiss Wall into France.',
-      time: 'No trip length in the guide yet', spend: 'Switzerland is very expensive. Lunch on the French side helps' },
-    { n: 'Lapland', img: 'lapland', url: 'lapland.html', cost: 3, days: null,
+      trip: '5 days in late March, with my girlfriend', spend: 'Just under €115 a night for our Airbnb. Summer and the Christmas markets cost more' },
+    { n: 'Ylläs, Lapland', img: 'lapland', url: 'lapland.html', skiUrl: 'ski/yllas.html', cost: 1, days: null, when: 'winter spring', want: 'ski lights', who: 'friends',
       exc: 'Northern Lights, snowmobiles and a sauna in Ylläs.',
-      time: 'I went in January. No trip length in the post yet', spend: 'Food is very expensive, so cook. A lift pass is €60 a day' }
+      trip: 'January, with friends', spend: 'A lift pass is €60 a day. Food is very expensive, so we cooked for ourselves' },
+    { n: 'La Thuile', img: 'la-thuile', url: 'ski/la-thuile.html', cost: 1, days: [5, 5], when: 'winter', want: 'ski', who: 'family friends',
+      exc: 'A quiet Italian resort with Courmayeur down the road.',
+      trip: '5 days of skiing, with family and family friends', spend: 'On the cheaper side for skiing. No total in the guide yet' },
+    { n: 'Athens', img: 'athens', url: 'blog/athens.html', cost: 2, days: [5, 5], when: 'spring autumn', want: 'city sun', who: 'family',
+      exc: 'The Acropolis, a beach day and a pirate ship to the islands.',
+      trip: '5 days in April, with family', spend: 'Kolonaki, where we stayed, is expensive. Buses and the metro are far cheaper than taxis' },
+    { n: 'Les Gets', img: 'les-gets', url: 'ski/les-gets.html', cost: 3, days: [3, 5], when: 'winter', want: 'ski', who: 'family',
+      exc: 'Seven trips in, with Morzine one lift away.',
+      trip: '3 to 5 days of skiing each time, mostly with family', spend: 'Expensive, like all my French Alps trips. Three days is enough if you’re short on money' },
+    { n: 'Chamonix', img: 'chamonix', url: 'ski/chamonix.html', cost: 3, days: [5, 5], when: 'winter', want: 'ski', who: 'family',
+      exc: 'Free buses, the Aiguille du Midi and a day in Italy.',
+      trip: '5 days of skiing, with family', spend: 'Expensive, like all my French Alps trips. The buses between the ski areas are free' },
+    { n: 'Les Deux Alpes', img: 'les-deux-alpes', url: 'ski/les-deux-alpes.html', cost: 3, days: [5, 5], when: 'winter spring', want: 'ski', who: 'family',
+      exc: 'A family week with glacier skiing at the top.',
+      trip: '5 days of skiing, with family', spend: 'Expensive, like all my French Alps trips. No total in the guide yet' },
+    { n: 'Val Thorens', img: 'val-thorens', url: 'ski/val-thorens.html', cost: 3, days: [7, 7], when: 'winter spring', want: 'ski', who: 'friends',
+      exc: 'A week skiing the whole Three Valleys.',
+      trip: '7 days of skiing in late January, on a uni trip', spend: 'Expensive, like all my French Alps trips. No total in the guide yet' },
+    { n: 'Champéry', img: 'champery', url: 'ski/champery.html', cost: 3, days: null, when: 'winter', want: 'ski', who: '',
+      exc: 'The Swiss side, and over the Swiss Wall into France.',
+      trip: 'A ski trip. The guide doesn’t say how long yet', spend: 'Switzerland is very expensive. Lunch on the French side helps' }
   ];
   var LENGTHS = { short: [2, 3], mid: [4, 5], week: [5, 7] };
-  var SPIN_MS = 2800, TILES = 16;
 
   var root = document.getElementById('drop');
   if (!root) return;
-  var form = root.querySelector('form'), reel = root.querySelector('.drop-reel'),
-      strip = root.querySelector('.drop-strip'), out = root.querySelector('.drop-out'),
+  var form = root.querySelector('form'), table = root.querySelector('.drop-table'),
+      out = root.querySelector('.drop-out'), count = root.querySelector('.drop-count'),
+      btn = root.querySelector('.drop-btn'), selects = form.querySelectorAll('select'),
       last = null, busy = false;
 
-  function matches(cost, len) {
-    var want = LENGTHS[len];
-    return TRIPS.filter(function (t) {
-      if (t.cost > cost) return false;
-      if (!t.days) return len !== 'short';
-      return t.days[0] <= want[1] && t.days[1] >= want[0];
-    });
-  }
   function any(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function between(a, b) { return a + Math.random() * (b - a); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function has(str, word) { return str.split(' ').indexOf(word) > -1; }
 
-  function tile(t) {
+  /* ── Choosing ── */
+  function misses(t, q) {
+    var m = [], want = LENGTHS[q.days];
+    if (q.budget && t.cost > +q.budget) m.push('budget');
+    if (want && (t.days ? t.days[0] > want[1] || t.days[1] < want[0] : q.days === 'short')) m.push('number of days');
+    if (q.when && !has(t.when, q.when)) m.push('time of year');
+    if (q.want && !has(t.want, q.want)) m.push('kind of trip');
+    return m;
+  }
+  function answers() { var q = {}; selects.forEach(function (s) { q[s.name] = s.value; }); return q; }
+  function shortlist(q) {
+    var scored = TRIPS.map(function (t) {
+      var m = misses(t, q);
+      // The kind of trip matters most if nothing fits everything
+      return { t: t, miss: m, score: m.length * 10 + (m.indexOf('kind of trip') > -1 ? 5 : 0) };
+    });
+    var best = Math.min.apply(null, scored.map(function (s) { return s.score; }));
+    var list = scored.filter(function (s) { return s.score === best; });
+    // Who you're going with is a nudge, not a rule: use it when it still leaves something
+    var who = q.who ? list.filter(function (s) { return has(s.t.who, q.who); }) : [];
+    return who.length ? who : list;
+  }
+  function tally() {
+    var list = shortlist(answers()), n = list.length;
+    count.textContent = list[0].miss.length ? 'I haven’t done a trip that fits all of that yet, so you’ll get the closest one.'
+      : n === TRIPS.length ? 'All ' + n + ' of my trips are in the running.'
+      : n === 1 ? 'Only one of my trips fits that so far.' : n + ' of my trips fit that.';
+  }
+
+  /* Each dropdown is only as wide as the answer showing, so the sentence reads properly */
+  var ruler = document.createElement('span');
+  ruler.style.cssText = 'position:absolute;visibility:hidden;white-space:pre';
+  function fit(s) {
+    var c = getComputedStyle(s);
+    ruler.style.font = c.fontWeight + ' ' + c.fontSize + ' ' + c.fontFamily;
+    ruler.textContent = s.options[s.selectedIndex].text;
+    s.style.width = Math.ceil(ruler.getBoundingClientRect().width + parseFloat(c.paddingLeft) + parseFloat(c.paddingRight) + 3) + 'px';
+  }
+  function fitAll() { selects.forEach(fit); }
+
+  /* ── Photos ── */
+  function print(t, pick) {
     var d = document.createElement('div'), i = new Image(), b = document.createElement('b');
-    d.className = 'drop-tile';
-    i.src = 'images/drop/' + t.img + '.webp'; i.alt = ''; i.width = i.height = 640; i.decoding = 'async';
+    d.className = 'print' + (pick ? ' is-pick' : '');
+    i.alt = ''; i.width = i.height = 640; i.src = 'images/drop/' + t.img + '.webp';
     b.textContent = t.n;
     d.appendChild(i); d.appendChild(b);
     return d;
   }
+  function at(x, y, r, s) { return 'translate(' + x + '%,' + y + '%) rotate(' + r + 'deg) scale(' + (s || 1) + ')'; }
 
-  function show(t, only) {
-    out.innerHTML = '<h3 class="sr-only"></h3><p class="drop-exc"></p><dl><dt>I went for</dt><dd></dd><dt>Cost</dt><dd></dd></dl><a class="drop-go"></a>';
+  // Sweep whatever is on the table off the edges
+  function clear() {
+    var old = [].slice.call(table.children);
+    old.forEach(function (d, i) {
+      var a = Math.random() * 6.28;
+      d.animate([{}, { transform: at(Math.cos(a) * 190, Math.sin(a) * 150, between(-70, 70)), opacity: 0 }],
+        { duration: 300, delay: (old.length - 1 - i) * 14, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).onfinish = function () { d.remove(); };
+    });
+    return old.length ? wait(260) : Promise.resolve();
+  }
+
+  // One photo dropped from above the table: big and soft-shadowed up near you, tight and small once it's down
+  function fall(d, x, y, r, o) {
+    d.style.transform = at(x, y, r);
+    table.appendChild(d);
+    var from = r + between(-1, 1) * o.twist;
+    return d.animate([
+      { transform: at(x * .4, y * .4 - 18, from, o.height), opacity: 0, boxShadow: '0 90px 90px rgba(31,28,24,.05)' },
+      { opacity: 1, offset: .16 },
+      { transform: at(x, y, r, 1), opacity: 1, boxShadow: getComputedStyle(d).boxShadow }
+    ], { duration: o.ms, easing: 'cubic-bezier(.55,.05,.85,.5)' }).finished;
+  }
+
+  // The last photo hits hard enough to move the others
+  function thump(pick) {
+    [].forEach.call(table.children, function (d) {
+      if (d === pick) return;
+      var x = +d.dataset.x, y = +d.dataset.y, r = +d.dataset.r, to = at(x * 1.28, y * 1.28, r * 1.35);
+      d.animate([{ transform: at(x, y, r) }, { transform: to }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+      d.style.transform = to;
+    });
+    pick.animate([{ transform: at(0, 0, -2, 1) }, { transform: at(0, 0, -2, .965), offset: .25 }, { transform: at(0, 0, -2, 1) }], { duration: 260, easing: 'ease-out' });
+    table.animate([{ transform: 'none' }, { transform: 'translateY(7px)' }, { transform: 'translateY(-3px)' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' });
+  }
+
+  function show(pick, q, only) {
+    var t = pick.t;
+    out.innerHTML = '<h3 class="sr-only"></h3><p class="drop-near" hidden></p><p class="drop-exc"></p><dl><dt>My trip</dt><dd></dd><dt>Cost</dt><dd></dd></dl><a class="drop-go"></a>';
     out.querySelector('h3').textContent = t.n;
     out.querySelector('.drop-exc').textContent = t.exc;
-    var dd = out.querySelectorAll('dd'), a = out.querySelector('.drop-go');
-    if (!/^\d/.test(t.time)) out.querySelector('dt').textContent = 'How long';
-    dd[0].textContent = t.time; dd[1].textContent = t.spend;
-    a.href = t.url; a.textContent = 'Read about ' + t.n;
-    if (only) {
-      var p = document.createElement('p');
-      p.className = 'drop-note';
-      p.textContent = 'This is the only trip of mine that fits so far. Change the budget or the days to get more.';
-      out.appendChild(p);
+    var dd = out.querySelectorAll('dd'), a = out.querySelector('.drop-go'), near = out.querySelector('.drop-near');
+    dd[0].textContent = t.trip; dd[1].textContent = t.spend;
+    a.href = q.want === 'ski' && t.skiUrl || t.url;
+    a.textContent = 'Read about ' + t.n;
+    if (pick.miss.length) {
+      near.hidden = false;
+      near.textContent = 'The closest I’ve got. It doesn’t match your ' + pick.miss.join(' or ') + '.';
+    } else if (only) {
+      near.hidden = false;
+      near.textContent = 'The only trip of mine that fits so far.';
     }
   }
 
-  function land(t, only) {
-    // After a spin the winner is already the last tile: keep it, so the photo doesn't flash
-    strip.replaceChildren(busy ? strip.lastElementChild : tile(t));
-    strip.style.transform = '';
-    root.classList.remove('is-spinning');
-    busy = false;
-    show(t, only);
+  // Everything except the pick goes down first, spread round the table so it peeks out from under it
+  function spots(n) {
+    var turn = Math.random() * 6.28;
+    return Array.from({ length: n }, function (_, i) {
+      var a = turn + i * 2.4, d = between(.75, 1);
+      return { x: Math.cos(a) * 46 * d, y: Math.sin(a) * 34 * d, r: between(-17, 17) };
+    });
   }
+  function put(d, s) { d.dataset.x = s.x; d.dataset.y = s.y; d.dataset.r = s.r; d.style.transform = at(s.x, s.y, s.r); }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  async function drop() {
     if (busy) return;
-    var list = matches(+form.elements.budget.value, form.elements.days.value);
-    var fresh = list.filter(function (t) { return t !== last; });
-    var pick = any(fresh.length ? fresh : list), only = list.length === 1;
-    last = pick;
-
-    // On a phone the reel sits under the button, so bring it into view
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var r = reel.getBoundingClientRect();
-    if (r.bottom > innerHeight || r.top < 60) reel.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
-
-    if (still || !strip.animate) { land(pick, only); return; }
-
     busy = true;
-    root.classList.add('is-spinning');
-    var prev = null, i, t;
-    for (i = 1; i < TILES; i++) {
-      do { t = any(TRIPS); } while (t === prev || (i === TILES - 1 && t === pick));
-      strip.appendChild(tile(t)); prev = t;
-    }
-    strip.appendChild(tile(pick));
-    strip.animate(
-      [{ transform: 'translateY(0)' }, { transform: 'translateY(-' + TILES * 100 + '%)' }],
-      { duration: SPIN_MS, easing: 'cubic-bezier(.3,.05,.1,1)', fill: 'forwards' }
-    ).onfinish = function () { this.cancel(); land(pick, only); };
-  });
+    var q = answers(), list = shortlist(q);
+    var fresh = list.filter(function (s) { return s.t !== last; });
+    var pick = any(fresh.length ? fresh : list), only = list.length === 1;
+    last = pick.t;
 
-  // Fetch the reel photos just before the section scrolls in, not on page load
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches || !table.animate;
+    var box = table.getBoundingClientRect(), moved = box.bottom > innerHeight || box.top < 70;
+    if (moved) table.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+
+    var rest = shuffle(TRIPS.filter(function (t) { return t !== pick.t; }));
+    var where = spots(rest.length), under = rest.map(function (t) { return print(t); }), top = print(pick.t, true);
+
+    if (still) {
+      table.replaceChildren.apply(table, under.concat(top));
+      under.forEach(function (d, i) { put(d, where[i]); });
+      top.style.transform = at(0, 0, -2);
+    } else {
+      root.classList.add('is-busy');
+      try {
+        var ready = Promise.all(under.concat(top).map(function (d) { return d.firstChild.decode().catch(function () {}); }));
+        await Promise.all([clear(), wait(moved ? 420 : 0), Promise.race([ready, wait(1500)])]);
+        for (var i = 0; i < under.length; i++) {
+          put(under[i], where[i]);
+          fall(under[i], where[i].x, where[i].y, where[i].r, { ms: 300, height: 2.1, twist: 50 });
+          await wait(150 - i * 9);          // the drops come quicker and quicker
+        }
+        await wait(620);                     // then a beat before yours
+        await fall(top, 0, 0, -2, { ms: 460, height: 2.7, twist: 24 });
+        thump(top);
+      } finally { root.classList.remove('is-busy'); }
+    }
+    show(pick, q, only);
+    busy = false;
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); drop(); });
+  form.addEventListener('change', function (e) { fit(e.target); tally(); });
+  form.appendChild(ruler);
+  fitAll(); tally();
+  if (document.fonts) document.fonts.ready.then(fitAll);
+  addEventListener('resize', fitAll);
+
+  // Fetch the photos just before the section scrolls in, not on page load
   function preload() { TRIPS.forEach(function (t) { new Image().src = 'images/drop/' + t.img + '.webp'; }); }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) { io.disconnect(); preload(); }
-    }, { rootMargin: '200px' });
+    }, { rootMargin: '300px' });
     io.observe(root);
   } else { preload(); }
 })();
