@@ -11,7 +11,7 @@
    unexpected comes back, the form is sent the ordinary way instead, so no sign-up is lost. */
 (function () {
   var KIT_FORM = '';
-  var PACKING = '';
+  var PACKING = 'packing-lists.html';
 
   var me = document.currentScript;
   var root = me ? me.getAttribute('src').replace(/newsletter\.js.*$/, '') : '';
@@ -88,7 +88,7 @@
       } else {
         d.appendChild(el('strong', '', 'You’re in, thanks for signing up!'));
         var p = el('p', '', 'I’ll email you when the next guide goes up.');
-        if (PACKING) {
+        if (PACKING && location.pathname.indexOf(PACKING) < 0) {
           p.appendChild(document.createTextNode(' Going somewhere soon? Have a look at '));
           p.appendChild(link(PACKING, 'my packing lists'));
           p.appendChild(document.createTextNode('.'));
