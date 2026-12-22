@@ -1,0 +1,12 @@
+/* Moving Northern Lights on the Lapland post. aurora.js lays a canvas over the
+   photo; without it (or with reduced motion on) the page shows the plain photo. */
+.aurora { position: relative; }
+.aurora-canvas { position: absolute; pointer-events: none; }
+.aurora-btn {
+  position: absolute; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: rgba(31,28,24,.6); color: #FBFAF7; cursor: pointer;
+}
+.aurora-btn:hover { background: rgba(31,28,24,.85); }
+.aurora-btn:focus-visible { outline: 3px solid #E09420; outline-offset: 2px; }
+.aurora-btn svg { width: 18px; height: 18px; fill: currentColor; }
