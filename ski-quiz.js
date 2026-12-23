@@ -54,7 +54,7 @@
         town: "It's a real town with streets, shops and restaurants, and Mont Blanc over the top of it.",
         size: 'There are several separate ski areas along the valley, so you can pick a new one each day.',
         close: "It's only about 1h15 from Geneva.",
-        cheap: 'The buses are free with the guest card, so you can skip the car.',
+        cheap: 'The buses are free with your lift pass, so you can skip the car.',
         steep: "The Vallée Blanche is here, a long off-piste route you do with a guide. It's on my list for next time."
       }
     },
