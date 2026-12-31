@@ -6,8 +6,8 @@
   Cloudflare Web Analytics counts visits for everyone, without cookies or
   browser storage, unless they turned it off on the privacy page.
   Include on every page with:
-    <script src="consent.js?v=2" defer></script>          (root pages)
-    <script src="../consent.js?v=2" defer></script>       (pages in a folder)
+    <script src="consent.js?v=3" defer></script>          (root pages)
+    <script src="../consent.js?v=3" defer></script>       (pages in a folder)
   Add data-travelpayouts="1" to the tag on pages that use Travelpayouts.
 */
 (function () {
