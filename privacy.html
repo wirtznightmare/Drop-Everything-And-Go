@@ -32,7 +32,7 @@
 .summary-box p{color:rgba(11,23,40,.72)!important;font-size:.85rem!important;margin-bottom:0!important;}
 </style>
 <link rel="canonical" href="https://dropeverythingandgo.com/privacy.html"/>
-<script src="consent.js?v=2" defer></script>
+<script src="consent.js?v=3" defer></script>
 <link rel="stylesheet" href="type.css"/>
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="light.css?v=5">
@@ -120,6 +120,10 @@
       <li>Pages viewed, device and browser type, and approximate location, via <strong>Google Analytics</strong> (IP anonymisation on)</li>
       <li>Affiliate clicks and bookings, via <strong>GetYourGuide</strong> and <strong>Travelpayouts</strong> tracking (Kiwi.com, GetTransfer and Saily links go through Travelpayouts)</li>
     </ul>
+    <p><strong>What's counted for every visitor, without cookies:</strong></p>
+    <ul>
+      <li>Page views, the site you came from, your country, and your browser and device type, via <strong>Cloudflare Web Analytics</strong>. It doesn't set cookies, store anything in your browser or build a profile of you. Cloudflare receives your IP address when the counter loads, but says it discards it and doesn't store it. I only see totals, and I use them to improve the site. You can <a href="#counter">turn it off</a>.</li>
+    </ul>
     <p>Booking.com links go through <strong>CJ Affiliate</strong>. Nothing from CJ loads on this site, but if you click one of those links you pass through CJ on the way to Booking.com. CJ records the click and which page it came from, so a booking can be credited, and it may set its own cookies.</p>
     <p>The site also loads fonts from Google Fonts and the Buy Me a Coffee button from its own servers. Pages with a map (the homepage and the ski guides) load map tiles from OpenStreetMap and OpenSnowMap when you scroll to the map. Like any website request, these see your IP address.</p>
 
@@ -136,7 +140,7 @@
     <p>Your data is never sold or shared with anyone for marketing.</p>
 
     <h2 id="cookies">5. Cookies</h2>
-    <p>No non-essential cookies are set until you press <strong>Accept</strong> on the cookie banner. If you press <strong>Decline</strong>, analytics and affiliate scripts don't load at all.</p>
+    <p>No non-essential cookies are set until you press <strong>Accept</strong> on the cookie banner. If you press <strong>Decline</strong>, Google Analytics and the affiliate scripts don't load at all. The visit counter below doesn't use cookies, so it runs either way unless you turn it off.</p>
     <ul>
       <li><strong>Essential:</strong> one small setting in your browser's local storage (<code>ck</code>) that remembers your choice.</li>
       <li><strong>Packing lists:</strong> your ticks, your own items and the trip you picked are kept in the same local storage (<code>deag-pack-</code>), only on your device. They aren't sent anywhere, and nothing is saved unless you use a list.</li>
@@ -144,6 +148,10 @@
       <li><strong>Affiliate (if accepted):</strong> Travelpayouts and GetYourGuide cookies that record a click so a booking can be credited. GetYourGuide may also set its own cookies once you're on its website.</li>
     </ul>
     <p><a href="#cookies" onclick="if(window.ckReset){ckReset();}return false;">Change your cookie choice</a></p>
+
+    <h3 id="counter">The visit counter</h3>
+    <p>Cloudflare Web Analytics counts visits so I know which guides get read. If you'd rather not be counted, press the button. That saves one small setting in this browser (<code>deag-nocount</code>) so the counter stays off here.</p>
+    <p><button id="count-toggle" class="ck-dec" type="button" hidden>Turn off the visit counter in this browser</button></p>
 
     <h2 id="rights">6. Your rights (UK GDPR)</h2>
     <p>You can ask to see, correct or delete the personal data I hold about you. Email <a href="mailto:dropeverythingandgo2026@gmail.com">dropeverythingandgo2026@gmail.com</a> and I'll respond within one month. You can also complain to the Information Commissioner's Office (ico.org.uk).</p>
@@ -161,7 +169,7 @@
     <p>This page is updated when partners, tools or terms change. The date at the top shows the latest version.</p>
 
     <div class="summary-box">
-      <p><strong>Plain English summary:</strong> Nothing tracks you unless you accept cookies. Some links earn me a small commission (GetYourGuide and Travelpayouts), at no extra cost to you. Your data is never sold.</p>
+      <p><strong>Plain English summary:</strong> No analytics or affiliate cookies are set on this site unless you accept them. Visits are counted without cookies, and you can turn that off. Some links earn me a small commission (GetYourGuide and Travelpayouts), at no extra cost to you. Your data is never sold.</p>
     </div>
 
   </div>

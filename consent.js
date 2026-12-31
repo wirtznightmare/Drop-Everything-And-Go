@@ -2,13 +2,17 @@
   Cookie consent for Drop Everything And Go.
   Nothing that sets non-essential cookies (Google Analytics, Travelpayouts)
   loads until the visitor presses Accept. Declining is remembered and
-  nothing is loaded. Include on every page with:
-    <script src="consent.js?v=2" defer></script>          (root pages)
-    <script src="../consent.js?v=2" defer></script>       (pages in a folder)
+  neither is loaded.
+  Cloudflare Web Analytics counts visits for everyone, without cookies or
+  browser storage, unless they turned it off on the privacy page.
+  Include on every page with:
+    <script src="consent.js?v=3" defer></script>          (root pages)
+    <script src="../consent.js?v=3" defer></script>       (pages in a folder)
   Add data-travelpayouts="1" to the tag on pages that use Travelpayouts.
 */
 (function () {
   var GA_ID = 'G-S59LVL96RN';
+  var CF_TOKEN = '578d319f1ae64d36bb4327e2aeae7a39'; // Cloudflare Web Analytics site token (public, not a secret)
   var me = document.currentScript;
   var useTP = me && me.getAttribute('data-travelpayouts') === '1';
   var root = me ? me.getAttribute('src').replace(/consent\.js.*$/, '') : '';
@@ -33,6 +37,33 @@
       t.src = 'https://emrldtp.com/NTIxMTA3.js?t=521107';
       document.head.appendChild(t);
     }
+  }
+
+  // Cookie-free visit counter. 'deag-nocount' is only stored if someone opts out.
+  function countOff() { try { return localStorage.getItem('deag-nocount') === '1'; } catch (e) { return false; } }
+  function loadCounter() {
+    if (!CF_TOKEN || countOff() || location.hostname !== 'dropeverythingandgo.com') return;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+    document.body.appendChild(s);
+  }
+
+  // The on/off button on the privacy page.
+  function counterButton() {
+    var b = document.getElementById('count-toggle');
+    if (!b) return;
+    function label() { b.textContent = countOff() ? 'Turn the visit counter back on' : 'Turn off the visit counter in this browser'; }
+    b.onclick = function () {
+      try {
+        if (countOff()) localStorage.removeItem('deag-nocount');
+        else localStorage.setItem('deag-nocount', '1');
+      } catch (e) {}
+      label();
+    };
+    label();
+    b.hidden = false;
   }
 
   function banner() {
@@ -74,6 +105,9 @@
   window.ckDecline = function () { set('n'); dropAnalytics(); banner().classList.remove('vis'); };
   // Lets the privacy page offer a "change my choice" link.
   window.ckReset = function () { try { localStorage.removeItem('ck'); } catch (e) {} var c = banner(); c.classList.add('vis'); c.querySelector('.ck-dec').focus(); };
+
+  loadCounter();
+  counterButton();
 
   var choice = get();
   if (choice === 'y') {
