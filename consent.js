@@ -6,13 +6,13 @@
   Cloudflare Web Analytics counts visits for everyone, without cookies or
   browser storage, unless they turned it off on the privacy page.
   Include on every page with:
-    <script src="consent.js" defer></script>          (root pages)
-    <script src="../consent.js" defer></script>       (pages in a folder)
+    <script src="consent.js?v=2" defer></script>          (root pages)
+    <script src="../consent.js?v=2" defer></script>       (pages in a folder)
   Add data-travelpayouts="1" to the tag on pages that use Travelpayouts.
 */
 (function () {
   var GA_ID = 'G-S59LVL96RN';
-  var CF_TOKEN = ''; // Cloudflare Web Analytics site token (public, not a secret)
+  var CF_TOKEN = '578d319f1ae64d36bb4327e2aeae7a39'; // Cloudflare Web Analytics site token (public, not a secret)
   var me = document.currentScript;
   var useTP = me && me.getAttribute('data-travelpayouts') === '1';
   var root = me ? me.getAttribute('src').replace(/consent\.js.*$/, '') : '';
@@ -72,23 +72,39 @@
       c = document.createElement('div');
       c.className = 'ck';
       c.id = 'ck';
+      c.setAttribute('role', 'region');
+      c.setAttribute('aria-labelledby', 'ck-title');
       c.innerHTML =
-        '<p class="ck-text">We use analytics and affiliate cookies to see how the site is used. ' +
-        'Nothing non-essential loads unless you accept. <a href="' + root + 'privacy.html#cookies">Cookie policy</a></p>' +
-        '<div class="ck-btns"><button class="ck-acc" type="button">Accept</button>' +
-        '<button class="ck-dec" type="button">Decline</button></div>';
-      document.body.appendChild(c);
+        '<p class="ck-title" id="ck-title">Are you OK with cookies?</p>' +
+        '<p class="ck-text">They show me which guides people read and help me earn a bit from some links. ' +
+        'They stay off unless you accept. <a href="' + root + 'privacy.html#cookies">Cookie policy</a></p>' +
+        '<div class="ck-btns"><button class="ck-dec" type="button">Decline</button>' +
+        '<button class="ck-acc" type="button">Accept</button></div>';
+      // Early in the page, so keyboard users reach it right after the skip link.
+      var skip = document.querySelector('body > .skip-link');
+      document.body.insertBefore(c, skip ? skip.nextSibling : document.body.firstChild);
+      c.querySelector('.ck-acc').onclick = function () { window.ckAccept(); };
+      c.querySelector('.ck-dec').onclick = function () { window.ckDecline(); };
     }
-    var acc = c.querySelector('.ck-acc'), dec = c.querySelector('.ck-dec');
-    if (acc) acc.onclick = window.ckAccept;
-    if (dec) dec.onclick = window.ckDecline;
     return c;
   }
 
-  window.ckAccept = function () { set('y'); loadTrackers(); var c = document.getElementById('ck'); if (c) c.classList.remove('vis'); };
-  window.ckDecline = function () { set('n'); var c = document.getElementById('ck'); if (c) c.classList.remove('vis'); };
+  // Changing from Accept to Decline: stop Analytics now and remove its cookies.
+  function dropAnalytics() {
+    window['ga-disable-' + GA_ID] = true;
+    document.cookie.split(';').forEach(function (p) {
+      var n = p.split('=')[0].trim();
+      if (!/^_ga(_|$)/.test(n)) return;
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  window.ckAccept = function () { set('y'); window['ga-disable-' + GA_ID] = false; loadTrackers(); banner().classList.remove('vis'); };
+  window.ckDecline = function () { set('n'); dropAnalytics(); banner().classList.remove('vis'); };
   // Lets the privacy page offer a "change my choice" link.
-  window.ckReset = function () { try { localStorage.removeItem('ck'); } catch (e) {} banner().classList.add('vis'); };
+  window.ckReset = function () { try { localStorage.removeItem('ck'); } catch (e) {} var c = banner(); c.classList.add('vis'); c.querySelector('.ck-dec').focus(); };
 
   loadCounter();
   counterButton();

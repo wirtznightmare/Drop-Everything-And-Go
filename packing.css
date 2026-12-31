@@ -3,8 +3,6 @@
 /* Anything that doesn't fit the trip is hidden. Without JavaScript everything shows. */
 .pk .off { display: none !important; }
 .pk-print-foot { display: none; }
-/* The cookie bar is taller than its hiding distance on phones, so hide it outright */
-.ck:not(.vis) { visibility: hidden; }
 
 .pk { max-width: calc(980px + var(--gutter) * 2); margin: 0 auto; padding: clamp(1.4rem, 3vw, 2.2rem) var(--gutter) clamp(2.5rem, 5vw, 4rem); color: var(--text); }
 .pk h2 { font-size: 1.4rem; line-height: 1.15; color: var(--text); }
