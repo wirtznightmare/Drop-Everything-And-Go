@@ -73,8 +73,8 @@
       c.className = 'ck';
       c.id = 'ck';
       c.innerHTML =
-        '<p class="ck-text">We use analytics and affiliate cookies to see how the site is used, but only if you accept. ' +
-        'Visits are also counted without cookies. <a href="' + root + 'privacy.html#cookies">Cookie policy</a></p>' +
+        '<p class="ck-text">We use analytics and affiliate cookies to see how the site is used. ' +
+        'Nothing non-essential loads unless you accept. <a href="' + root + 'privacy.html#cookies">Cookie policy</a></p>' +
         '<div class="ck-btns"><button class="ck-acc" type="button">Accept</button>' +
         '<button class="ck-dec" type="button">Decline</button></div>';
       document.body.appendChild(c);
