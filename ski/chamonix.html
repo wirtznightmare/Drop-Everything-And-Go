@@ -261,13 +261,6 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 .ft-bottom-links a { font-size: 0.78rem; color: rgba(154,160,176,0.35); transition: color 0.2s; }
 .ft-bottom-links a:hover { color: var(--smoke); }
 
-.ck { position: fixed; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; background: var(--ink-2); border: 1px solid var(--border); border-radius: var(--r-md); padding: 1.2rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; z-index: 500; box-shadow: 0 8px 40px rgba(0,0,0,0.45); transform: translateY(140%); transition: transform 0.55s var(--ease-expo); max-width: 680px; margin: 0 auto; }
-.ck.vis { transform: translateY(0); }
-.ck-text { font-size: 0.82rem; color: var(--smoke); line-height: 1.6; }
-.ck-text a { color: var(--gold); text-decoration: underline; }
-.ck-btns { display: flex; gap: 0.7rem; flex-shrink: 0; }
-.ck-acc { background: var(--gold); color: var(--ink); border: none; border-radius: var(--r-xs); padding: 0.5rem 1.2rem; font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; font-stretch: 87.5%; font-weight: 600; }
-.ck-dec { background: transparent; color: var(--smoke); border: 1px solid var(--border); border-radius: var(--r-xs); padding: 0.5rem 1.2rem; font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; font-stretch: 87.5%; font-weight: 600; }
 
 @media (max-width: 1100px) {
   .article-layout { grid-template-columns: 1fr; max-width: calc(var(--col-text) + var(--gutter) * 2); }
@@ -339,10 +332,10 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
   }
 }
 </script>
-<script src="../consent.js" data-travelpayouts="1" defer></script>
+<script src="../consent.js?v=2" data-travelpayouts="1" defer></script>
 <link rel="stylesheet" href="../type.css"/>
 <link rel="stylesheet" href="../polish.css">
-<link rel="stylesheet" href="../light.css?v=3">
+<link rel="stylesheet" href="../light.css?v=5">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"/>
 <link rel="icon" href="/deag-icon.svg?v=2" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192"/>
@@ -358,13 +351,6 @@ footer { background: var(--ink); border-top: 1px solid var(--border); }
 
 <div id="progress-bar"></div>
 
-<div class="ck" id="ck" role="region" aria-label="Cookie notice">
-  <p class="ck-text">We use analytics and affiliate cookies to see how the site is used. Nothing non-essential loads unless you accept. <a href="../privacy.html#cookies">Cookie policy</a></p>
-  <div class="ck-btns">
-    <button class="ck-acc" onclick="ckAccept()">Accept</button>
-    <button class="ck-dec" onclick="ckDecline()">Decline</button>
-  </div>
-</div>
 
 <nav id="nav">
   <a href="../index.html" class="nav-logo nav-logo--mark" aria-label="Drop Everything And Go home"><img src="../deag-peak-ink.svg?v=2" alt="DEAG: Drop Everything And Go" width="104" height="40"></a>
