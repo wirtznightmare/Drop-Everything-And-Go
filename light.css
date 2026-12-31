@@ -45,42 +45,60 @@ body.theme-light:not(:has(.ann-bar)) #nav, body.theme-light #nav.scrolled { top:
 .theme-light .nav-mob a { color: var(--text); }
 .theme-light .nav-mob a:hover { color: var(--amber); }
 
-/* Cookie banner, built by consent.js. A sheet along the bottom on phones, a card
-   in the corner on wider screens. Accept and Decline share one style on purpose:
-   neither choice should look like the preferred one. */
+/* Cookie banner, a <dialog> built by consent.js: a card over the dimmed page, sitting
+   at the bottom on phones. Reject and Accept share one style on purpose: UK rules want
+   them equally prominent, and neither should look like the preferred choice. */
 .ck {
-  position: fixed; z-index: 9997; left: 0; right: 0; bottom: 0;
-  padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  background: #fff; color: var(--text); border-top: 1px solid var(--rule);
-  box-shadow: 0 -10px 36px rgba(31,28,24,0.14);
-  visibility: hidden; transform: translateY(100%);
-  transition: transform 0.45s var(--ease-expo), visibility 0s 0.45s;
+  position: fixed; inset: 0; margin: auto; width: min(41rem, calc(100% - 3rem)); max-width: none;
+  height: fit-content; max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: 2.25rem 2.5rem 1.5rem; border: 0; border-radius: 10px;
+  background: #fff; color: var(--text); text-align: center; box-shadow: 0 24px 70px rgba(31,28,24,0.3);
 }
-.ck.vis { visibility: visible; transform: none; transition: transform 0.45s var(--ease-expo), visibility 0s; }
-.ck-title { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 700; line-height: 1.2; color: var(--text); }
-.ck-text { margin-top: 0.4rem; font-size: 1rem; line-height: 1.5; color: var(--text-2); }
-.ck-text a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
-.ck-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
-.ck-acc, .ck-dec {
-  min-height: 48px; padding: 0.6rem 1.2rem; border: 1px solid var(--text); border-radius: 100px;
+.ck::backdrop { background: rgba(31,28,24,0.55); }
+.ck[open] { animation: ck-in 0.35s var(--ease-expo); }
+.ck[open]::backdrop { animation: ck-dim 0.35s ease-out; }
+@keyframes ck-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes ck-dim { from { opacity: 0; } }
+.ck [hidden] { display: none; }
+.ck-logo { display: block; height: 40px; width: auto; margin: 0 auto 1rem; }
+.ck-title { font-family: var(--ff-display); font-size: 1.6rem; font-weight: 700; line-height: 1.2; color: var(--text); outline: none; }
+.ck-text, .ck-row span { text-wrap: pretty; }
+.ck-text { max-width: 54ch; margin: 0.8rem auto 0; font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+.ck-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.6rem; }
+.ck-set, .ck-save { order: -1; }
+.ck-acc, .ck-dec, .ck-set, .ck-save {
+  min-height: 48px; padding: 0.6rem 1rem; border: 1px solid var(--text); border-radius: 100px;
   background: var(--text); color: var(--paper); font-size: 1rem; font-weight: 600; line-height: 1.2; cursor: pointer;
   transition: background 0.2s;
 }
+.ck-set, .ck-save { background: #fff; color: var(--text); }
 .ck-acc:hover, .ck-dec:hover { background: #3A352E; }
-/* Keep the end of the page, and anything tabbed to, clear of the banner */
-html:has(.ck.vis) { scroll-padding-bottom: 15rem; }
-/* The open phone menu needs the whole screen */
-body:has(.nav-mob.open) .ck { visibility: hidden; }
-@media (max-width: 640px) { body:has(.ck.vis) { padding-bottom: 14rem; } }
-@media (min-width: 641px) {
-  .ck {
-    left: auto; right: 1.5rem; bottom: 1.5rem; width: 25rem; padding: 1.5rem;
-    border: 1px solid var(--rule); border-radius: 14px;
-    box-shadow: 0 12px 40px rgba(31,28,24,0.16); transform: translateY(calc(100% + 2rem));
-  }
+.ck-set:hover, .ck-save:hover { background: var(--stone); }
+.ck-panel { margin-top: 1rem; text-align: left; }
+.ck-row { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; line-height: 1.5; color: var(--text-2); cursor: pointer; }
+.ck-row strong { display: block; font-size: 1.05rem; color: var(--text); }
+.ck-switch {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 50px; height: 30px; margin: 0;
+  border-radius: 100px; background: #857E72; cursor: pointer; transition: background 0.2s;
 }
-@media (max-height: 420px) { .ck-title { display: none; } .ck-text { margin-top: 0; font-size: 0.95rem; } }
-@media (prefers-reduced-motion: reduce) { .ck, .ck.vis { transition: none; } }
+.ck-switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.ck-switch:checked { background: var(--amber); }
+.ck-switch:checked::after { transform: translateX(20px); }
+.ck-switch:disabled { opacity: 0.55; cursor: default; }
+.ck-row:has(:disabled) { cursor: default; }
+.ck-foot { margin-top: 1.1rem; font-size: 0.9rem; }
+.ck-foot a { display: inline-block; padding: 0.3rem 0; color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .ck { top: auto; bottom: 0; margin: 0; width: 100%; border-radius: 16px 16px 0 0; padding: 1.5rem 1.25rem calc(0.9rem + env(safe-area-inset-bottom, 0px)); }
+  .ck-logo { height: 34px; margin-bottom: 0.75rem; }
+  .ck-title { font-size: 1.4rem; }
+  .ck-text { margin-top: 0.6rem; line-height: 1.5; }
+  .ck-btns { grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 1.2rem; }
+  .ck-set, .ck-save { order: 0; grid-column: 1 / -1; }
+  .ck-foot { margin-top: 0.7rem; }
+}
+@media (max-height: 420px) { .ck { padding-top: 1rem; } .ck-logo { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ck[open], .ck[open]::backdrop { animation: none; } .ck-switch, .ck-switch::after { transition: none; } }
 @media print { .ck { display: none; } }
 
 /* Footer: stone band */
